@@ -1,0 +1,459 @@
+# GitHub Explorer, a portable GitHub program for screen reader users.
+# License: GNU General Public License v3 (GPL-3.0)
+
+"""The window every screen of the program is built on.
+
+A window shows one list and a details box. Everything you can do is in the menu bar:
+- File, Edit and View menus, and the window's own menus;
+- one menu that belongs to the current view (Issue, Release, File and so on). The same
+  items open with the Applications key on the list.
+There are no buttons to tab through: Tab moves only between the list and the details.
+Enter runs the view's main action, F5 refreshes, Ctrl+F filters the list.
+"""
+
+import ui
+import wx
+
+from .common import KNOWN_ERRORS, copyAndSay, runAsync
+from .forms import askText, showError
+
+
+class Action:
+    """A menu item. handler(item) gets the selected item (or None); returning True reloads the view.
+
+    key: accelerator text such as "Ctrl+N" or "Del". needsItem: disabled without a selection.
+    """
+
+    def __init__(self, label, handler, key="", needsItem=True, enabled=None):
+        self.label, self.handler, self.key, self.needsItem, self.enabled = label, handler, key, needsItem, enabled
+
+
+SEPARATOR = None
+
+
+class View:
+    """One list of things: what to load, how to say each item, its details and its menu."""
+
+    def __init__(self, title, menuTitle, loader, describe, detail=None, actions=(), onActivate=None,
+                 emptyText="", asyncDetail=False, moreLoader=None, statusText=None, autoLoad=True):
+        self.title = title
+        self.menuTitle = menuTitle
+        self.loader = loader
+        self.describe = describe
+        self.detail = detail or (lambda item: describe(item))
+        self.actions = list(actions)
+        self.onActivate = onActivate
+        self.emptyText = emptyText
+        self.asyncDetail = asyncDetail
+        self.moreLoader = moreLoader
+        self.statusText = statusText
+        self.autoLoad = autoLoad
+        self.items = []
+        self.loaded = False
+        self.selection = 0
+
+
+class BrowserFrame(wx.Frame):
+    """A window with a menu bar, a list and a details box.
+
+    views: the View objects (View menu, Ctrl+1 to Ctrl+0).
+    fileMenu: Action list for the File menu (Close or Exit is added at the end).
+    extraMenus: list of (title, [Action or SEPARATOR]) placed after the view's menu.
+    """
+
+    def __init__(self, parent, title, views, fileMenu=(), extraMenus=(), helpMenu=(), size=(1000, 700),
+                 escapeCloses=True, exitLabel=None):
+        super().__init__(parent, title=title, size=size)
+        self.views = views
+        self.view = None
+        self._fileMenu = list(fileMenu)
+        self._extraMenus = list(extraMenus)
+        self._helpMenu = list(helpMenu)
+        self._exitLabel = exitLabel or _("&Close\tCtrl+W")
+        self._filter = ""
+        self._shown = []
+        self._loadSeq = 0
+        self._detailSeq = 0
+        self._menuHandlers = {}
+        self._viewMenuIds = []
+
+        panel = wx.Panel(self)
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        self._listLabel = wx.StaticText(panel, label="")
+        sizer.Add(self._listLabel, 0, wx.LEFT | wx.TOP, 8)
+        # WANTS_CHARS: without it the panel takes Enter before the list sees it.
+        self._list = wx.ListBox(panel, style=wx.LB_SINGLE | wx.WANTS_CHARS)
+        sizer.Add(self._list, 3, wx.EXPAND | wx.ALL, 8)
+        sizer.Add(wx.StaticText(panel, label=_("Details")), 0, wx.LEFT, 8)
+        self._text = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2)
+        sizer.Add(self._text, 2, wx.EXPAND | wx.ALL, 8)
+        panel.SetSizer(sizer)
+        self.CreateStatusBar()
+
+        self._list.Bind(wx.EVT_LISTBOX, lambda e: self._showDetail())
+        self._list.Bind(wx.EVT_LISTBOX_DCLICK, lambda e: self.activate())
+        self._list.Bind(wx.EVT_KEY_DOWN, self._onListKey)
+        self._list.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
+        self.Bind(wx.EVT_MENU_OPEN, self._onMenuOpen)
+        self.Bind(wx.EVT_CHAR_HOOK, self._onCharHook)
+        self._buildMenus()
+        if views:
+            self.showView(0)
+
+    # ----- opening -----
+
+    def Show(self, show=True):
+        """Every window comes to the front with the focus on its list, also when it opens after a download."""
+        result = super().Show(show)
+        if show:
+            wx.CallAfter(self._bringToFront)
+        return result
+
+    def _bringToFront(self):
+        try:
+            if self.IsIconized():
+                self.Iconize(False)
+            self.Raise()
+            self._list.SetFocus()
+        except RuntimeError:
+            pass  # closed meanwhile
+
+    # ----- menus -----
+
+    def _bindAction(self, menu, action):
+        label = action.label + (f"\t{action.key}" if action.key else "")
+        item = menu.Append(wx.ID_ANY, label)
+        self._menuHandlers[item.GetId()] = action
+        self.Bind(wx.EVT_MENU, lambda e, a=action: self.runAction(a), item)
+        return item
+
+    def _fillMenu(self, menu, actions):
+        for action in actions:
+            if action is SEPARATOR:
+                menu.AppendSeparator()
+            elif isinstance(action, tuple):  # (title, [actions]) is a submenu
+                sub = wx.Menu()
+                self._fillMenu(sub, action[1])
+                menu.AppendSubMenu(sub, action[0])
+            else:
+                self._bindAction(menu, action)
+        return menu
+
+    def _buildMenus(self):
+        bar = wx.MenuBar()
+        fileMenu = self._fillMenu(wx.Menu(), self._fileMenu)
+        if self._fileMenu:
+            fileMenu.AppendSeparator()
+        self._bindAction(fileMenu, Action(self._exitLabel.split("\t")[0], lambda item: self.Close(),
+                                          key=self._exitLabel.split("\t")[1] if "\t" in self._exitLabel else "",
+                                          needsItem=False))
+        bar.Append(fileMenu, _("&File"))
+        bar.Append(self._fillMenu(wx.Menu(), [
+            Action(_("Filter the list..."), lambda item: self.askFilter(), "Ctrl+F", needsItem=False),
+            Action(_("Clear the filter"), lambda item: self.setFilter(""), "Ctrl+Shift+F", needsItem=False),
+            SEPARATOR,
+            Action(_("Copy the selected line"), lambda item: copyAndSay(self.view.describe(item)), "Ctrl+Shift+C"),
+            Action(_("Copy the details"), lambda item: copyAndSay(self._text.GetValue()), "Ctrl+Shift+D",
+                   needsItem=False),
+            Action(_("Read the details in a window"), lambda item: self.readDetails(), "F4", needsItem=False),
+        ]), _("&Edit"))
+        viewMenu = wx.Menu()
+        self._viewMenuIds = []
+        keys = ["Ctrl+1", "Ctrl+2", "Ctrl+3", "Ctrl+4", "Ctrl+5", "Ctrl+6", "Ctrl+7", "Ctrl+8", "Ctrl+9", "Ctrl+0"]
+        for index, view in enumerate(self.views):
+            label = view.title + (f"\t{keys[index]}" if index < len(keys) else "")
+            item = viewMenu.AppendRadioItem(wx.ID_ANY, label)
+            self._viewMenuIds.append(item.GetId())
+            self.Bind(wx.EVT_MENU, lambda e, i=index: self.showView(i, focus=True), item)
+        if self.views:
+            viewMenu.AppendSeparator()
+        self._bindAction(viewMenu, Action(_("Refresh"), lambda item: self.reload(announce=True), "F5", needsItem=False))
+        self._moreAction = Action(_("Load more"), lambda item: self.loadMore(), "Ctrl+Shift+M", needsItem=False,
+                                  enabled=lambda: bool(self.view and self.view.moreLoader))
+        self._bindAction(viewMenu, self._moreAction)
+        bar.Append(viewMenu, _("&View"))
+        self._viewActionsIndex = bar.GetMenuCount()
+        bar.Append(wx.Menu(), _("&Item"))  # replaced by the current view's menu
+        for title, actions in self._extraMenus:
+            bar.Append(self._fillMenu(wx.Menu(), actions), title)
+        if self._helpMenu:
+            bar.Append(self._fillMenu(wx.Menu(), self._helpMenu), _("&Help"))
+        self.SetMenuBar(bar)
+
+    def _rebuildViewMenu(self):
+        bar = self.GetMenuBar()
+        menu = self._fillMenu(wx.Menu(), self.viewMenuActions())
+        old = bar.Replace(self._viewActionsIndex, menu, self.view.menuTitle)
+        if old:
+            old.Destroy()
+
+    def _onMenuOpen(self, event):
+        menu = event.GetMenu()
+        if not menu:
+            return
+        hasItem = self.selectedItem() is not None
+        for menuItem in self._walk(menu):
+            action = self._menuHandlers.get(menuItem.GetId())
+            if action is not None:
+                enabled = (hasItem or not action.needsItem) and (action.enabled() if action.enabled else True)
+                menuItem.Enable(bool(enabled))
+
+    def _walk(self, menu):
+        for menuItem in menu.GetMenuItems():
+            yield menuItem
+            if menuItem.GetSubMenu():
+                yield from self._walk(menuItem.GetSubMenu())
+
+    def runAction(self, action):
+        item = self.selectedItem()
+        if action.needsItem and item is None:
+            ui.message(_("Select an item first."))
+            return
+        if action.enabled and not action.enabled():
+            ui.message(_("Not available here."))
+            return
+        try:
+            again = action.handler(item)
+        except KNOWN_ERRORS as error:
+            showError(self, str(error))
+            return
+        except Exception as error:  # never fail silently
+            from .common import logError
+            logError(f"Unexpected {type(error).__name__} in {action.label}: {error}", withTrace=True)
+            showError(self, _("Unexpected error: {err}").format(err=error))
+            return
+        if again:
+            self.reload()
+
+    def _openAction(self):
+        return Action(_("Open (Enter)"), lambda item: self.activate())
+
+    def viewMenuActions(self):
+        """The view's menu: Open first, then the view's own actions."""
+        return [self._openAction(), SEPARATOR] + list(self.view.actions)
+
+    def contextActions(self):
+        """The right-click / Applications-key menu: the view's menu plus copy and read items."""
+        return self.viewMenuActions() + [
+            SEPARATOR,
+            Action(_("Copy the selected line"), lambda item: copyAndSay(self.view.describe(item))),
+            Action(_("Copy the details"), lambda item: copyAndSay(self._text.GetValue()), needsItem=False),
+            Action(_("Read the details in a window"), lambda item: self.readDetails(), needsItem=False),
+            Action(_("Refresh"), lambda item: self.reload(announce=True), needsItem=False),
+        ]
+
+    def _onContextMenu(self, event):
+        if not self.view:
+            return
+        menu = self._fillMenu(wx.Menu(), self.contextActions())
+        self._onMenuOpen(type("E", (), {"GetMenu": lambda s: menu})())
+        self._list.PopupMenu(menu)
+        menu.Destroy()
+
+    # ----- keys -----
+
+    def _onListKey(self, event):
+        if event.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and not event.HasAnyModifiers():
+            self.activate()
+            return
+        event.Skip()
+
+    def _onCharHook(self, event):
+        key = event.GetKeyCode()
+        if key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and not event.HasAnyModifiers() \
+                and wx.Window.FindFocus() is self._list:
+            self.activate()
+            return
+        if key == wx.WXK_ESCAPE and not event.HasAnyModifiers() and self._filter:
+            self.setFilter("")  # Escape never closes the window; Ctrl+W does
+            return
+        event.Skip()
+
+    def activate(self):
+        """Enter: open the selected item. Views without an Open action show the details in a window."""
+        item = self.selectedItem()
+        if item is None:
+            ui.message(_("Select an item first."))
+            return
+        if not self.view.onActivate:
+            self.readDetails()
+            return
+        self.runAction(Action("", self.view.onActivate))
+
+    # ----- views and items -----
+
+    def showView(self, index, focus=False):
+        if self.view is not None:
+            self.view.selection = self._list.GetSelection()
+        self.view = self.views[index]
+        self.GetMenuBar().Check(self._viewMenuIds[index], True)
+        self._rebuildViewMenu()
+        self._filter = ""
+        if self.view.loaded:
+            self._fill(self.view.selection)
+            self._setStatus()
+        elif self.view.autoLoad:
+            self.reload()
+        else:
+            self._fill()
+            self._setStatus()
+        if focus:
+            self._list.SetFocus()
+
+    def showViewByTitle(self, title, focus=True):
+        for index, view in enumerate(self.views):
+            if view.title == title or view is title:
+                self.showView(index, focus)
+                return view
+        return None
+
+    def selectedItem(self):
+        index = self._list.GetSelection()
+        return self._shown[index] if 0 <= index < len(self._shown) else None
+
+    def items(self):
+        return list(self.view.items) if self.view else []
+
+    def reload(self, announce=False):
+        view = self.view
+        self._loadSeq += 1
+        seq = self._loadSeq
+        self._listLabel.SetLabel(f"{view.title}: " + _("loading..."))
+        self.SetStatusText(_("Loading..."))
+
+        def done(items, error):
+            if seq != self._loadSeq or view is not self.view:
+                view.loaded = False
+                return
+            if error:
+                view.items, view.loaded = [], False
+                self._fill()
+                self._listLabel.SetLabel(f"{view.title}: {error}")
+                self.SetStatusText(error)
+                from .forms import offerSignIn
+                if not offerSignIn(self, error):
+                    ui.message(error)
+                return
+            view.items, view.loaded = list(items or []), True
+            self._fill(keep=True)
+            self._setStatus()
+            firstTime = not getattr(view, "spoken", False)
+            view.spoken = True
+            if announce or (firstTime and self.IsActive()):
+                # A list that fills in after a download is otherwise silent.
+                ui.message(self.GetStatusBar().GetStatusText())
+        runAsync(self, view.loader, done)
+
+    def reloadView(self, view):
+        """Mark another view out of date (it reloads when shown) or reload it now if it is shown."""
+        view.loaded = False
+        if view is self.view:
+            self.reload()
+
+    def loadMore(self):
+        view = self.view
+        if not view.moreLoader:
+            ui.message(_("Not available here."))
+            return
+        count = len(view.items)
+        self.SetStatusText(_("Loading..."))
+
+        def done(items, error):
+            if error:
+                showError(self, error)
+                return
+            items = items or []
+            if not items:
+                ui.message(_("No more items."))
+                self._setStatus()
+                return
+            first = len(self._shown)
+            view.items.extend(items)
+            self._fill(keep=False)
+            self._setStatus()
+            if first < len(self._shown):
+                self._list.SetSelection(first)
+                self._showDetail()
+            self._list.SetFocus()
+            ui.message(_("{count} more loaded.").format(count=len(items)))
+        runAsync(self, lambda: view.moreLoader(count), done)
+
+    def _matches(self, item):
+        words = self._filter.lower().split()
+        if not words:
+            return True
+        text = self.view.describe(item).lower()
+        return all(w in text for w in words)
+
+    def _fill(self, selection=None, keep=False):
+        previous = self._list.GetStringSelection() if keep else ""
+        self._shown = [item for item in self.view.items if self._matches(item)]
+        self._list.Set([self.view.describe(item) for item in self._shown])
+        if self._shown:
+            index = wx.NOT_FOUND
+            if previous:
+                index = self._list.FindString(previous)
+            if index == wx.NOT_FOUND and selection is not None and 0 <= selection < len(self._shown):
+                index = selection
+            self._list.SetSelection(index if index != wx.NOT_FOUND else 0)
+        self._showDetail()
+
+    def _setStatus(self):
+        view = self.view
+        if view.statusText:
+            text = view.statusText(view.items)
+        elif view.items:
+            text = _("{count} item(s)").format(count=len(view.items))
+        else:
+            text = view.emptyText or _("Nothing to show.")
+        if self._filter:
+            text += " " + _("(filter {words}: {count} shown)").format(words=self._filter, count=len(self._shown))
+        self._listLabel.SetLabel(f"{view.title}: {text}")
+        self.SetStatusText(text)
+
+    def _showDetail(self):
+        item = self.selectedItem()
+        self._detailSeq += 1
+        if item is None:
+            self._text.SetValue("")
+            return
+        if not self.view.asyncDetail:
+            try:
+                self._text.SetValue(self.view.detail(item) or "")
+            except KNOWN_ERRORS as error:
+                self._text.SetValue(str(error))
+            return
+        seq = self._detailSeq
+        self._text.SetValue(_("Loading..."))
+        view = self.view
+
+        def done(text, error):
+            if seq == self._detailSeq:
+                self._text.SetValue(text if text is not None else (error or ""))
+        runAsync(self, lambda: view.detail(item), done)
+
+    # ----- filter and details -----
+
+    def askFilter(self):
+        text = askText(self, _("Show only lines that contain all these words"), _("Filter the list"),
+                       default=self._filter)
+        if text is not None:
+            self.setFilter(text.strip())
+
+    def setFilter(self, text):
+        self._filter = text
+        self._fill()
+        self._setStatus()
+        self._list.SetFocus()
+        ui.message(_("{count} shown.").format(count=len(self._shown)) if text else _("Filter cleared."))
+
+    def readDetails(self):
+        from .textwin import TextFrame
+        TextFrame(self, self.view.title, self._text.GetValue())
+
+    def detailsText(self):
+        return self._text.GetValue()
+
+    def say(self, text):
+        self.SetStatusText(text)
+        ui.message(text)

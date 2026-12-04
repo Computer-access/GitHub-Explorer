@@ -1,0 +1,368 @@
+"""Builds every window of the program with the real wxPython (hidden), with a fake GitHub, and checks:
+
+- no buttons in the main, repository and item windows (everything is in menus);
+- only two Tab stops in those windows: the list and the details;
+- no shortcut key used twice and no menu-bar letter used twice, in every view;
+- every menu action of every view runs without an unexpected error (dialogs are answered with Cancel or No).
+
+Run: python tests/test_windows.py      (TEST_LANG=kn runs it in Kannada)
+"""
+import os
+import re
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from helpers import GIT, check, git, makeRepos
+
+import wx  # noqa: E402
+
+app = wx.App(False)
+wx.Frame.Show = lambda self, show=True: True  # keep windows off the screen
+problems, errorsShown, opened = [], [], []
+
+# answer every question with Cancel or No; never open real programs or pages
+wx.MessageBox = lambda message, *a, **k: (errorsShown.append(str(message)), wx.NO)[1]
+for _cls in (wx.Dialog, wx.DirDialog, wx.FileDialog, wx.SingleChoiceDialog, wx.TextEntryDialog, wx.MessageDialog):
+    _cls.ShowModal = lambda self: (opened.append(self.GetTitle()), wx.ID_CANCEL)[1]
+wx.LaunchDefaultBrowser = lambda url, *a, **k: opened.append("browser " + str(url)) or True
+os.startfile = lambda path, *a, **k: opened.append("startfile " + str(path))
+
+from ghx import appstate, browser, flows  # noqa: E402
+
+REPO = {"full_name": "o/r", "name": "r", "default_branch": "main", "html_url": "https://github.com/o/r",
+        "clone_url": "https://github.com/o/r.git", "topics": ["nvda"], "private": True, "stargazers_count": 3,
+        "permissions": {"push": True}, "owner": {"login": "o"}}
+PULL = {"number": 4, "title": "Feature", "state": "open", "head": {"ref": "dev", "sha": "abc"}, "base": {"ref": "main"},
+        "user": {"login": "me"}, "body": "text", "mergeable": True, "html_url": "h"}
+ISSUE = {"number": 1, "title": "Bug", "state": "open", "user": {"login": "a"}, "labels": [{"name": "bug"}],
+         "comments": 1, "body": "body", "html_url": "h"}
+RELEASE = {"id": 1, "name": "v1", "tag_name": "v1", "body": "notes", "html_url": "h",
+           "assets": [{"id": 5, "name": "demo.nvda-addon", "size": 2048,
+                       "browser_download_url": "https://github.com/o/r/releases/download/v1/demo.nvda-addon"}]}
+DATA = {
+    "/user": {"login": "me", "followers": 1, "html_url": "h"},
+    "/users/someone": {"login": "someone", "html_url": "h"},
+    "/repos/o/r": REPO,
+    "/repos/o/r/branches": [{"name": "main"}, {"name": "dev"}],
+    "/repos/o/r/releases": [RELEASE],
+    "/repos/o/r/tags": [{"name": "v1"}],
+    "/repos/o/r/issues": [ISSUE],
+    "/repos/o/r/issues/1": ISSUE,
+    "/repos/o/r/issues/1/comments": [{"id": 11, "user": {"login": "me"}, "body": "hello", "created_at": "2026"}],
+    "/repos/o/r/issues/4/comments": [],
+    "/repos/o/r/pulls": [PULL],
+    "/repos/o/r/pulls/4": PULL,
+    "/repos/o/r/pulls/4/files": [{"filename": "a.py", "status": "modified", "additions": 1, "deletions": 0,
+                                  "patch": "@@"}],
+    "/repos/o/r/pulls/4/reviews": [{"user": {"login": "x"}, "state": "APPROVED"}],
+    "/repos/o/r/pulls/4/comments": [],
+    "/repos/o/r/commits/abc/check-runs": {"check_runs": []},
+    "/repos/o/r/commits/abc/status": {"statuses": []},
+    "/repos/o/r/labels": [{"name": "bug"}],
+    "/repos/o/r/assignees": [{"login": "me"}],
+    "/repos/o/r/contents/": [{"type": "dir", "name": "docs", "path": "docs", "sha": "1"},
+                             {"type": "file", "name": "README.md", "path": "README.md", "size": 10, "sha": "2"}],
+    "/repos/o/r/contents/README.md": {"type": "file", "content": "IyBIaQo=", "sha": "2", "size": 5},
+    "/repos/o/r/commits": [{"sha": "abcdef1234", "html_url": "h",
+                            "commit": {"message": "Fix it", "author": {"name": "me", "date": "2026-11-30T10:00:00Z"}}}],
+    "/repos/o/r/commits/abcdef1234": {"sha": "abcdef1234", "commit": {"message": "Fix it"}, "files": []},
+    "/repos/o/r/actions/runs": {"total_count": 1, "workflow_runs": [
+        {"id": 3, "name": "CI", "status": "completed", "conclusion": "failure", "run_number": 7, "head_branch": "main",
+         "event": "push", "created_at": "2026-11-30T10:00:00Z", "html_url": "h"}]},
+    "/repos/o/r/actions/runs/3/jobs": {"total_count": 1, "jobs": [
+        {"id": 8, "name": "build", "status": "completed", "conclusion": "failure",
+         "steps": [{"number": 1, "name": "Checkout", "status": "completed", "conclusion": "success"}]}]},
+    "/repos/o/r/actions/workflows": {"total_count": 1, "workflows": [{"id": 2, "name": "CI"}]},
+    "/notifications": [{"id": "7", "reason": "mention", "updated_at": "2026", "unread": True,
+                        "subject": {"title": "T", "type": "Issue", "url": "https://api.github.com/repos/o/r/issues/1"},
+                        "repository": {"full_name": "o/r", "html_url": "h"}}],
+    "/user/repos": [REPO],
+    "/user/orgs": [],
+    "/user/emails": [{"email": "a@b.c", "primary": True, "verified": True}],
+    "/user/keys": [{"id": 1, "title": "pc", "key": "ssh-ed25519 AAAA", "created_at": "2026"}],
+    "/user/memberships/orgs": [{"organization": {"login": "org"}, "role": "admin", "state": "active",
+                                "user": {"login": "me"}},
+                               {"organization": {"login": "club"}, "role": "member", "state": "pending"}],
+    "/orgs/org": {"login": "org", "name": "Org", "public_repos": 1, "default_repository_permission": "read",
+                  "html_url": "https://github.com/org", "created_at": "2026-01-01T00:00:00Z"},
+    "/orgs/org/members": [{"login": "me", "html_url": "h"}, {"login": "pal", "html_url": "h"}],
+    "/orgs/org/invitations": [{"id": 21, "login": "newbie", "role": "direct_member", "inviter": {"login": "me"},
+                               "created_at": "2026-11-30T10:00:00Z"}],
+    "/orgs/org/outside_collaborators": [{"login": "helper", "html_url": "h"}],
+    "/orgs/org/teams": [{"id": 31, "name": "Core", "slug": "core", "privacy": "closed", "html_url": "h"}],
+    "/orgs/org/repos": [dict(REPO, full_name="org/tool", name="tool")],
+    "/orgs/org/teams/core/members": [{"login": "pal", "html_url": "h"}],
+    "/orgs/org/teams/core/repos": [dict(REPO, full_name="org/tool", name="tool", permissions={"push": True})],
+    "/user/subscriptions": [REPO],
+    "/user/followers": [{"login": "f"}],
+    "/gists": [{"id": "g1", "description": "Notes", "public": False, "files": {"a.md": {}}, "html_url": "h"}],
+    "/gists/g1": {"id": "g1", "description": "Notes", "files": {"a.md": {"content": "x"}}, "html_url": "h"},
+    "/search/issues": {"items": [dict(ISSUE, repository_url="https://api.github.com/repos/o/r")]},
+}
+
+
+class _NoNetwork:
+    def open(self, *a, **k):
+        raise OSError("no network in the test")
+
+
+class FakeApi:
+    _base = "https://api.github.com"
+    _token = "fake"
+    _opener = _NoNetwork()
+
+    def request(self, method, path, body=None, params=None, rawAccept=None, extraHeaders=None):
+        return DATA.get(path, {} if method == "GET" else {"id": 1, "number": 9, "full_name": "o/x"}), {}
+
+    def getAll(self, path, params=None, limit=500):
+        value = DATA.get(path, [])
+        return value if isinstance(value, list) else []
+
+    def getPages(self, path, key, params=None, limit=300):
+        value = DATA.get(path, {})
+        return value.get(key, []) if isinstance(value, dict) else []
+
+    def currentUser(self):
+        return "me"
+
+    def check(self, path):
+        return False
+
+    def requestBytes(self, path, params=None, accept=None):
+        return b"# Hello\n"
+
+    def graphql(self, query, variables=None):
+        return {"user": {"status": {"message": "Working"}, "pinnedItems": {"nodes": []},
+                         "contributionsCollection": {"contributionCalendar": {"totalContributions": 2, "weeks": [
+                             {"contributionDays": [{"date": "2026-11-29", "contributionCount": 2}]}]}}}}
+
+    def rateLimit(self):
+        return {"remaining": 4999, "limit": 5000, "reset": 0}
+
+    def redirectTarget(self, path, params=None):
+        raise flows.ApiError("no downloads in the test")
+
+
+class Mem:
+    def __init__(self): self.d = {"GitHubExplorer/token/me": "fake-token"}
+    def write(self, t, v): self.d[t] = v
+    def read(self, t): return self.d.get(t)
+    def delete(self, t): self.d.pop(t, None)
+
+
+def pump(seconds=1.5):
+    end = time.time() + seconds
+    while time.time() < end:
+        wx.SafeYield(None, True)
+        app.ProcessPendingEvents()
+        time.sleep(0.02)
+
+
+data = Path(tempfile.mkdtemp())
+appstate.init(data, credentialBackend=Mem())
+appstate.settings.set("accounts", ["me"])
+appstate.settings.set("activeAccount", "me")
+appstate.apiFactory = lambda token: FakeApi()
+appstate.settings.toggleBookmark("o/r")
+check(appstate.api() is not None and appstate.gitExe, "signed in (fake) and git found")
+
+base = makeRepos()
+repoPath = base / "local"
+git(repoPath, "remote", "set-url", "origin", "https://github.com/o/r.git")
+(repoPath / "notes.md").write_text("# Notes\n", encoding="utf-8")
+appstate.repoStore.save([str(repoPath)])
+
+from ghx.itemframes import (IssueFrame, LocalCommitFrame, ProfileFrame, PullFrame, RemoteCommitFrame,  # noqa: E402
+                            RunFrame, SettingsFrame)
+from ghx.mainframe import MainFrame  # noqa: E402
+from ghx.orgframe import OrgFrame, TeamFrame  # noqa: E402
+from ghx.repoframe import RepoFrame  # noqa: E402
+from ghx.textwin import EditorFrame, TextFrame  # noqa: E402
+
+
+def mnemonic(label):
+    match = re.search(r"&([^&])", label or "")
+    return match.group(1).lower() if match else None
+
+
+def walkWindows(win):
+    for child in win.GetChildren():
+        if isinstance(child, wx.TopLevelWindow):
+            continue
+        yield child
+        yield from walkWindows(child)
+
+
+def menuItems(menu):
+    for item in menu.GetMenuItems():
+        yield item
+        if item.GetSubMenu():
+            yield from menuItems(item.GetSubMenu())
+
+
+def auditFrame(frame, name, isBrowser=True):
+    controls = list(walkWindows(frame))
+    buttons = [c.GetLabel() for c in controls if isinstance(c, wx.Button)]
+    if buttons:
+        problems.append(f"{name}: buttons {buttons}")
+    if isBrowser:
+        stops = [c for c in controls if c.AcceptsFocusFromKeyboard() and c.IsShown() and not isinstance(c, wx.Panel)]
+        if len(stops) != 2:
+            problems.append(f"{name}: {len(stops)} Tab stops: {[type(c).__name__ for c in stops]}")
+    bar = frame.GetMenuBar()
+    titles = [bar.GetMenuLabel(i) for i in range(bar.GetMenuCount())]
+    keys = [mnemonic(t) for t in titles if mnemonic(t)]
+    for key in set(keys):
+        if keys.count(key) > 1:
+            problems.append(f"{name}: menu letter {key!r} twice in {titles}")
+    accels = {}
+    for i in range(bar.GetMenuCount()):
+        for item in menuItems(bar.GetMenu(i)):
+            label = item.GetItemLabel()
+            if "\t" in label:
+                accel = label.split("\t", 1)[1].lower()
+                accels.setdefault(accel, []).append(f"{titles[i]}: {label.split(chr(9))[0]}")
+    for accel, where in accels.items():
+        if len(where) > 1:
+            problems.append(f"{name}: shortcut {accel} used by {where}")
+
+
+def exerciseBrowser(frame, name, runActions=True):
+    for index, view in enumerate(frame.views):
+        frame.showView(index)
+        pump(0.8)
+        label = f"{name} / {view.title}"
+        auditFrame(frame, label)
+        status = frame._listLabel.GetLabel()
+        if "Unexpected error" in status or "Traceback" in status:
+            problems.append(f"{label}: {status}")
+        if not runActions:
+            continue
+        flat = []
+        for action in frame.contextActions():  # the right-click menu: Open, the view's menu, copy and read
+            if isinstance(action, tuple):
+                flat += [a for a in action[1] if isinstance(a, browser.Action)]
+            elif action is not None:
+                flat.append(action)
+        if not frame.contextActions()[0].label.startswith(_("Open (Enter)")):
+            problems.append(f"{label}: the menu does not start with Open (Enter)")
+        for action in flat:
+            before = len(errorsShown)
+            try:
+                frame.runAction(action)
+                pump(0.3)
+            except Exception as error:  # an action crashed
+                problems.append(f"{label} / {action.label}: {type(error).__name__}: {error}")
+            for message in errorsShown[before:]:
+                if "Unexpected error" in message:
+                    problems.append(f"{label} / {action.label}: {message}")
+    print(f"exercised {name}: {len(frame.views)} views")
+
+
+main = MainFrame()
+pump(1.5)
+check(main.localView.items and "main" in main.localView.items[0]["summary"], "main window lists the repository")
+main._offerGit()  # the start question about Git for Windows (answered Not now)
+check(not appstate.settings.get("gitOfferOff", False), "Not now does not switch the question off")
+exerciseBrowser(main, "main window")
+for title, actions in main._extraMenus:
+    for action in actions:
+        if action is None or isinstance(action, tuple) or "Exit" in action.label:
+            continue
+        before = len(errorsShown)
+        try:
+            main.runAction(action)
+            pump(0.3)
+        except Exception as error:
+            problems.append(f"main window menu {title} / {action.label}: {type(error).__name__}: {error}")
+        for message in errorsShown[before:]:
+            if "Unexpected error" in message:
+                problems.append(f"main window menu {title} / {action.label}: {message}")
+
+frames = []
+repoFrame = RepoFrame(main, path=str(repoPath))
+pump(1.0)
+check(len(repoFrame.views) == 11, "repository window: 4 local views and 7 GitHub views")
+exerciseBrowser(repoFrame, "repository window")
+for title, actions in repoFrame._extraMenus:
+    for action in actions:
+        if action is None or isinstance(action, tuple):
+            continue
+        if "Delete the repository" in action.label or "Open the folder" in action.label:
+            continue
+        try:
+            repoFrame.runAction(action)
+            pump(0.3)
+        except Exception as error:
+            problems.append(f"repository menu {title} / {action.label}: {type(error).__name__}: {error}")
+remoteFrame = RepoFrame(main, slug=("o", "r"))
+pump(1.0)
+check(len(remoteFrame.views) == 7, "GitHub-only repository window: 7 views")
+exerciseBrowser(remoteFrame, "GitHub repository window", runActions=False)
+
+api = FakeApi()
+items = [
+    ("issue window", IssueFrame(main, api, "o", "r", ISSUE)),
+    ("pull request window", PullFrame(main, api, "o", "r", PULL)),
+    ("run window", RunFrame(main, api, "o", "r", DATA["/repos/o/r/actions/runs"]["workflow_runs"][0])),
+    ("profile window", ProfileFrame(main, api)),
+    ("other profile window", ProfileFrame(main, api, "someone")),
+    ("settings window", SettingsFrame(main, api)),
+    ("remote commit window", RemoteCommitFrame(main, api, "o", "r", "abcdef1234")),
+    ("organization window", OrgFrame(main, api, "org", DATA["/user/memberships/orgs"][0])),
+    ("team window", TeamFrame(main, api, "org", DATA["/orgs/org/teams"][0])),
+]
+check(len(items[-2][1].views) == 6 and len(items[-1][1].views) == 2, "organization window 6 views, team window 2")
+from ghx.gitcli import commitLog  # noqa: E402
+items.append(("local commit window", LocalCommitFrame(main, GIT, str(repoPath), commitLog(GIT, str(repoPath))[0])))
+pump(1.0)
+for name, frame in items:
+    exerciseBrowser(frame, name, runActions=name in ("issue window", "pull request window", "run window",
+                                                     "organization window", "team window"))
+    for title, actions in (frame._extraMenus if "organization" in name or "team" in name else ()):
+        for action in actions:
+            if action is None or isinstance(action, tuple):
+                continue
+            before = len(errorsShown)
+            try:
+                frame.runAction(action)
+                pump(0.3)
+            except Exception as error:
+                problems.append(f"{name} menu {title} / {action.label}: {type(error).__name__}: {error}")
+            for message in errorsShown[before:]:
+                if "Unexpected error" in message:
+                    problems.append(f"{name} menu {title} / {action.label}: {message}")
+
+viewer = TextFrame(main, "t", pager=lambda p: ("x" * 10, p, 3))
+auditFrame(viewer, "text viewer", isBrowser=False)
+editor = EditorFrame(main, "README.md", "text", commit=lambda t, m: None, remote=True)
+auditFrame(editor, "remote editor", isBrowser=False)
+localEditor = EditorFrame(main, "a.txt", "text", save=lambda t: None, commit=lambda t, m: None)
+auditFrame(localEditor, "local editor", isBrowser=False)
+check(viewer.GetStatusBar().GetStatusText() == _("Part {n} of {count}").format(n=1, count=3), "viewer shows parts")
+
+print("dialogs opened during the test:", len(opened))
+for frame in [viewer, editor, localEditor] + [f for _n, f in items] + [repoFrame, remoteFrame]:
+    try:
+        frame.Destroy()
+    except RuntimeError:
+        pass
+main.Destroy()
+pump(0.3)
+for window in wx.GetTopLevelWindows():  # windows that actions opened (viewers, web pages)
+    try:
+        window.Destroy()
+    except RuntimeError:
+        pass
+pump(0.3)
+if problems:
+    print("PROBLEMS:")
+    for p in problems:
+        print("  " + p)
+    sys.stdout.flush()
+    os._exit(1)
+print("WINDOW TEST PASSED")
+sys.stdout.flush()
+os._exit(0)  # web view windows can delay a normal exit

@@ -1,0 +1,117 @@
+# GitHub Explorer user guide
+
+GitHub Explorer is a portable program for working with Git and GitHub with a screen reader. Everything you can do is in the menus. There are no buttons to tab through: in every window, Tab moves only between the list and the details.
+
+## How every window works
+
+* The list shows the current view. Its name and the number of items are read with the list.
+* Details of the selected item are below the list. Press Tab to read them, or F4 to read them in a window.
+* Enter opens the selected item, in every list. Where there is nothing to open, Enter shows the details in a window.
+* The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details and refresh. The same items are in the view's menu in the menu bar.
+* View menu: Ctrl+1 to Ctrl+0 switch views, F5 refreshes, Ctrl+Shift+M loads more.
+* Edit menu: Ctrl+F filters the list (every word must match), Ctrl+Shift+F clears the filter, Ctrl+Shift+C copies the selected line, Ctrl+Shift+D copies the details.
+* The menu after the View menu belongs to the current view: Repository, Notification, Issue, Release and so on.
+* Escape does not close windows (it only clears a filter). Switch views with Ctrl+1 to Ctrl+0; close a window with Ctrl+W, or Alt+F4.
+* Uploads: wherever you upload or attach, a list collects files and folders together. Ctrl+O adds files, Ctrl+Shift+O adds folders (several at once), Delete removes one, Enter starts. Folders keep their structure on GitHub; for a release each folder becomes a ZIP file. A file already in a release can be replaced.
+* If something goes wrong, the message explains GitHub's reason, and Tools, Open the error log shows what happened.
+* In text windows: Ctrl+F finds, F3 finds the next match, Ctrl+G goes to a line. In editors Ctrl+S saves, or commits to GitHub.
+
+## First start and signing in
+
+1. Git: repositories on your computer need git. GitHub Explorer uses Git for Windows, or the git of GitHub Desktop. When neither is there, it asks at start: Download and install, Not now, or Don't ask again. Download and install gets the newest Git for Windows from its official GitHub releases, checks it with its published SHA-256, and installs it silently (Windows may ask for permission). You can do this any time: Tools, Download and install Git for Windows. Everything on GitHub itself works without git. Tools, Set the git path chooses another git.exe.
+2. At the first start the program offers to sign in (later: Account, Sign in to GitHub). Choose one way:
+   * Quick (recommended): GitHub's page opens with every permission already ticked. Choose the expiration (for example No expiration), press Generate token, then press the Copy button next to the token. The program notices the copied token by itself, checks it, signs you in and clears the clipboard. Pasting into the box also works.
+   * Device code with your own OAuth app: the first time, the program opens the page for a new OAuth app and picks up the copied Client ID by itself; after that a code is copied and you enter it on GitHub.
+3. The sign-in is kept in Windows Credential Manager, never in a file. If GitHub stops accepting it (for example when a token expires), the program says so and offers to sign in again.
+
+## Your changes on GitHub
+
+Edit files on your computer as usual (in any program). Then, on the repository (main window, Local repositories, or the Repository menu of the repository window):
+
+* Send changes to GitHub (Ctrl+Shift+U): lists the changed files, asks what you changed (the commit message), commits, gets GitHub's new commits first and sends yours. It never forces anything. If your work and GitHub's change the same lines, nothing is lost or sent, and the program tells you.
+* Get changes from GitHub (Ctrl+U): brings GitHub's new commits to your computer.
+* Sync with GitHub (Ctrl+Shift+Y): gets and sends in one step.
+* Publish to GitHub: a folder that is not on GitHub yet becomes a new GitHub repository (private by default) with everything in it. File, Make a folder a repository prepares any folder first.
+* The commit name and email are taken from your GitHub account when git does not know them yet.
+* Before a new release, the program checks whether work on your computer is not on GitHub yet and offers to send it first, so the release contains it.
+* If your work and GitHub's new commits change the same lines, the program offers to combine them with a merge: you then choose, file by file, which lines to keep (see the next section).
+
+## The GitHub Desktop options (repository window)
+
+Everything GitHub Desktop does with a repository on your computer is in the repository window:
+
+* Changes view: commit some files (tick the files), discard the changes of a file (Del) or of all files (Ctrl+Shift+Del); discarded versions go to the Recycle Bin, so nothing is lost. Ignore a file, all files of its kind or its folder (adds to .gitignore). Leave changes aside (stash). The status bar says the branch, a waiting merge and how many change sets are left aside.
+* Switching branch with changes that are not committed asks, like GitHub Desktop: leave them on this branch (they come back when you switch back; the program asks to put them back), or bring them to the new branch.
+* Repository menu: undo the last commit (Ctrl+Z; its changes stay in the files), change the last commit (amend: message and the current changes), leave changes aside, changes left aside (put back or delete), merge a branch into the current branch, update from the main branch (gets main from GitHub, or from the original repository in a fork, and merges it), open a command prompt here. Undo and change are refused for a commit that is already on GitHub.
+* Conflicts: when a merge, revert or copied commit finds lines changed on both sides, the files show as conflict in the Changes view. For each file choose use my version, use their version, or edit it and mark it as fixed (the program refuses while the <<<<<<< and >>>>>>> lines are still in it). Then Repository, Finish the merge. Repository, Cancel the merge puts everything back as before.
+* Commits view: revert a commit (a new commit that takes it back; the safe way for commits already on GitHub), copy a commit to the current branch (cherry-pick), create a tag on a commit (Ctrl+T, optionally sent to GitHub).
+* Branches and tags view: merge into the current branch, rename a branch (F2), delete a branch or tag (Del; asks again when commits would be lost, and offers to delete it on GitHub too), send a tag to GitHub.
+* Pull requests view: check out on this computer, to try someone's pull request; it becomes the branch pr/<number>.
+
+## Suggesting changes to someone else's repository (fork and pull request)
+
+You may not change another person's repository directly. On GitHub you suggest changes with a pull request: your changes go to your own copy (a fork), and the owner decides whether to take them. GitHub Explorer does all of that in one step.
+
+1. Get the repository onto your computer: in a repository window (or Search results), Repository, Fork and clone to this computer. This makes your fork (or uses the one you have), clones it and adds it to Local repositories. A plain clone of the original also works.
+2. Change the files in that folder with any program.
+3. Repository, Send changes to the owner (pull request) (Ctrl+Shift+G). In a clone of your own fork, Send changes to GitHub also asks at the end whether to send them to the owner now, as GitHub Desktop does. The form says where your changes go, lists the changed files and asks for a title (also the commit message) and an optional description for the owner. The program makes your fork when needed, puts the work on its own branch, sends it to your fork and opens the pull request in the original repository. It offers to open the pull request so you can read the owner's answer.
+4. More changes for the same pull request: you stay on that branch, so Send changes to GitHub (Ctrl+Shift+U) adds them to it. Sending changes to the owner again on the same branch also adds to the open pull request.
+5. A new, unrelated suggestion: switch back to the main branch (Ctrl+B) first, then send to the owner again; a new branch and a new pull request are made.
+
+* If you choose Send changes to GitHub in a repository you may not write to, the program offers to send to the owner instead.
+* If you may write to the repository (your own or as a collaborator), no fork is used: the branch goes to the repository itself and the pull request stays inside it.
+* Get the original repository's new changes (update my fork): brings the original's new commits into your fork on GitHub, and to this computer when you are on the main branch. Nothing is merged by force; if your fork's main branch has its own commits, the program says so.
+* For a fork that is only on GitHub: Repository, New pull request to the original repository, chooses the branch of your fork and the target branch of the original.
+
+## Main window
+
+Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notifications (Ctrl+3), My work (Ctrl+4), Bookmarks (Ctrl+5), Gists (Ctrl+6), Search results (Ctrl+7), Add-on store submissions (Ctrl+8), Organizations (Ctrl+9).
+
+* File: add a local repository (Ctrl+O), scan a folder, clone (Ctrl+Shift+O), new repository on GitHub (Ctrl+Shift+N), open a link or repository (Ctrl+L), search GitHub (Ctrl+E).
+* Repository (local repositories): open, update from GitHub (Ctrl+U: fetch and fast-forward pull; never merges, refuses with local changes), commit all changes (Ctrl+K), open the folder, open on GitHub, remove from the list (Del, files stay).
+* Repository (my GitHub repositories): open, clone, star, fork, bookmark, copy links, delete on GitHub (Del, you type the name), sort.
+* Notification: open the issue or pull request in the program, mark as read or done, mute, mark all as read, show unread, all or involving me.
+* Account: sign in, other accounts, switch account, sign out, my profile (Ctrl+P), find a person, GitHub settings, sign-in status.
+* Add-on Store: submit an add-on release to the NVDA Add-on Store, install an add-on from a release, new release with an add-on file, my store submissions, store rules.
+* Tools: settings (language, background notification check, sounds, folders), git path, check notifications now, open the data folder.
+
+## Repository window
+
+Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions.
+
+* Repository menu: update from GitHub (Ctrl+U), commit all (Ctrl+K), switch branch (Ctrl+B), new branch, README, upload files or a folder to GitHub, ZIP download, settings, topics, star, fork, bookmark, clone, delete on GitHub.
+* Changes: read the changes, edit, commit one file (Ctrl+Shift+K).
+* Commits: open a commit (files and their diffs), new branch from a commit, filter by author or path.
+* Files (on the computer): open, Backspace goes up, edit (Ctrl+E) and commit, new file (Ctrl+N), new folder, rename or move (F2), copy, Recycle Bin (Del), add from the computer.
+* Files on GitHub: the same without cloning; each change is one commit. Switch branch on GitHub (Ctrl+Shift+H), history (Ctrl+H), download, copy links, create or delete a branch.
+* Issues: open (the whole conversation with menus for comments), new issue (Ctrl+N, with the repository's templates and forms), comment (Ctrl+R), close as completed or not planned, filter.
+* Pull requests: open (conversation, changed files, reviews, code comments, checks), new (Ctrl+N), merge (Ctrl+M, checked first), submit review, close or reopen.
+* Releases: new (Ctrl+N, with files), edit (Ctrl+E), delete (Del), attach files, download, copy a download link, submit to the NVDA Add-on Store (Ctrl+Shift+S), install the add-on in NVDA.
+* Actions: open a run (jobs, steps, logs), re-run failed jobs (Ctrl+Shift+R), cancel, run a workflow (Ctrl+N), filter.
+* Add-on Store menu: submit or install from one of this repository's releases.
+
+## Organizations
+
+Main window, Organizations (Ctrl+9, also Account, My organizations) lists your organizations with your role. Enter opens one; an invitation you have not accepted yet is offered for accepting first.
+
+* Organization window views: About, Members, Pending invitations, Teams, Repositories, Outside collaborators.
+* Organization menu: edit the organization settings (Ctrl+E: name, description, email, website, location, default permission of members, whether members can create repositories), invite someone by user name or email (Ctrl+I, as member or owner, optionally into teams), new team (Ctrl+Shift+N), new repository in the organization (Ctrl+N), web pages (billing, security, member privileges and more).
+* Members: change the role, owner or member (Ctrl+R), add to a team (Ctrl+T), remove from the organization (Del).
+* Pending invitations: cancel (Del). Outside collaborators: invite to become a member, remove (Del).
+* Teams: Enter opens the team window (Members and Team repositories): add a member (Ctrl+I), maintainer or member (Ctrl+R), give access to a repository (Ctrl+N) with read, triage, write, maintain or admin permission, change the permission (Ctrl+R), remove (Del). Edit or delete a team in the Team menu of the organization window.
+* Repositories: give a team access (Ctrl+T), repository settings, clone.
+* Creating an organization and leaving one are only possible on GitHub's website; the menus open the right page.
+* Managing members and teams needs the owner role. If GitHub refuses, sign out and sign in again once, so the sign-in also allows managing organizations (admin:org).
+
+## The NVDA Add-on Store
+
+NV Access accepts add-ons through a form on GitHub. GitHub Explorer reads the add-on file of the release, shows which versions are already in the store, checks the values and opens the form already filled in. Check it in the browser and press Submit new issue. NV Access's automation then checks the add-on and answers in that issue; read the answers in Add-on store submissions (Ctrl+8).
+
+## Portable use and safety
+
+* Settings, the repository list and bookmarks are in the data folder next to the program (Tools, Open the data folder). Copy the whole folder to take it along. Sign-ins stay in each computer's Credential Manager, so sign in once on a new computer.
+* Changes go to GitHub only when you choose Send changes or Sync, and never with force. Uploads to GitHub make normal commits. Local deletes go to the Recycle Bin. Deleting a GitHub repository needs the typed name.
+* Downloads of logs and archives never send your sign-in to the download server.
+* Installer: instead of the portable folder, GitHubExplorer-Setup installs the program for your Windows user only (no administrator rights), in Local AppData\Programs\GitHub Explorer, with a Start menu shortcut and an optional desktop shortcut. Uninstalling keeps the data folder with your settings.
+
+License: GNU General Public License version 3.

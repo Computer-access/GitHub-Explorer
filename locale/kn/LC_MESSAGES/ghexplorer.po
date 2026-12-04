@@ -4129,3 +4129,6 @@ msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊ�
 
 msgid "{owner} is not your own account. An organization must allow GitHub Explorer before it may send to its repositories. Open the page where you allow it now? There, press Grant (owners) or Request next to {owner}, then send again."
 msgstr "{owner} ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲ. ಸಂಸ್ಥೆಯ ರೆಪೊಸಿಟರಿಗಳಿಗೆ ಕಳುಹಿಸುವ ಮೊದಲು ಆ ಸಂಸ್ಥೆ GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಡಬೇಕು. ಅನುಮತಿ ಕೊಡುವ ಪುಟವನ್ನು ಈಗ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ {owner} ಪಕ್ಕದಲ್ಲಿ Grant (ಮಾಲೀಕರು) ಅಥವಾ Request ಒತ್ತಿ, ನಂತರ ಮತ್ತೆ ಕಳುಹಿಸಿ."
+
+msgid "Fol&der"
+msgstr "ಫೋಲ್ಡರ್ (&D)"

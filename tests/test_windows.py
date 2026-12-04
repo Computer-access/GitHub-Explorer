@@ -217,6 +217,15 @@ def auditFrame(frame, name, isBrowser=True):
             problems.append(f"{name}: {len(stops)} Tab stops: {[type(c).__name__ for c in stops]}")
     bar = frame.GetMenuBar()
     titles = [bar.GetMenuLabel(i) for i in range(bar.GetMenuCount())]
+    names = [re.sub(r"\s*\(&.\)", "", t).replace("&", "").strip().lower() for t in titles]
+    for menuName in set(names):
+        if names.count(menuName) > 1:
+            problems.append(f"{name}: the menu {menuName!r} is in the menu bar twice: {titles}")
+    # "File" and "Files" (Kannada ಕಡತ and ಕಡತಗಳು) sound like the same menu twice
+    stems = [n.rstrip("s") if n.isascii() else n.removesuffix("ಗಳು") for n in names]
+    for stem in set(stems):
+        if stems.count(stem) > 1 and names.count(stem) <= 1:
+            problems.append(f"{name}: two menus sound alike ({stem!r}): {titles}")
     keys = [mnemonic(t) for t in titles if mnemonic(t)]
     for key in set(keys):
         if keys.count(key) > 1:

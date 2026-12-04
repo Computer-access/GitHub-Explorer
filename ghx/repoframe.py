@@ -335,7 +335,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             ],
             onActivate=self._switchTo, emptyText=_("No branches."))
         self.filesView = View(
-            _("Files"), _("Fi&les"), self._loadLocalDir, self._describeLocal, self._previewLocal, asyncDetail=True,
+            _("Files"), _("Fol&der"), self._loadLocalDir, self._describeLocal, self._previewLocal, asyncDetail=True,
             actions=[
                 Action(_("Go up one folder"), lambda e: self._localUp(), "Back", needsItem=False),
                 Action(_("Edit..."), self._editLocal, "Ctrl+E"),
@@ -540,7 +540,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                      Action(_("Read the README"), lambda line: self._readme(), needsItem=False)],
             emptyText=_("Loading..."))
         self.remoteFilesView = View(
-            _("Files on GitHub"), _("Fi&les"), self._loadRemoteDir, self._describeRemote, self._previewRemote,
+            _("Files on GitHub"), _("Fol&der"), self._loadRemoteDir, self._describeRemote, self._previewRemote,
             asyncDetail=True, onActivate=self._openRemote,
             actions=[
                 Action(_("Go up one folder"), lambda e: self._remoteUp(), "Back", needsItem=False),

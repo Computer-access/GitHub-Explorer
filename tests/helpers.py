@@ -10,6 +10,13 @@ sys.path.insert(0, str(HERE.parent))
 
 from ghx import i18n  # noqa: E402,F401  (installs _ )
 from ghx import gitcli  # noqa: E402
+from ghx import machine  # noqa: E402
+
+# Tests never touch the real values of the computer (data folder, Client ID): they use their own registry key,
+# which is removed when the test ends
+machine.KEY = r"Software\GitHubExplorerTest"
+import atexit  # noqa: E402
+atexit.register(machine.deleteKey)
 
 if os.environ.get("TEST_LANG"):
     i18n.install(os.environ["TEST_LANG"], HERE.parent / "locale")

@@ -14,6 +14,7 @@ python test_orgs.py || goto failed
 python test_contribute.py || goto failed
 python test_localwork.py || goto failed
 python test_gitsetup.py || goto failed
+python test_signin_kept.py || goto failed
 python test_keys.py || goto failed
 python test_windows.py || goto failed
 set TEST_LANG=kn

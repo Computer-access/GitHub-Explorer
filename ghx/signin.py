@@ -148,9 +148,11 @@ def signIn(parent, another=False):
         showInfo(parent, _("Sign in on the GitHub page with the other account. If the browser is already signed in to "
                            "GitHub, sign out there first, or use a private browser window."), _("Another account"))
     clientId = appstate.settings.clientId()
-    choices = [_("Quick: GitHub makes a sign-in key that this program picks up (recommended)"),
-               _("Device code with your own OAuth app (nothing to copy after the first time)")]
-    index = pickOne(parent, _("How do you want to sign in?"), choices, 1 if clientId else 0)
+    choices = [_("Quick: GitHub makes a sign-in key that this program picks up"),
+               _("Device code: enter a short code on GitHub's page (recommended; nothing to set up, works for "
+                 "organizations that allow GitHub Explorer)")]
+    index = pickOne(parent, _("How do you want to sign in? You sign in once: every copy of the program on this "
+                              "computer uses it, also after an update."), choices, 1 if clientId else 0)
     if index is None:
         return None
     if index == 0:

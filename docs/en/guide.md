@@ -22,9 +22,10 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
 
 1. Git: repositories on your computer need git. GitHub Explorer uses Git for Windows, or the git of GitHub Desktop. When neither is there, it asks at start: Download and install, Not now, or Don't ask again. Download and install gets the newest Git for Windows from its official GitHub releases, checks it with its published SHA-256, and installs it silently (Windows may ask for permission). You can do this any time: Tools, Download and install Git for Windows. Everything on GitHub itself works without git. Tools, Set the git path chooses another git.exe.
 2. At the first start the program offers to sign in (later: Account, Sign in to GitHub). Choose one way:
-   * Quick (recommended): GitHub's page opens with every permission already ticked. Choose the expiration (for example No expiration), press Generate token, then press the Copy button next to the token. The program notices the copied token by itself, checks it, signs you in and clears the clipboard. Pasting into the box also works.
-   * Device code with your own OAuth app: the first time, the program opens the page for a new OAuth app and picks up the copied Client ID by itself; after that a code is copied and you enter it on GitHub.
-3. The sign-in is kept in Windows Credential Manager, never in a file. If GitHub stops accepting it (for example when a token expires), the program says so and offers to sign in again.
+   * Device code (recommended): a short code is copied; enter it on GitHub's page and approve. Nothing to set up: GitHub Explorer has its own app built in. An organization allows that app once (organization owner: Grant), and then it works for everyone.
+   * Quick: GitHub's page opens with every permission already ticked. Choose the expiration (for example No expiration), press Generate token, then press the Copy button next to the token. The program notices the copied token by itself, checks it, signs you in and clears the clipboard. Pasting into the box also works.
+   * Account, Set the OAuth app client ID uses another OAuth app instead of the built-in one.
+3. You sign in only once. The sign-in is kept in Windows Credential Manager, never in a file. Every copy of the program on this computer finds it: another folder, a new installation and an update all start signed in, with the settings and the repository list of the copy used last (a new copy whose data folder is empty takes them over). A sign-in of the earlier NVDA add-on is taken over too. You are asked again only when GitHub stops accepting the sign-in (for example when a token you made expires, or after you signed out).
 
 ## Your changes on GitHub
 

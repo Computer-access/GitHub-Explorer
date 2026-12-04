@@ -9,7 +9,7 @@ The single token of earlier versions (target GitHubExplorer/token) keeps working
 until it is moved to a named account with migrateLegacy().
 """
 
-from .auth import CREDENTIAL_TARGET, AuthError, CredentialStore
+from .auth import ADDON_CREDENTIAL_TARGET, CREDENTIAL_TARGET, AuthError, CredentialStore
 
 
 class AccountManager:
@@ -19,6 +19,7 @@ class AccountManager:
         self._settings = settings
         self._backend = backend
         self._legacy = CredentialStore(CREDENTIAL_TARGET, backend=backend)
+        self._discovered = False
 
     def _store(self, login):
         return CredentialStore(f"{CREDENTIAL_TARGET}/{login}", backend=self._backend)
@@ -27,7 +28,33 @@ class AccountManager:
 
     def accounts(self):
         names = self._settings.get("accounts", [])
-        return [n for n in names if isinstance(n, str) and n]
+        names = [n for n in names if isinstance(n, str) and n]
+        if not names and not self._discovered:
+            self._discovered = True
+            names = self.discover()
+        return names
+
+    def discover(self):
+        """A copy of the program that has no account list yet (another folder, a new installation, an update) uses
+        the sign-ins already stored in Windows Credential Manager, so nobody signs in again. Sign-ins of the earlier
+        add-on are taken over when there is none of the program's own. Returns the account names."""
+        try:
+            names = CredentialStore(CREDENTIAL_TARGET, backend=self._backend).storedLogins()
+            if not names:
+                addon = CredentialStore(ADDON_CREDENTIAL_TARGET, backend=self._backend)
+                for login in addon.storedLogins():
+                    token = CredentialStore(f"{ADDON_CREDENTIAL_TARGET}/{login}", backend=self._backend).loadToken()
+                    if token:
+                        self._store(login).saveToken(token)
+                        names.append(login)
+        except (AuthError, OSError, ValueError):
+            return []
+        names = sorted(set(n for n in names if n and "/" not in n), key=str.lower)
+        if names:
+            self._settings.set("accounts", names)
+            if self._settings.get("activeAccount", "") not in names:
+                self._settings.set("activeAccount", names[0])
+        return names
 
     def activeLogin(self):
         active = self._settings.get("activeAccount", "")

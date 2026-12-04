@@ -4132,3 +4132,12 @@ msgstr "{owner} ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲ. ಸಂ
 
 msgid "Fol&der"
 msgstr "ಫೋಲ್ಡರ್ (&D)"
+
+msgid "Quick: GitHub makes a sign-in key that this program picks up"
+msgstr "ತ್ವರಿತ: GitHub ಒಂದು sign-in key ಮಾಡುತ್ತದೆ, ಈ ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ತಾನೇ ಪಡೆಯುತ್ತದೆ"
+
+msgid "Device code: enter a short code on GitHub's page (recommended; nothing to set up, works for organizations that allow GitHub Explorer)"
+msgstr "Device code: GitHub ಪುಟದಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ code ನಮೂದಿಸಿ (ಶಿಫಾರಸು; ಏನೂ ಸಿದ್ಧಪಡಿಸಬೇಕಿಲ್ಲ, GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಟ್ಟ ಸಂಸ್ಥೆಗಳಿಗೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ)"
+
+msgid "How do you want to sign in? You sign in once: every copy of the program on this computer uses it, also after an update."
+msgstr "ಹೇಗೆ sign in ಮಾಡುತ್ತೀರಿ? ಒಮ್ಮೆ sign in ಮಾಡಿದರೆ ಸಾಕು: ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಪ್ರೋಗ್ರಾಂನ ಪ್ರತಿ ಪ್ರತಿಯೂ, update ನಂತರವೂ, ಅದನ್ನೇ ಬಳಸುತ್ತದೆ."

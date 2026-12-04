@@ -21,6 +21,11 @@ TOKEN_URL = "https://github.com/login/oauth/access_token"
 SCOPE = ("repo notifications delete_repo admin:org workflow gist user "
          "admin:public_key admin:gpg_key admin:ssh_signing_key")
 CREDENTIAL_TARGET = "GitHubExplorer/token"
+# Sign-ins of the earlier NVDA add-on "GitHub Desktop Explorer" (taken over when GitHub Explorer has none)
+ADDON_CREDENTIAL_TARGET = "GitHubDesktopExplorer/token"
+# GitHub Explorer's own OAuth app (device flow enabled). A Client ID is public; with it nobody has to create an app,
+# and an organization approves it once for everyone who uses GitHub Explorer.
+DEFAULT_CLIENT_ID = "Ov23liqZmuCYZ1RUcOXR"
 # Pages the user visits to create the OAuth app and to enter the device code.
 OAUTH_APP_SETUP_URL = "https://github.com/settings/applications/new"
 DEVICE_PAGE_URL = "https://github.com/login/device"
@@ -128,6 +133,14 @@ class CredentialStore:
     def deleteToken(self):
         self._require().delete(self._target)
 
+    def storedLogins(self):
+        """The logins that have a sign-in stored under this target ("<target>/<login>")."""
+        backend = self._backend
+        if backend is None or not hasattr(backend, "listTargets"):
+            return []
+        prefix = self._target + "/"
+        return [name[len(prefix):] for name in backend.listTargets(prefix) if len(name) > len(prefix)]
+
 
 class _CREDENTIAL(ctypes.Structure):
     _fields_ = [
@@ -154,6 +167,21 @@ class _WindowsCredentialBackend:
         self._api.CredDeleteW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD]
         self._api.CredDeleteW.restype = wintypes.BOOL
         self._api.CredFree.argtypes = [ctypes.c_void_p]
+        self._api.CredEnumerateW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD),
+                                             ctypes.POINTER(ctypes.POINTER(ctypes.POINTER(_CREDENTIAL)))]
+        self._api.CredEnumerateW.restype = wintypes.BOOL
+
+    def listTargets(self, prefix):
+        """Names of the stored entries that start with prefix (no secrets are read)."""
+        count = wintypes.DWORD(0)
+        items = ctypes.POINTER(ctypes.POINTER(_CREDENTIAL))()
+        if not self._api.CredEnumerateW(prefix + "*", 0, ctypes.byref(count), ctypes.byref(items)):
+            return []
+        try:
+            return [items[i].contents.TargetName for i in range(count.value)
+                    if items[i].contents.Type == self.CRED_TYPE_GENERIC]
+        finally:
+            self._api.CredFree(items)
 
     def write(self, target, token):
         blob = token.encode("utf-16-le")

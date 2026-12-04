@@ -159,11 +159,19 @@ class AddonSettings:
         return data
 
     def clientId(self):
+        """The OAuth app for the device code sign-in: the one set here, else the one set in any copy of the program
+        on this computer, else GitHub Explorer's own app. So nobody has to create an OAuth app."""
+        from . import machine
+        from .auth import DEFAULT_CLIENT_ID
         value = self._read().get("clientId", "")
-        return value if isinstance(value, str) else ""
+        if isinstance(value, str) and value:
+            return value
+        return machine.read("ClientId") or DEFAULT_CLIENT_ID
 
     def setClientId(self, value):
+        from . import machine
         value = (value or "").strip()
         if value and not re.fullmatch(r"[A-Za-z0-9._-]{8,80}", value):
             raise StoreError("The client ID looks wrong. Copy it again from the GitHub OAuth app page.")
         self.set("clientId", value)
+        machine.write("ClientId", value)

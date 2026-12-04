@@ -57,10 +57,34 @@ def init(dataFolder=None, credentialBackend=None):
     global dataDir, settings, repoStore, accounts
     dataDir = chooseDataDir(dataFolder)
     dataDir.mkdir(parents=True, exist_ok=True)
+    if dataFolder is None:
+        carryOver(dataDir)
     settings = AddonSettings(dataDir)
     repoStore = RepoStore(dataDir)
     accounts = AccountManager(settings, backend=credentialBackend)
     findGitNow()
+
+
+CARRIED_FILES = ("settings.json", "repos.json")
+
+
+def carryOver(folder):
+    """A copy of the program that starts with an empty data folder (another folder, a new installation, an update
+    into another place) takes the settings and the repository list of the copy used last on this computer. The
+    folder in use is remembered for the next copy. Sign-ins are in Credential Manager and found there."""
+    from . import machine
+    import shutil
+    folder = Path(folder)
+    previous = machine.read("DataFolder")
+    try:
+        if previous and Path(previous).resolve() != folder.resolve() and not (folder / "settings.json").exists():
+            for name in CARRIED_FILES:
+                source = Path(previous) / name
+                if source.is_file() and not (folder / name).exists():
+                    shutil.copy2(source, folder / name)
+    except OSError:
+        pass  # nothing to take over; the program starts with defaults
+    machine.write("DataFolder", str(folder))
 
 
 def findGitNow():

@@ -78,6 +78,10 @@ DATA = {
     "/notifications": [{"id": "7", "reason": "mention", "updated_at": "2026", "unread": True,
                         "subject": {"title": "T", "type": "Issue", "url": "https://api.github.com/repos/o/r/issues/1"},
                         "repository": {"full_name": "o/r", "html_url": "h"}}],
+    "/repos/o/r/notifications": [{"id": "7", "reason": "mention", "updated_at": "2026", "unread": True,
+                                  "subject": {"title": "T", "type": "Issue",
+                                              "url": "https://api.github.com/repos/o/r/issues/1"},
+                                  "repository": {"full_name": "o/r", "html_url": "h"}}],
     "/user/repos": [REPO],
     "/user/orgs": [],
     "/user/emails": [{"email": "a@b.c", "primary": True, "verified": True}],
@@ -284,7 +288,7 @@ for title, actions in main._extraMenus:
 frames = []
 repoFrame = RepoFrame(main, path=str(repoPath))
 pump(1.0)
-check(len(repoFrame.views) == 11, "repository window: 4 local views and 7 GitHub views")
+check(len(repoFrame.views) == 12, "repository window: 4 local views and 8 GitHub views (with Notifications)")
 exerciseBrowser(repoFrame, "repository window")
 for title, actions in repoFrame._extraMenus:
     for action in actions:
@@ -299,8 +303,33 @@ for title, actions in repoFrame._extraMenus:
             problems.append(f"repository menu {title} / {action.label}: {type(error).__name__}: {error}")
 remoteFrame = RepoFrame(main, slug=("o", "r"))
 pump(1.0)
-check(len(remoteFrame.views) == 7, "GitHub-only repository window: 7 views")
+check(len(remoteFrame.views) == 8, "GitHub-only repository window: 8 views")
 exerciseBrowser(remoteFrame, "GitHub repository window", runActions=False)
+
+# one window per repository, issue and person: asking again brings the open window (no second download)
+from ghx.repoframe import openRepository  # noqa: E402
+from ghx.itemframes import openIssueFrame, openProfile  # noqa: E402
+firstWindow = openRepository(main, path=str(repoPath))
+pump(0.5)
+again = openRepository(main, path=str(repoPath), startView=_("Releases"))
+pump(0.5)
+check(again is firstWindow, "the same local repository opens in one window")
+check(again.view.title == _("Releases"), "asking for it at Releases switches the open window to Releases")
+check(openRepository(main, slug=("O", "R")) is firstWindow, "the same repository from GitHub uses that window too")
+index = firstWindow.views.index(firstWindow.view)
+firstWindow.nextView(1)
+check(firstWindow.views.index(firstWindow.view) == (index + 1) % len(firstWindow.views), "Ctrl+Tab: the next part")
+firstWindow.nextView(-1)
+check(firstWindow.views.index(firstWindow.view) == index, "Ctrl+Shift+Tab: the previous part")
+issueWindow = openIssueFrame(main, FakeApi(), "o", "r", ISSUE)
+check(openIssueFrame(main, FakeApi(), "O", "r", ISSUE) is issueWindow, "an issue opens in one window")
+profileWindow = openProfile(main, FakeApi(), "someone")
+check(openProfile(main, FakeApi(), "Someone") is profileWindow, "a person's profile opens in one window")
+pump(0.5)
+for window in (firstWindow, issueWindow, profileWindow):
+    window.Destroy()
+pump(0.3)
+check(openProfile(main, FakeApi(), "someone") is not profileWindow, "after closing, it opens again")
 
 api = FakeApi()
 items = [

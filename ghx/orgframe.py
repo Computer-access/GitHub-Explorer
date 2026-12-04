@@ -10,7 +10,7 @@ import wx
 
 from . import flows
 from . import orgs
-from .browser import SEPARATOR, Action, BrowserFrame, View
+from .browser import SEPARATOR, Action, BrowserFrame, View, openOnce, windowKey
 from .common import afterWork, copyAndSay, openInBrowser, runAsync, when
 from .forms import FormDialog, confirm, pickOne, showError
 
@@ -37,13 +37,13 @@ def _askPermission(parent, current="push"):
 
 
 def _profile(parent, api, login):
-    from .itemframes import ProfileFrame
-    ProfileFrame(parent, api, login)
+    from .itemframes import openProfile
+    openProfile(parent, api, login)
 
 
 def _repo(parent, fullName):
-    from .repoframe import RepoFrame
-    RepoFrame(parent, slug=tuple(fullName.split("/", 1)))
+    from .repoframe import openRepository
+    openRepository(parent, slug=tuple(fullName.split("/", 1)))
 
 
 class OrgFrame(BrowserFrame):
@@ -88,7 +88,8 @@ class OrgFrame(BrowserFrame):
             lambda t: "\n".join([t["name"], t.get("description") or _("(no description)"),
                                  _("Visible to all members") if t.get("privacy") != "secret" else _("Secret team"),
                                  t.get("html_url", "")]),
-            onActivate=lambda t: TeamFrame(self, api, org, t),
+            onActivate=lambda t: openOnce(windowKey("team", org, t.get("slug") or t.get("name", "")),
+                                          lambda: TeamFrame(self, api, org, t)),
             actions=[
                 Action(_("Edit the team..."), self._editTeam),
                 Action(_("Delete the team..."), self._deleteTeam, "Del"),

@@ -9,6 +9,8 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
 * Enter opens the selected item, in every list. Where there is nothing to open, Enter shows the details in a window.
 * The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details and refresh. The same items are in the view's menu in the menu bar.
 * View menu: Ctrl+1 to Ctrl+0 switch views, F5 refreshes, Ctrl+Shift+M loads more.
+* Ctrl+Tab moves to the next view of the window and Ctrl+Shift+Tab to the previous one, like the tabs of a web browser; the program says the view's name. A view loads from GitHub only when you first go to it.
+* One window per thing: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in one window only. Opening it again (also from another menu, or at another view such as Releases) brings the open window to the front at that view, instead of a second window that downloads everything again.
 * Edit menu: Ctrl+F filters the list (every word must match), Ctrl+Shift+F clears the filter, Ctrl+Shift+C copies the selected line, Ctrl+Shift+D copies the details.
 * The menu after the View menu belongs to the current view: Repository, Notification, Issue, Release and so on.
 * Escape does not close windows (it only clears a filter). Switch views with Ctrl+1 to Ctrl+0; close a window with Ctrl+W, or Alt+F4.
@@ -33,6 +35,8 @@ Edit files on your computer as usual (in any program). Then, on the repository (
 * Sync with GitHub (Ctrl+Shift+Y): gets and sends in one step.
 * Publish to GitHub: a folder that is not on GitHub yet becomes a new GitHub repository (private by default) with everything in it. File, Make a folder a repository prepares any folder first.
 * The commit name and email are taken from your GitHub account when git does not know them yet.
+* If the commit is made but sending fails, the program says so (the commit stays on your computer); after fixing the problem, Sync with GitHub (Ctrl+Shift+Y) sends it. The message also shows git's own words, and the error log keeps git's whole answer.
+* A repository of an organization: an organization must allow GitHub Explorer before it may send to its repositories (GitHub blocks a new sign-in app for organizations until an owner allows it). When GitHub refuses for this reason, the program offers to open the page where you allow it: press Grant (owners) or Request next to the organization, then send again. Signing in the Quick way (a token) is not affected.
 * Before a new release, the program checks whether work on your computer is not on GitHub yet and offers to send it first, so the release contains it.
 * If your work and GitHub's new commits change the same lines, the program offers to combine them with a merge: you then choose, file by file, which lines to keep (see the next section).
 
@@ -77,7 +81,9 @@ Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notificatio
 
 ## Repository window
 
-Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions.
+Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions, Notifications. All of a repository is in this one window: move between the views with Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl+1 to Ctrl+0.
+
+* Notifications: the unread notifications of this repository only. Enter opens the issue or pull request, mark as read (Ctrl+Shift+R), mark all of this repository as read, open in the browser.
 
 * Repository menu: update from GitHub (Ctrl+U), commit all (Ctrl+K), switch branch (Ctrl+B), new branch, README, upload files or a folder to GitHub, ZIP download, settings, topics, star, fork, bookmark, clone, delete on GitHub.
 * Changes: read the changes, edit, commit one file (Ctrl+Shift+K).

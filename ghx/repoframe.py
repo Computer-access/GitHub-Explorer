@@ -23,15 +23,15 @@ from . import githubData as data
 from . import releases as rel
 from . import remoteFiles as rf
 from . import repos as repoApi
-from .browser import SEPARATOR, Action, BrowserFrame, View
+from .browser import SEPARATOR, Action, BrowserFrame, View, findOpen, openOnce, windowKey
 from .common import afterWork, copyAndSay, openInBrowser, runAsync, when
 from .forms import FormDialog, askText, choosePaths, confirm, pickOne, progressAnnouncer, showError, showInfo
 from .gitcli import (addAndCommit, commitDiff, commitLog, createBranch, getStatus, listBranches, listRemoteBranches,
                      listTags, localChanges, remoteRepo, updateRepository, workingDiff)
 from .githubApi import ApiError
 from .localwork import LocalWorkMixin
-from .itemframes import (IssueFrame, LocalCommitFrame, PullFrame, RemoteCommitFrame, RunFrame, askCloseReason,
-                         changeStatusText, labelsText, pullState, resultWords)
+from .itemframes import (askCloseReason, changeStatusText, labelsText, openIssueFrame, openLocalCommit,
+                         openIssueOrPull, openPullFrame, openRemoteCommit, openRun, pullState, resultWords)
 from .textwin import EditorFrame, TextFrame, showMarkdown
 
 
@@ -292,7 +292,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
         self._localDir = ""
 
         def openCommit(c):
-            LocalCommitFrame(self, git, path, c)
+            openLocalCommit(self, git, path, c)
 
         self.changesView = View(
             _("Changes"), _("&Change"), lambda: localChanges(git, path),
@@ -583,7 +583,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                                                 limit=count + 100)[count:],
             actions=[Action(_("Copy commit ID"), lambda c: copyAndSay(c["sha"])),
                      Action(_("Open in browser"), lambda c: openInBrowser(c.get("html_url")), "Ctrl+Shift+B")],
-            onActivate=lambda c: RemoteCommitFrame(self, api, owner, repo, c["sha"]), emptyText=_("No commits."))
+            onActivate=lambda c: openRemoteCommit(self, api, owner, repo, c["sha"]), emptyText=_("No commits."))
         self.issuesView = View(
             _("Issues"), _("&Issue"), self._loadIssues, self._describeIssue, self._issueDetail,
             onActivate=self._openIssue,
@@ -660,7 +660,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                 name=r.get("name") or r.get("display_title", ""), result=resultWords(r), n=r.get("run_number", ""),
                 branch=r.get("head_branch", ""), event=r.get("event", ""), when=when(r.get("created_at"))),
             lambda r: f"{r.get('display_title', '')}\n{resultWords(r)}\n{r.get('html_url', '')}",
-            onActivate=lambda r: RunFrame(self, api, owner, repo, r, lambda: self.reloadView(self.actionsView)),
+            onActivate=lambda r: openRun(self, api, owner, repo, r, lambda: self.reloadView(self.actionsView)),
             actions=[
                 Action(_("Re-run failed jobs"), lambda r: self._rerun(r, True), "Ctrl+Shift+R"),
                 Action(_("Re-run all jobs"), lambda r: self._rerun(r, False)),
@@ -674,8 +674,53 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                 count=len(items), branch=self._runFilter["branch"] or _("all branches"),
                 status=self._runFilter["status"] or _("any result")),
             emptyText=_("No workflow runs."))
+        self.notificationsView = View(
+            _("Notifications"), _("&Notification"), lambda: data.listRepoNotifications(api, owner, repo),
+            lambda n: f"{(n.get('subject') or {}).get('title', '')} ({(n.get('subject') or {}).get('type', '')}"
+                      + ("" if n.get("unread", True) else ", " + _("read")) + ")",
+            lambda n: f"{(n.get('subject') or {}).get('title', '')}\n{_('Reason')}: {n.get('reason', '')}\n"
+                      f"{_('Updated')}: {when(n.get('updated_at'))}",
+            onActivate=self._openNotification,
+            actions=[
+                Action(_("Mark as read"), self._markNotificationRead, "Ctrl+Shift+R"),
+                Action(_("Mark all of this repository as read"), lambda n: self._markRepoNotificationsRead(),
+                       needsItem=False),
+                Action(_("Open in browser"), lambda n: openInBrowser(self._notificationUrl(n)), "Ctrl+Shift+B"),
+            ],
+            emptyText=_("No unread notifications for this repository."))
         return [self.aboutView, self.remoteFilesView, self.remoteCommitsView, self.issuesView, self.pullsView,
-                self.releasesView, self.actionsView]
+                self.releasesView, self.actionsView, self.notificationsView]
+
+    # notifications of this repository
+
+    @staticmethod
+    def _notificationUrl(n):
+        return data.htmlUrlFromApi(((n.get("subject") or {}).get("url") or ""),
+                                   (n.get("repository") or {}).get("html_url", ""))
+
+    def _openNotification(self, n):
+        target = data.subjectTarget(n)
+        if not target:
+            openInBrowser(self._notificationUrl(n))
+            return
+        if appstate.option("markReadOnOpen") and n.get("unread", True):
+            try:
+                data.markNotificationRead(self.api, n["id"])
+            except ApiError:
+                pass
+        openIssueOrPull(self, self.api, *target)
+        return appstate.option("markReadOnOpen")
+
+    def _markNotificationRead(self, n):
+        data.markNotificationRead(self.api, n["id"])
+        self.say(_("Marked as read."))
+        return True
+
+    def _markRepoNotificationsRead(self):
+        if confirm(self, _("Mark every notification of this repository as read?")):
+            data.markRepoNotificationsRead(self.api, self.owner, self.repo)
+            self.say(_("Marked as read."))
+            return True
 
     # about
 
@@ -886,7 +931,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                     lambda: rf.history(api, owner, repo, path, branch), self._commitLine,
                     lambda c: (c.get("commit") or {}).get("message", ""),
                     actions=[],
-                    onActivate=lambda c: RemoteCommitFrame(frame, api, owner, repo, c["sha"]), emptyText=_("No commits."))
+                    onActivate=lambda c: openRemoteCommit(frame, api, owner, repo, c["sha"]), emptyText=_("No commits."))
         frame = BrowserFrame(self, view.title, [view])
         frame.Show()
 
@@ -1004,7 +1049,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
         return "\n".join(lines) + "\n\n" + (issue.get("body") or _("(no description)"))
 
     def _openIssue(self, issue):
-        IssueFrame(self, self.api, self.owner, self.repo, issue, onChanged=lambda: self.reloadView(self.issuesView))
+        openIssueFrame(self, self.api, self.owner, self.repo, issue, onChanged=lambda: self.reloadView(self.issuesView))
 
     def _commentIssue(self, issue):
         text = askText(self, _("Comment"), _("Add comment"), multiline=True)
@@ -1144,7 +1189,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
     # pull requests
 
     def _openPull(self, pull):
-        PullFrame(self, self.api, self.owner, self.repo, pull, onChanged=lambda: self.reloadView(self.pullsView))
+        openPullFrame(self, self.api, self.owner, self.repo, pull, onChanged=lambda: self.reloadView(self.pullsView))
 
     def _commentPull(self, pull):
         self._commentIssue(pull)
@@ -1246,3 +1291,33 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             v = dlg.values()
         self._runFilter = {"branch": v["branch"].strip(), "status": statuses[v["status"]]}
         return True
+
+    def isRepository(self, path=None, slug=None):
+        """True when this window shows that local folder, or that repository on GitHub (slug)."""
+        if path:
+            return bool(self.path) and _samePath(self.path, path)
+        if slug and self.owner and self.api is not None:
+            return (self.owner.lower(), self.repo.lower()) == (slug[0].lower(), slug[1].lower())
+        return False
+
+
+def _samePath(a, b):
+    return os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
+
+
+def openRepository(parent, path=None, slug=None, startView=None):
+    """One window per repository. All its parts (Changes, Files, About, Issues, Releases, Notifications...) are in
+    that window; asking for the repository again, also at another part, brings the open window to the front at
+    that part instead of opening a second window that downloads everything again."""
+    def switch(frame):
+        if startView and not frame.showViewByTitle(startView):
+            frame.say(_("This view is not available for this repository."))
+
+    existing = findOpen(lambda f: isinstance(f, RepoFrame) and f.isRepository(path, slug))
+    if existing is not None:
+        switch(existing)
+        existing.bringToFront()
+        return existing
+    key = windowKey("repository", os.path.normcase(os.path.abspath(path))) if path else \
+        windowKey("repository", *slug)
+    return openOnce(key, lambda: RepoFrame(parent, path=path, slug=slug, startView=startView), switch)

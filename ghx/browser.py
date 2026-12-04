@@ -30,6 +30,61 @@ class Action:
 
 SEPARATOR = None
 
+# One window per repository, issue, pull request, commit, run, person or organization: opening it again brings the
+# open window to the front instead of making a second window that downloads everything again.
+_openWindows = {}
+
+
+def _alive(frame):
+    try:
+        return bool(frame) and not frame.IsBeingDeleted()
+    except RuntimeError:
+        return False
+
+
+def findOpen(match):
+    """The open window for which match(frame) is True, or None."""
+    for frame in list(_openWindows.values()):
+        if _alive(frame) and match(frame):
+            return frame
+    return None
+
+
+def showOpen(key, onExisting=None):
+    """Bring the open window for key to the front and return it; None when it is not open."""
+    frame = _openWindows.get(key)
+    if not _alive(frame):
+        _openWindows.pop(key, None)
+        return None
+    if onExisting:
+        onExisting(frame)
+    frame.bringToFront()
+    return frame
+
+
+def remember(key, frame):
+    """Register a window that was made without openOnce (for example after a download)."""
+    if frame is not None:
+        _openWindows[key] = frame
+    return frame
+
+
+def windowKey(*parts):
+    """A key for openOnce: GitHub names are not case-sensitive."""
+    return tuple(str(part).lower() for part in parts)
+
+
+def openOnce(key, create, onExisting=None):
+    """Open the window for key with create(), or bring the open one to the front (onExisting(frame) can switch it
+    to another view). Returns the window."""
+    frame = showOpen(key, onExisting)
+    if frame is not None:
+        return frame
+    frame = create()
+    if frame is not None:
+        _openWindows[key] = frame
+    return frame
+
 
 class View:
     """One list of things: what to load, how to say each item, its details and its menu."""
@@ -109,6 +164,12 @@ class BrowserFrame(wx.Frame):
             wx.CallAfter(self._bringToFront)
         return result
 
+    def bringToFront(self):
+        """An already open window that is asked for again: show it (also when minimized) with focus on its list."""
+        if not self.IsShown():
+            self.Show()
+        self._bringToFront()
+
     def _bringToFront(self):
         try:
             if self.IsIconized():
@@ -167,6 +228,12 @@ class BrowserFrame(wx.Frame):
             self.Bind(wx.EVT_MENU, lambda e, i=index: self.showView(i, focus=True), item)
         if self.views:
             viewMenu.AppendSeparator()
+        if len(self.views) > 1:
+            # shown in the menu for reference; the keys are handled in _onCharHook (menus cannot hold Ctrl+Tab)
+            self._bindAction(viewMenu, Action(_("Next part (Ctrl+Tab)"), lambda item: self.nextView(1),
+                                              needsItem=False))
+            self._bindAction(viewMenu, Action(_("Previous part (Ctrl+Shift+Tab)"), lambda item: self.nextView(-1),
+                                              needsItem=False))
         self._bindAction(viewMenu, Action(_("Refresh"), lambda item: self.reload(announce=True), "F5", needsItem=False))
         self._moreAction = Action(_("Load more"), lambda item: self.loadMore(), "Ctrl+Shift+M", needsItem=False,
                                   enabled=lambda: bool(self.view and self.view.moreLoader))
@@ -267,7 +334,16 @@ class BrowserFrame(wx.Frame):
         if key == wx.WXK_ESCAPE and not event.HasAnyModifiers() and self._filter:
             self.setFilter("")  # Escape never closes the window; Ctrl+W does
             return
+        if key == wx.WXK_TAB and event.ControlDown() and not event.AltDown() and len(self.views) > 1:
+            # Ctrl+Tab / Ctrl+Shift+Tab: the next or previous part of this window, like the tabs of a browser
+            self.nextView(-1 if event.ShiftDown() else 1)
+            return
         event.Skip()
+
+    def nextView(self, step=1):
+        index = (self.views.index(self.view) + step) % len(self.views) if self.view in self.views else 0
+        self.showView(index, focus=True)
+        ui.message(self.view.title)
 
     def activate(self):
         """Enter: open the selected item. Views without an Open action show the details in a window."""

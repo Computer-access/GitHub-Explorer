@@ -4105,3 +4105,27 @@ msgstr "{p} ಅನ್ನು .gitignore ಗೆ ಸೇರಿಸಲಾಗಿದೆ.
 
 msgid "{what} is waiting: fix the conflicts, then Repository, Finish the merge"
 msgstr "{what} ಕಾಯುತ್ತಿದೆ: conflict ಗಳನ್ನು ಸರಿಪಡಿಸಿ, ನಂತರ Repository, Merge ಮುಗಿಸಿ"
+
+msgid "Mark all of this repository as read"
+msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲವನ್ನೂ ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಿ"
+
+msgid "Mark every notification of this repository as read?"
+msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಬೇಕೇ?"
+
+msgid "Next part (Ctrl+Tab)"
+msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Tab)"
+
+msgid "Previous part (Ctrl+Shift+Tab)"
+msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Shift+Tab)"
+
+msgid "No unread notifications for this repository."
+msgstr "ಈ ರೆಪೊಸಿಟರಿಗೆ ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
+
+msgid "Your primary email address was already private."
+msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಖಾಸಗಿಯಾಗಿತ್ತು."
+
+msgid "Your primary email address was already public."
+msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಸಾರ್ವಜನಿಕವಾಗಿತ್ತು."
+
+msgid "{owner} is not your own account. An organization must allow GitHub Explorer before it may send to its repositories. Open the page where you allow it now? There, press Grant (owners) or Request next to {owner}, then send again."
+msgstr "{owner} ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲ. ಸಂಸ್ಥೆಯ ರೆಪೊಸಿಟರಿಗಳಿಗೆ ಕಳುಹಿಸುವ ಮೊದಲು ಆ ಸಂಸ್ಥೆ GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಡಬೇಕು. ಅನುಮತಿ ಕೊಡುವ ಪುಟವನ್ನು ಈಗ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ {owner} ಪಕ್ಕದಲ್ಲಿ Grant (ಮಾಲೀಕರು) ಅಥವಾ Request ಒತ್ತಿ, ನಂತರ ಮತ್ತೆ ಕಳುಹಿಸಿ."

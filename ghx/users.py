@@ -257,7 +257,15 @@ def deleteEmail(api, address):
 
 
 def setEmailVisibility(api, public):
-    api.request("PATCH", "/user/email/visibility", body={"visibility": "public" if public else "private"})
+    """Returns True when changed, False when it already was so (GitHub answers 422 "Email visibility is unchanged",
+    which is not a failure)."""
+    try:
+        api.request("PATCH", "/user/email/visibility", body={"visibility": "public" if public else "private"})
+    except ApiError as error:
+        if error.status == 422 and "unchanged" in str(error).lower():
+            return False
+        raise
+    return True
 
 
 KEY_KINDS = {"ssh": "/user/keys", "signing": "/user/ssh_signing_keys", "gpg": "/user/gpg_keys"}

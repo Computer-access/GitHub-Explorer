@@ -706,13 +706,49 @@ def _sendNow(parent, path, status, onDone, paths, then=None):
              _successThen(parent, onDone, then))
 
 
+def explainSignInRefusal(parent, error, path=None):
+    """git refused the sign-in. For a repository of an organization the usual reason is that the organization has
+    not approved GitHub Explorer yet (GitHub blocks a new sign-in app for organizations until an owner grants it).
+    Offer the page where it is granted."""
+    from . import gitcli
+    if gitcli.SIGNIN_REFUSED not in str(error):
+        return
+    path = path or getattr(parent, "path", None)
+    owner = ""
+    if path and appstate.gitExe:
+        origin = gitcli.remoteRepo(appstate.gitExe, path)
+        owner = origin[0] if origin else ""
+    owner = owner or getattr(parent, "owner", "") or ""
+    try:
+        login = appstate.accounts.activeLogin() or ""
+    except Exception:
+        login = ""
+    if not owner or owner.lower() == login.lower():
+        return
+    try:
+        clientId = appstate.settings.clientId()
+    except Exception:
+        clientId = ""
+    url = f"https://github.com/settings/connections/applications/{clientId}" if clientId \
+        else "https://github.com/settings/applications"
+    if confirm(parent, _("{owner} is not your own account. An organization must allow GitHub Explorer before it "
+                         "may send to its repositories. Open the page where you allow it now? There, press Grant "
+                         "(owners) or Request next to {owner}, then send again.").format(owner=owner)):
+        openInBrowser(url)
+
+
 def _successThen(parent, onDone, then=None):
-    """Report the result; run onDone (and then) only when it worked."""
+    """Report the result; run then only when it worked. onDone (refreshing the lists) always runs, because a commit
+    may have been made even when sending failed."""
     def done(text, error):
         if error:
             showError(parent, error)
+            if onDone:
+                onDone()
             if "change the same lines" in str(error):
                 _offerMergeInstead(parent, onDone)
+            else:
+                explainSignInRefusal(parent, error)
             return
         ui.message(_(text) if text else _("Done."))
         if onDone:

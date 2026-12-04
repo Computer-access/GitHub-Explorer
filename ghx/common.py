@@ -43,7 +43,10 @@ def runAsync(window, work, done):
             result, error = work(), None
         except KNOWN_ERRORS as exc:
             result, error = None, str(exc)
-            logError(f"{type(exc).__name__}: {exc}", withTrace=True)
+            # git's whole output goes to the log too (the message keeps only its main line)
+            details = getattr(exc, "details", "")
+            logError(f"{type(exc).__name__}: {exc}" + (f"\nGit output:\n{details.strip()}" if details else ""),
+                     withTrace=True)
         except Exception as exc:  # keep the program alive; show the problem
             result, error = None, _("Unexpected error: {err}").format(err=exc)
             logError(f"Unexpected {type(exc).__name__}: {exc}", withTrace=True)

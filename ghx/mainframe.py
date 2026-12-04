@@ -30,8 +30,9 @@ from .common import afterWork, clipboardText, copyAndSay, openInBrowser, require
 from .forms import FormDialog, askText, confirm, pickOne, showError, showInfo
 from .gitcli import addAndCommit, getStatus, isRepository, updateRepository
 from .githubApi import ApiError
-from .itemframes import ProfileFrame, SettingsFrame, openIssueOrPull
-from .repoframe import RepoFrame
+from .browser import openOnce, windowKey
+from .itemframes import SettingsFrame, openIssueOrPull, openProfile, openRemoteCommit, openRun
+from .repoframe import openRepository
 from .store import StoreError
 from .textwin import TextFrame, showHtml
 
@@ -65,7 +66,7 @@ class MainFrame(BrowserFrame):
             Action(_("Switch account..."), lambda x: self._switchAccount(), needsItem=False),
             Action(_("Sign out..."), lambda x: self._signOut(), needsItem=False),
             SEPARATOR,
-            Action(_("My profile"), lambda x: self._withApi(lambda api: ProfileFrame(self, api)), "Ctrl+P",
+            Action(_("My profile"), lambda x: self._withApi(lambda api: openProfile(self,api)), "Ctrl+P",
                    needsItem=False),
             Action(_("Find a person..."), lambda x: self._findPerson(), needsItem=False),
             Action(_("GitHub settings"), lambda x: self._withApi(lambda api: SettingsFrame(self, api)), needsItem=False),
@@ -158,7 +159,7 @@ class MainFrame(BrowserFrame):
             emptyText=_("No repositories yet. Use File, Add a local repository, or Scan a folder."))
         self.myReposView = View(
             _("My GitHub repositories"), _("&Repository"), self._loadMyRepos, self._describeRepo, self._repoDetail,
-            onActivate=lambda r: RepoFrame(self, slug=tuple(r["full_name"].split("/", 1))),
+            onActivate=lambda r: openRepository(self,slug=tuple(r["full_name"].split("/", 1))),
             actions=[
                 (_("Open at"), self._openAtMenu(local=False)),
                 Action(_("Clone to this computer..."), lambda r: flows.clone(self, r["full_name"], self._addCloned)),
@@ -225,7 +226,7 @@ class MainFrame(BrowserFrame):
             _("Bookmarks"), _("&Bookmark"),
             lambda: [{"full_name": n} for n in appstate.settings.bookmarks()], lambda b: b["full_name"],
             lambda b: f"https://github.com/{b['full_name']}",
-            onActivate=lambda b: RepoFrame(self, slug=tuple(b["full_name"].split("/", 1))),
+            onActivate=lambda b: openRepository(self,slug=tuple(b["full_name"].split("/", 1))),
             actions=[Action(_("Add a bookmark..."), lambda b: self._addBookmark(), "Ctrl+N", needsItem=False),
                      Action(_("Remove the bookmark"), lambda b: (flows.toggleBookmark(b["full_name"]), True)[1], "Del")],
             emptyText=_("No bookmarks. Add them here or from a repository's Repository menu."))
@@ -312,7 +313,13 @@ class MainFrame(BrowserFrame):
                                                            "Accept it now?").format(org=m["organization"]["login"])):
             self._acceptOrg(m)
             return
-        OrgFrame(self, self._api(required=True), m["organization"]["login"], membership=m, startView=startView)
+        org = m["organization"]["login"]
+
+        def switch(frame):
+            if startView:
+                frame.showViewByTitle(startView)
+        openOnce(windowKey("organization", org),
+                 lambda: OrgFrame(self, self._api(required=True), org, membership=m, startView=startView), switch)
 
     def _acceptOrg(self, m):
         org = m["organization"]["login"]
@@ -370,7 +377,7 @@ class MainFrame(BrowserFrame):
         if not appstate.gitExe:
             showError(self, appstate.gitError or _("Git is not available."))
             return
-        RepoFrame(self, path=r["path"])
+        openRepository(self,path=r["path"])
 
     def _update(self, r):
         token = appstate.token()
@@ -398,9 +405,9 @@ class MainFrame(BrowserFrame):
                     if not Path(r["path"]).is_dir() or not appstate.gitExe:
                         self._openLocal(r)
                         return
-                    RepoFrame(self, path=r["path"], startView=title)
+                    openRepository(self,path=r["path"], startView=title)
                 else:
-                    RepoFrame(self, slug=tuple(r["full_name"].split("/", 1)), startView=title)
+                    openRepository(self,slug=tuple(r["full_name"].split("/", 1)), startView=title)
             return handler
         return [Action(title, opener(title)) for title in views]
 
@@ -798,9 +805,9 @@ class MainFrame(BrowserFrame):
     def _openResult(self, r):
         kind = self._search["kind"]
         if kind == 0:
-            RepoFrame(self, slug=tuple(r["full_name"].split("/", 1)))
+            openRepository(self,slug=tuple(r["full_name"].split("/", 1)))
         elif kind == 1:
-            ProfileFrame(self, self._api(), r["login"])
+            openProfile(self,self._api(), r["login"])
         elif kind == 2:
             self._openIssueResult(r)
         else:
@@ -837,19 +844,17 @@ class MainFrame(BrowserFrame):
             if kind in ("issues", "pull"):
                 openIssueOrPull(self, api, owner, repo, "pull" if kind == "pull" else "issue", int(ref))
             elif kind == "commit":
-                from .itemframes import RemoteCommitFrame
-                RemoteCommitFrame(self, api, owner, repo, ref)
+                openRemoteCommit(self, api, owner, repo, ref)
             else:
-                from .itemframes import RunFrame
                 runAsync(self, lambda: api.request("GET", f"/repos/{owner}/{repo}/actions/runs/{int(ref)}")[0],
-                         lambda run, error: showError(self, error) if error else RunFrame(self, api, owner, repo, run))
+                         lambda run, error: showError(self, error) if error else openRun(self, api, owner, repo, run))
             return
         parsed = repoApi.parseRepoText(text)
         if parsed and "/" in text:
-            RepoFrame(self, slug=parsed)
+            openRepository(self,slug=parsed)
             return
         try:
-            ProfileFrame(self, api, users.checkLogin(re.sub(r"^https?://(?:www\.)?github\.com/", "", text).strip("/")))
+            openProfile(self,api, users.checkLogin(re.sub(r"^https?://(?:www\.)?github\.com/", "", text).strip("/")))
         except ApiError as error:
             showError(self, str(error))
 
@@ -943,7 +948,7 @@ class MainFrame(BrowserFrame):
         if api:
             login = askText(self, _("User or organization name"), _("Find a person"))
             if login and login.strip():
-                ProfileFrame(self, api, users.checkLogin(login))
+                openProfile(self,api, users.checkLogin(login))
 
     def _status(self):
         api = appstate.api()

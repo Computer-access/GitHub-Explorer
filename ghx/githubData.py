@@ -364,6 +364,17 @@ def listNotifications(api, includeRead=False, limit=50):
     return api.getAll("/notifications", params=params, limit=limit)
 
 
+def listRepoNotifications(api, owner, repo, includeRead=False, limit=100):
+    """The notifications of one repository (unread ones unless includeRead)."""
+    params = {"all": "true" if includeRead else "false"}
+    return api.getAll(f"/repos/{quote(owner, safe='')}/{quote(repo, safe='')}/notifications", params=params,
+                      limit=limit)
+
+
+def markRepoNotificationsRead(api, owner, repo):
+    api.request("PUT", f"/repos/{quote(owner, safe='')}/{quote(repo, safe='')}/notifications", body={"read": True})
+
+
 def markNotificationRead(api, threadId):
     api.request("PATCH", f"/notifications/threads/{quote(str(threadId), safe='')}")
 

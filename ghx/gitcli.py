@@ -264,12 +264,31 @@ def push(gitExe, path, token=None):
     except GitError as error:
         text = (str(error) + getattr(error, "details", "")).lower()
         if "rejected" in text or "fetch first" in text or "non-fast-forward" in text:
-            raise GitError("GitHub has newer commits. Use Sync with GitHub, which gets them first.") from None
-        if "could not read username" in text or "authentication failed" in text or "403" in text:
-            raise GitError("GitHub did not accept the sign-in for git. Sign in again (Account menu), "
-                           "and check that the sign-in may write to this repository.") from None
+            raise _withGitText(GitError("GitHub has newer commits. Use Sync with GitHub, which gets them first."),
+                               error) from None
+        if _isSignInRefusal(text):
+            raise _withGitText(GitError(SIGNIN_REFUSED), error) from None
         raise
     return status.branch
+
+
+# The windows recognise this text and explain organization approval (flows.explainSignInRefusal)
+SIGNIN_REFUSED = ("GitHub did not accept the sign-in for git. Sign in again (Account menu), "
+                  "and check that the sign-in may write to this repository.")
+
+
+def _isSignInRefusal(text):
+    return any(word in text for word in ("could not read username", "authentication failed", "403",
+                                         "permission to", "oauth app access restrictions", "denied to"))
+
+
+def _withGitText(new, original):
+    """A clearer message that still says what git itself reported (and keeps git's whole output for the log)."""
+    gitLine = str(original).strip()
+    if gitLine and gitLine not in str(new):
+        new = GitError(f"{new}\n\nGit: {gitLine}")
+    new.details = getattr(original, "details", "")
+    return new
 
 
 def sync(gitExe, path, token=None):
@@ -320,9 +339,20 @@ def sendChanges(gitExe, path, message, token=None, paths=None):
     status = getStatus(gitExe, path)
     if status.error:
         raise GitError(status.error)
+    committed = False
     if status.hasChanges:
         addAndCommit(gitExe, path, message, paths=paths)
-    return sync(gitExe, path, token)
+        committed = True
+    try:
+        return sync(gitExe, path, token)
+    except GitError as error:
+        if not committed:
+            raise
+        # the commit is made; only the sending failed. Say so, so that nobody commits the same work twice
+        new = GitError("Your changes were committed on this computer, but they were not sent to GitHub. "
+                       "After fixing the problem, use Sync with GitHub (Ctrl+Shift+Y) to send them.\n\n" + str(error))
+        new.details = getattr(error, "details", "")
+        raise new from None
 
 
 def initRepository(gitExe, path, branch="main"):
@@ -384,10 +414,10 @@ def pushBranchTo(gitExe, path, remote, branch, token=None):
     except GitError as error:
         text = (str(error) + getattr(error, "details", "")).lower()
         if "rejected" in text or "fetch first" in text or "non-fast-forward" in text:
-            raise GitError(f"The branch {branch} on GitHub has commits that are not here. Use another branch "
-                           "name, or Sync with GitHub first.") from None
-        if "could not read username" in text or "authentication failed" in text or "403" in text:
-            raise GitError("GitHub did not accept the sign-in for git. Sign in again (Account menu).") from None
+            raise _withGitText(GitError(f"The branch {branch} on GitHub has commits that are not here. Use another "
+                                        "branch name, or Sync with GitHub first."), error) from None
+        if _isSignInRefusal(text):
+            raise _withGitText(GitError(SIGNIN_REFUSED), error) from None
         raise
 
 

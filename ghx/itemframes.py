@@ -15,7 +15,7 @@ from . import githubData as data
 from . import mdrender
 from . import remoteFiles as rf
 from . import users
-from .browser import SEPARATOR, Action, BrowserFrame, View
+from .browser import SEPARATOR, Action, BrowserFrame, View, openOnce, showOpen, windowKey
 from .common import afterWork, copyAndSay, openInBrowser, runAsync, when
 from .forms import FormDialog, askText, confirm, pickOne, showError, showInfo
 from .githubApi import ApiError
@@ -393,14 +393,56 @@ class PullFrame(_ThreadFrame):
                            lambda: (self.markChanged(), self.refreshItem())))
 
 
+def _emailVisibilityText(changed, public):
+    if changed:
+        return _("Email visibility changed.")
+    return _("Your primary email address was already public.") if public \
+        else _("Your primary email address was already private.")
+
+
+def openIssueFrame(parent, api, owner, repo, issue, onChanged=None):
+    """One window per issue: an issue that is open already comes to the front."""
+    return openOnce(windowKey("issue", owner, repo, issue["number"]),
+                    lambda: IssueFrame(parent, api, owner, repo, issue, onChanged=onChanged))
+
+
+def openPullFrame(parent, api, owner, repo, pull, onChanged=None):
+    return openOnce(windowKey("pull", owner, repo, pull["number"]),
+                    lambda: PullFrame(parent, api, owner, repo, pull, onChanged=onChanged))
+
+
 def openIssueOrPull(parent, api, owner, repo, kind, number, onChanged=None):
+    key = windowKey("pull" if kind == "pull" else "issue", owner, repo, number)
+    if showOpen(key):
+        return  # already open: nothing is downloaded again
+
     def loaded(item, error):
         if error or not (item or {}).get("number"):
             showError(parent, error or _("GitHub did not send this item."))
             return
-        (PullFrame if kind == "pull" else IssueFrame)(parent, api, owner, repo, item, onChanged=onChanged)
+        (openPullFrame if kind == "pull" else openIssueFrame)(parent, api, owner, repo, item, onChanged=onChanged)
     getter = data.getPull if kind == "pull" else data.getIssue
     runAsync(parent, lambda: getter(api, owner, repo, number), loaded)
+
+
+def openLocalCommit(parent, gitExe, repoPath, commit):
+    import os
+    return openOnce(windowKey("local commit", os.path.normcase(os.path.abspath(repoPath)), commit["sha"]),
+                    lambda: LocalCommitFrame(parent, gitExe, repoPath, commit))
+
+
+def openRemoteCommit(parent, api, owner, repo, sha):
+    return openOnce(windowKey("commit", owner, repo, sha), lambda: RemoteCommitFrame(parent, api, owner, repo, sha))
+
+
+def openRun(parent, api, owner, repo, run, onChanged=None):
+    return openOnce(windowKey("run", owner, repo, run.get("id", "")),
+                    lambda: RunFrame(parent, api, owner, repo, run, onChanged))
+
+
+def openProfile(parent, api, login=None):
+    """Your own profile (login None) or someone else's; one window per person."""
+    return openOnce(windowKey("profile", login or "me"), lambda: ProfileFrame(parent, api, login))
 
 
 # ----------------------------------------------------------------------
@@ -538,7 +580,7 @@ def _peopleView(title, loader, parent, api):
                 lambda u: u.get("html_url", ""),
                 actions=[Action(_("Open in browser"), lambda u: openInBrowser(u.get("html_url")), "Ctrl+Shift+B"),
                          Action(_("Copy link"), lambda u: copyAndSay(u.get("html_url")), "Ctrl+Shift+L")],
-                onActivate=lambda u: ProfileFrame(parent(), api, u["login"]), emptyText=_("Nobody here."))
+                onActivate=lambda u: openProfile(parent(), api, u["login"]), emptyText=_("Nobody here."))
 
 
 def _reposView(title, loader, parent, api):
@@ -546,8 +588,8 @@ def _reposView(title, loader, parent, api):
         return r.get("full_name") or r.get("nameWithOwner", "")
 
     def openRepo(r):
-        from .repoframe import RepoFrame
-        RepoFrame(parent(), slug=tuple(fullName(r).split("/", 1)))
+        from .repoframe import openRepository
+        openRepository(parent(), slug=tuple(fullName(r).split("/", 1)))
 
     return View(title, _("&Repository"), loader,
                 lambda r: fullName(r) + (f", {r.get('stargazers_count', 0)} " + _("stars")
@@ -701,7 +743,8 @@ class ProfileFrame(BrowserFrame):
                         [_("Make it public"), _("Make it private")])
         if index is not None:
             runAsync(self, lambda: users.setEmailVisibility(self._api, index == 0),
-                     afterWork(self, _("Email visibility changed."), lambda: self.reloadView(self.profile)))
+                     afterWork(self, lambda changed: _emailVisibilityText(changed, index == 0),
+                               lambda: self.reloadView(self.profile)))
 
     def _toggleFollow(self):
         login, following = self._state["user"].get("login", ""), self._state["following"]
@@ -780,7 +823,7 @@ class SettingsFrame(BrowserFrame):
             _peopleView(_("Following"), lambda: users.following(api), lambda: self, api),
         ]
         menu = [
-            Action(_("Public profile..."), lambda x: ProfileFrame(self, api), needsItem=False),
+            Action(_("Public profile..."), lambda x: openProfile(self, api), needsItem=False),
             Action(_("Account overview and plan"), lambda x: self._overview(), needsItem=False),
             Action(_("Temporary interaction limits..."), lambda x: self._limits(), needsItem=False),
             Action(_("API limits"), lambda x: self._apiLimits(), needsItem=False),
@@ -835,8 +878,7 @@ class SettingsFrame(BrowserFrame):
         index = pickOne(self, _("Show your primary email address on your profile?"),
                         [_("Make it public"), _("Make it private")])
         if index is not None:
-            users.setEmailVisibility(self._api, index == 0)
-            ui.message(_("Email visibility changed."))
+            ui.message(_emailVisibilityText(users.setEmailVisibility(self._api, index == 0), index == 0))
             return True
 
     def _acceptOrg(self, m):

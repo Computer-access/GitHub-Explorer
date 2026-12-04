@@ -184,6 +184,10 @@ from ghx.mainframe import MainFrame  # noqa: E402
 from ghx.orgframe import OrgFrame, TeamFrame  # noqa: E402
 from ghx.repoframe import RepoFrame  # noqa: E402
 from ghx.textwin import EditorFrame, TextFrame  # noqa: E402
+from ghx import localwork  # noqa: E402
+
+# "Open a command prompt here" would open a real cmd window on every test run: record it instead
+localwork.LocalWorkMixin._commandPrompt = lambda self: opened.append("command prompt " + str(self.path))
 
 
 def mnemonic(label):

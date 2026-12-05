@@ -1,3 +1,3 @@
 """GitHub Explorer: core (git, GitHub API) and windows."""
 
-VERSION = "2.7.0"
+VERSION = "2.7.1"

@@ -11,6 +11,16 @@ There are two ways. Both are prepared in this repository, and nothing breaks whi
 GitHub builds the installer, SignPath signs it, and the signed installer is attached to the release.
 Nothing has to be installed on your computer. The publisher shown is "SignPath Foundation".
 
+Conditions of the SignPath Foundation, already met in this repository:
+- open-source licence (`LICENSE`, GPL-3.0); the README has the **Code signing policy** section (attribution
+  line, team roles) and the privacy policy (also `PRIVACY.md`);
+- the signed installer and the program inside it carry the same product name (`GitHub Explorer`) and version:
+  `GitHubExplorer.spec` and `build_installer.cmd` both take it from `ghx\__init__.py`;
+- the installer is built only by GitHub Actions from this public source.
+
+Conditions for the team: two-factor sign-in (MFA) for everyone with write access and every SignPath user,
+and every release signing request approved by hand in SignPath by an approver (an owner of Computer-access).
+
 1. The repository must be **public** and have an open-source licence (this one has `LICENSE`).
 2. Apply at <https://signpath.org> (Apply for code signing) with the repository address.
    Each program is a separate application. Approval can take a few weeks.

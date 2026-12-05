@@ -7,7 +7,7 @@ A portable Windows program for Git and GitHub, made for screen reader users. Eve
 - GitHub: repositories, files without cloning, issues (with templates and forms), pull requests (reviews, merge), releases, Actions, notifications, my work, gists, search, profiles, GitHub settings.
 - Organizations: settings, members and roles, invitations, teams (members and repository permissions), repositories, outside collaborators.
 - NVDA Add-on Store: submit a release (filled form), install an add-on from a release, read the store's replies.
-- Sign-in with GitHub's device code and your own OAuth app; kept in Windows Credential Manager.
+- Sign-in with GitHub's device code (GitHub Explorer's own OAuth app is built in); kept in Windows Credential Manager, used by every copy of the program, and not renewed while it works.
 - Portable: settings in the `data` folder next to the program.
 - Git: when no git is on the computer, the program offers at start to download and install Git for Windows (newest release, checked with its SHA-256, silent install). Also Tools, Download and install Git for Windows.
 
@@ -16,4 +16,23 @@ Build the portable folder: `build_exe.bat` (makes `dist\GitHubExplorer`; keeps i
 Build the installer: `build_installer.cmd` (needs NSIS 3; makes `installer\output\GitHubExplorer-Setup-<version>.exe`; `nobuild` uses the existing dist folder).
 Tests: `run_tests.bat`. Translations: `python tools\translations.py --check`.
 
-License: GNU General Public License version 3.
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [members of Computer-access](https://github.com/orgs/Computer-access/people)
+- Approvers: [owners of Computer-access](https://github.com/orgs/Computer-access/people?query=role%3Aowner)
+
+Only installers built by GitHub Actions from the source code in this repository are signed. Every signing
+request is approved by hand by an approver. Details: [SIGNING.md](SIGNING.md).
+
+## Privacy policy
+
+This program will not transfer any information to other networked systems unless specifically requested by
+the user or the person installing or operating it. GitHub Explorer talks only to GitHub, with your own
+account, for what you do in it. See [PRIVACY.md](PRIVACY.md).
+
+## License
+
+GNU General Public License version 3.

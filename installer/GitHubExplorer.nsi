@@ -21,7 +21,7 @@ RequestExecutionLevel user
 !endif
 !define APPNAME   "GitHub Explorer"
 !define EXENAME   "GitHubExplorer.exe"
-!define PUBLISHER "GitHub Explorer"
+!define PUBLISHER "Computer Access group"
 !define DISTDIR   "..\dist\GitHubExplorer"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\GitHubExplorer"
 

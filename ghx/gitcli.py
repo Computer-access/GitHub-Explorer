@@ -211,7 +211,7 @@ def updateRepository(gitExe, path, token=None):
     if not current.hasUpstream:
         raise GitError("This branch has no remote branch to update from.")
     env = authEnv(token)
-    runGit(gitExe, ["fetch", "--prune"], path, extraEnv=env)
+    _fetch(gitExe, path, env)
     after = getStatus(gitExe, path)
     if after.error:
         raise GitError(after.error)
@@ -278,8 +278,18 @@ SIGNIN_REFUSED = ("GitHub did not accept the sign-in for git. Sign in again (Acc
 
 
 def _isSignInRefusal(text):
-    return any(word in text for word in ("could not read username", "authentication failed", "403",
+    # "cannot prompt": git found no usable sign-in and may not ask for one (GCM_INTERACTIVE=never)
+    return any(word in text for word in ("could not read username", "authentication failed", "403", "cannot prompt",
                                          "permission to", "oauth app access restrictions", "denied to"))
+
+
+def _fetch(gitExe, path, env):
+    try:
+        runGit(gitExe, ["fetch", "--prune"], path, extraEnv=env)
+    except GitError as error:
+        if _isSignInRefusal((str(error) + getattr(error, "details", "")).lower()):
+            raise _withGitText(GitError(SIGNIN_REFUSED), error) from None
+        raise
 
 
 def _withGitText(new, original):
@@ -305,7 +315,7 @@ def sync(gitExe, path, token=None):
     if not status.hasUpstream:
         push(gitExe, path, token)
         return f"Branch {status.branch} is now on GitHub."
-    runGit(gitExe, ["fetch", "--prune"], path, extraEnv=env)
+    _fetch(gitExe, path, env)
     after = getStatus(gitExe, path)
     received = after.behind
     if after.behind:

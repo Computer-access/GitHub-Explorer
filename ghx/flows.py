@@ -656,6 +656,10 @@ def sendChanges(parent, path, onDone=None, paths=None):
         return
 
     def checked(info, error):
+        # GitHub refuses the saved sign-in: git would fail the same way, so offer to sign in again instead
+        if error and getattr(error, "status", None) == 401:
+            showError(parent, str(error))
+            return
         # Someone else's repository: sending directly is not allowed, a pull request is the way.
         if not error and info and "permissions" in info and not _canWrite(info):
             if confirm(parent, _("You may not change {name} directly; it belongs to someone else. Send your changes "

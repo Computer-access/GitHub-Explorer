@@ -21,6 +21,11 @@ def offerSignIn(parent, message):
         return False
     _offering[0] = True
     try:
+        try:
+            from .signin import logSignIn
+            logSignIn("GitHub refused the saved key (401)", appstate.token())
+        except Exception:  # the log must never stop the offer
+            pass
         if wx.MessageBox(_("GitHub no longer accepts your sign-in. Sign in again now?"), _("GitHub Explorer"),
                          wx.YES_NO | wx.ICON_QUESTION, parent) == wx.YES:
             appstate.signInHandler(parent)

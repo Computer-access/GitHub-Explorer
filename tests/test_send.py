@@ -22,6 +22,8 @@ header = env["GIT_CONFIG_VALUE_0"]
 check(header == "Authorization: Basic " + base64.b64encode(b"x-access-token:TOKEN123").decode(),
       "git gets the token as Basic x-access-token (GitHub's git servers accept this)")
 check(env["GIT_CONFIG_KEY_1"] == "credential.interactive", "no credential window can open")
+check(gc._isSignInRefusal("fatal: cannot prompt because user interactivity has been disabled."),
+      "git's 'cannot prompt' (no usable sign-in) is explained as a sign-in refusal")
 
 root = makeRepos()
 local, other, remote = root / "local", root / "other", root / "remote.git"

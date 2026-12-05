@@ -83,6 +83,38 @@ try:
     appstate.carryOver(first)
     check('"kn"' in (first / "settings.json").read_text(encoding="utf-8"),
           "a copy that has its own settings keeps them")
+
+    # 7. Sign in while the saved key still works: no new key from GitHub (GitHub keeps only ten per person and app)
+    import wx  # noqa: E402
+    from ghx import signin  # noqa: E402
+    from ghx.githubApi import ApiError  # noqa: E402
+    wxApp = wx.App(False)
+    shown, deviceFlows, logged = [], [], []
+    signin.showInfo = lambda parent, message, title=None: shown.append(message)
+    signin.startDeviceFlow = lambda *a, **k: deviceFlows.append(1) or (_ for _ in ()).throw(RuntimeError("no"))
+    signin.logSignIn = lambda text, token=None: logged.append((text, signin.keyFingerprint(token)))
+
+    class WorkingApi:
+        def __init__(self, token): self.token = token
+        def currentUser(self): return "someone"
+
+    class RefusingApi(WorkingApi):
+        def currentUser(self): raise ApiError("GitHub no longer accepts your sign-in.", 401)
+
+    savedAccounts = appstate.accounts
+    try:
+        appstate.accounts = accounts
+        accounts.addAccount("someone", "tok-good")
+        signin.GitHubApi = WorkingApi
+        check(signin.signIn(None) == "someone" and not deviceFlows and shown,
+              "Sign in with a working saved key: says so and asks GitHub for no new key")
+        signin.GitHubApi = RefusingApi
+        check(signin.stillSignedIn() is None and logged and logged[-1][1] == signin.keyFingerprint("tok-good"),
+              "a refused key is not used, and the refusal is logged with the key's fingerprint")
+        check("tok-good" not in repr(logged), "the log never holds the key itself")
+    finally:
+        appstate.accounts = savedAccounts
+        wxApp.Destroy()
 finally:
     machine.deleteKey()
 

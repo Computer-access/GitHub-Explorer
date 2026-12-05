@@ -344,6 +344,19 @@ for window in (firstWindow, issueWindow, profileWindow):
 pump(0.3)
 check(openProfile(main, FakeApi(), "someone") is not profileWindow, "after closing, it opens again")
 
+# a reload keeps the selected item even when its line now reads differently (state after sending)
+view = repoFrame.view
+saved = (view.items, view.describe)
+view.describe = lambda item: f"{item['path']}: {item['state']}"
+view.items = [{"path": "a", "state": "same"}, {"path": "b", "state": "local changes"}, {"path": "c", "state": "x"}]
+repoFrame._fill()
+repoFrame._list.SetSelection(1)
+view.items = [{"path": "a", "state": "same"}, {"path": "b", "state": "matches GitHub"}, {"path": "c", "state": "x"}]
+repoFrame._fill(keep=True)
+check(repoFrame._list.GetSelection() == 1, "after a reload the same item stays selected, though its line changed")
+view.items, view.describe = saved
+repoFrame._fill()
+
 api = FakeApi()
 items = [
     ("issue window", IssueFrame(main, api, "o", "r", ISSUE)),

@@ -86,6 +86,16 @@ def openOnce(key, create, onExisting=None):
     return frame
 
 
+def _itemKey(item):
+    """What an item is, independent of how its line reads: a local path, a GitHub id, a commit, a name."""
+    if isinstance(item, dict):
+        for field in ("path", "node_id", "id", "sha", "full_name", "number", "name"):
+            if item.get(field) not in (None, ""):
+                return (field, str(item[field]))
+        return None
+    return item if isinstance(item, (str, int, tuple)) else None
+
+
 class View:
     """One list of things: what to load, how to say each item, its details and its menu."""
 
@@ -463,12 +473,20 @@ class BrowserFrame(wx.Frame):
 
     def _fill(self, selection=None, keep=False):
         previous = self._list.GetStringSelection() if keep else ""
+        # The line text can change on reload (a repository's state after sending), so find the item by what it is
+        oldIndex = self._list.GetSelection() if keep else wx.NOT_FOUND
+        oldShown = getattr(self, "_shown", None) or []
+        oldKey = _itemKey(oldShown[oldIndex]) if 0 <= oldIndex < len(oldShown) else None
         self._shown = [item for item in self.view.items if self._matches(item)]
         self._list.Set([self.view.describe(item) for item in self._shown])
         if self._shown:
             index = wx.NOT_FOUND
-            if previous:
+            if oldKey is not None:
+                index = next((i for i, item in enumerate(self._shown) if _itemKey(item) == oldKey), wx.NOT_FOUND)
+            if index == wx.NOT_FOUND and previous:
                 index = self._list.FindString(previous)
+            if index == wx.NOT_FOUND and 0 <= oldIndex < len(self._shown):
+                index = oldIndex
             if index == wx.NOT_FOUND and selection is not None and 0 <= selection < len(self._shown):
                 index = selection
             self._list.SetSelection(index if index != wx.NOT_FOUND else 0)

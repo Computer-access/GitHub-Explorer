@@ -25,6 +25,35 @@ from .forms import pickOne, showError, showInfo
 from .githubApi import ApiError, GitHubApi
 
 
+def keyFingerprint(token):
+    """A short, harmless name for a key, for the error log (never the key itself)."""
+    import hashlib
+    return hashlib.sha256((token or "").encode("utf-8")).hexdigest()[:8] if token else "none"
+
+
+def logSignIn(text, token=None):
+    """Sign-in events in errors.log: when a key was saved or refused, by which copy of the program. If GitHub ever
+    drops a sign-in again, the log shows when and helps find out why."""
+    import sys
+    from .common import logError
+    logError(f"Sign-in: {text}; key {keyFingerprint(token)}; program {sys.executable}")
+
+
+def stillSignedIn():
+    """The login when the saved key still works, else None. Signing in again would make GitHub issue one more key,
+    and GitHub keeps only ten per person and app: extra sign-ins push older keys out."""
+    token = appstate.token()
+    if not token:
+        return None
+    try:
+        with wx.BusyCursor():
+            return GitHubApi(token).currentUser() or None
+    except ApiError as error:
+        if error.status == 401:
+            logSignIn("GitHub refused the saved key", token)
+        return None
+
+
 def _clearClipboard():
     if wx.TheClipboard.Open():
         try:
@@ -114,7 +143,8 @@ def _finishToken(parent, token):
         showError(parent, _("GitHub did not accept this token: {err}").format(err=error))
         return None
     appstate.accounts.addAccount(login, token)
-    missing = [s for s in SCOPE.split() if s not in scopes]
+    logSignIn(f"saved a token key for {login}", token)
+    missing =[s for s in SCOPE.split() if s not in scopes]
     message = _("Signed in as {user}.").format(user=login)
     if missing and scopes:
         message += " " + _("Some features may not work, because the token does not allow: {list}").format(
@@ -147,6 +177,15 @@ def signIn(parent, another=False):
     if another:
         showInfo(parent, _("Sign in on the GitHub page with the other account. If the browser is already signed in to "
                            "GitHub, sign out there first, or use a private browser window."), _("Another account"))
+    else:
+        login = stillSignedIn()
+        if login:
+            # no new key: the saved one works (another copy of the program may have signed in meanwhile)
+            message = _("You are signed in as {user}, and GitHub accepts the saved sign-in. There is no need to sign "
+                        "in again; it stays until you sign out.").format(user=login)
+            ui.message(message)
+            showInfo(parent, message, _("Signed in"))
+            return login
     clientId = appstate.settings.clientId()
     choices = [_("Quick: GitHub makes a sign-in key that this program picks up"),
                _("Device code: enter a short code on GitHub's page (recommended; nothing to set up, works for "
@@ -207,6 +246,7 @@ class SignInDialog(wx.Dialog):
             except ApiError:
                 login = ""
             self._accounts.addAccount(login, token)
+            logSignIn(f"saved a device-code key for {login or '(unknown)'}", token)
             wx.CallAfter(self._done, login)
         except (AuthError, ApiError) as error:
             if not self._cancelled:

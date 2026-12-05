@@ -4141,3 +4141,6 @@ msgstr "Device code: GitHub ಪುಟದಲ್ಲಿ ಒಂದು ಚಿಕ್�
 
 msgid "How do you want to sign in? You sign in once: every copy of the program on this computer uses it, also after an update."
 msgstr "ಹೇಗೆ sign in ಮಾಡುತ್ತೀರಿ? ಒಮ್ಮೆ sign in ಮಾಡಿದರೆ ಸಾಕು: ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಪ್ರೋಗ್ರಾಂನ ಪ್ರತಿ ಪ್ರತಿಯೂ, update ನಂತರವೂ, ಅದನ್ನೇ ಬಳಸುತ್ತದೆ."
+
+msgid "You are signed in as {user}, and GitHub accepts the saved sign-in. There is no need to sign in again; it stays until you sign out."
+msgstr "ನೀವು {user} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ, ಉಳಿಸಿದ ಸೈನ್ ಇನ್ ಅನ್ನು GitHub ಒಪ್ಪುತ್ತಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ; ನೀವು ಸೈನ್ ಔಟ್ ಮಾಡುವವರೆಗೂ ಇದು ಉಳಿಯುತ್ತದೆ."

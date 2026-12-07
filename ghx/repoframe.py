@@ -654,7 +654,7 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             ],
             emptyText=_("No releases yet."))
         self.actionsView = View(
-            _("Actions"), _("&Workflow run"),
+            _("Actions"), _("Wor&kflow run"),
             lambda: act.listRuns(api, owner, repo, branch=self._runFilter["branch"], status=self._runFilter["status"]),
             lambda r: _("{name}: {result} (run {n}, {branch}, {event}, {when})").format(
                 name=r.get("name") or r.get("display_title", ""), result=resultWords(r), n=r.get("run_number", ""),

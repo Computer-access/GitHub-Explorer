@@ -815,7 +815,7 @@ class SettingsFrame(BrowserFrame):
                  actions=[Action(_("Block a person..."), lambda u: self._block(), "Ctrl+N", needsItem=False),
                           Action(_("Unblock"), lambda u: self._unblock(u), "Del")],
                  emptyText=_("Nobody is blocked.")),
-            View(_("Watched repositories"), _("&Watched repository"), lambda: users.watchedRepositories(api),
+            View(_("Watched repositories"), _("Watc&hed repository"), lambda: users.watchedRepositories(api),
                  lambda r: r["full_name"], lambda r: r.get("description") or "",
                  actions=[Action(_("Stop watching"), self._unwatch, "Del")],
                  emptyText=_("You watch no repositories.")),

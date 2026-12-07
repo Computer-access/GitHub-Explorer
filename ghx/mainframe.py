@@ -215,7 +215,7 @@ class MainFrame(BrowserFrame):
             statusText=lambda items: f"{self._notifyModes()[self._notifyMode]}: {len(items)}",
             emptyText=_("No unread notifications."))
         self.workView = View(
-            _("My work"), _("&Work item"), self._loadWork, self._describeIssueResult,
+            _("My work"), _("Work &item"), self._loadWork, self._describeIssueResult,
             lambda i: (i.get("body") or _("(no description)"))[:5000], onActivate=self._openIssueResult,
             actions=[Action(_("Open in browser"), lambda i: openInBrowser(i.get("html_url")), "Ctrl+Shift+B"),
                      SEPARATOR,

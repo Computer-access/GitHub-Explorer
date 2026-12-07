@@ -4144,3 +4144,33 @@ msgstr "ಹೇಗೆ sign in ಮಾಡುತ್ತೀರಿ? ಒಮ್ಮೆ sig
 
 msgid "You are signed in as {user}, and GitHub accepts the saved sign-in. There is no need to sign in again; it stays until you sign out."
 msgstr "ನೀವು {user} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ, ಉಳಿಸಿದ ಸೈನ್ ಇನ್ ಅನ್ನು GitHub ಒಪ್ಪುತ್ತಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ; ನೀವು ಸೈನ್ ಔಟ್ ಮಾಡುವವರೆಗೂ ಇದು ಉಳಿಯುತ್ತದೆ."
+
+msgid "&Window"
+msgstr "ವಿಂಡೋ (&W)"
+
+msgid "Next window (Ctrl+Tab)"
+msgstr "ಮುಂದಿನ ವಿಂಡೋ (Ctrl+Tab)"
+
+msgid "Previous window (Ctrl+Shift+Tab)"
+msgstr "ಹಿಂದಿನ ವಿಂಡೋ (Ctrl+Shift+Tab)"
+
+msgid "The main window"
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ"
+
+msgid "Only this window is open."
+msgstr "ಈ ಒಂದೇ ವಿಂಡೋ ತೆರೆದಿದೆ."
+
+msgid "Next part (Ctrl+Page Down)"
+msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Page Down)"
+
+msgid "Previous part (Ctrl+Page Up)"
+msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Page Up)"
+
+msgid "Watc&hed repository"
+msgstr "ವೀಕ್ಷಿಸುತ್ತಿರುವ repository (&H)"
+
+msgid "Wor&kflow run"
+msgstr "Workflow run (&K)"
+
+msgid "Work &item"
+msgstr "ಕೆಲಸದ ಅಂಶ (&I)"

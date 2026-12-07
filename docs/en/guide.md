@@ -9,8 +9,9 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
 * Enter opens the selected item, in every list. Where there is nothing to open, Enter shows the details in a window.
 * The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details and refresh. The same items are in the view's menu in the menu bar.
 * View menu: Ctrl+1 to Ctrl+0 switch views, F5 refreshes, Ctrl+Shift+M loads more.
-* Ctrl+Tab moves to the next view of the window and Ctrl+Shift+Tab to the previous one, like the tabs of a web browser; the program says the view's name. A view loads from GitHub only when you first go to it.
-* One window per thing: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in one window only. Opening it again (also from another menu, or at another view such as Releases) brings the open window to the front at that view, instead of a second window that downloads everything again.
+* Ctrl+Page Down moves to the next view of the window and Ctrl+Page Up to the previous one; the program says the view's name. A view loads from GitHub only when you first go to it.
+* Everything in one window: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in the place of the window you were in, so the taskbar and Alt+Tab show one GitHub Explorer window. Ctrl+Tab and Ctrl+Shift+Tab move between the open ones, like the tabs of a web browser; the Window menu (Alt+W) lists them, and Alt+Home goes back to the main window. Ctrl+W closes the one you are in and brings back the one you used before it.
+* Each thing opens only once: opening it again (also from another menu, or at another view such as Releases) brings it back at that view, instead of opening it a second time and downloading everything again.
 * Edit menu: Ctrl+F filters the list (every word must match), Ctrl+Shift+F clears the filter, Ctrl+Shift+C copies the selected line, Ctrl+Shift+D copies the details.
 * The menu after the View menu belongs to the current view: Repository, Notification, Issue, Release and so on.
 * Escape does not close windows (it only clears a filter). Switch views with Ctrl+1 to Ctrl+0; close a window with Ctrl+W, or Alt+F4.
@@ -82,7 +83,7 @@ Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notificatio
 
 ## Repository window
 
-Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions, Notifications. All of a repository is in this one window: move between the views with Ctrl+Tab and Ctrl+Shift+Tab, or Ctrl+1 to Ctrl+0.
+Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions, Notifications. All of a repository is in this one window: move between the views with Ctrl+Page Down and Ctrl+Page Up, or Ctrl+1 to Ctrl+0.
 
 * Notifications: the unread notifications of this repository only. Enter opens the issue or pull request, mark as read (Ctrl+Shift+R), mark all of this repository as read, open in the browser.
 

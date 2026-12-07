@@ -86,6 +86,35 @@ def openOnce(key, create, onExisting=None):
     return frame
 
 
+# ----- one window (2.8.0) -----
+# The user wants one window: the main list, every repository, issue and pull request are "pages" of it. Each page is
+# still its own frame, but only one is shown at a time, in the same place and size, so the taskbar and Alt+Tab show
+# one GitHub Explorer window. Ctrl+Tab / Ctrl+Shift+Tab go to the next / previous page, the Window menu lists them,
+# Ctrl+W closes a page and shows the one used before it.
+_pages = []      # open pages in the order they were opened; the first is the main window
+_recent = []     # the same pages, the most recently shown last
+_current = [None]
+
+
+def openPages():
+    """The open pages, in the order they were opened."""
+    _pages[:] = [page for page in _pages if _alive(page)]
+    return list(_pages)
+
+
+def currentPage():
+    page = _current[0]
+    return page if _alive(page) else None
+
+
+def _forget(page):
+    for pages in (_pages, _recent):
+        while page in pages:
+            pages.remove(page)
+    if _current[0] is page:
+        _current[0] = None
+
+
 def _itemKey(item):
     """What an item is, independent of how its line reads: a local path, a GitHub id, a commit, a name."""
     if isinstance(item, dict):
@@ -155,30 +184,92 @@ class BrowserFrame(wx.Frame):
         panel.SetSizer(sizer)
         self.CreateStatusBar()
 
-        self._list.Bind(wx.EVT_LISTBOX, lambda e: self._showDetail())
+        self._list.Bind(wx.EVT_LISTBOX, self._onUserSelect)
         self._list.Bind(wx.EVT_LISTBOX_DCLICK, lambda e: self.activate())
         self._list.Bind(wx.EVT_KEY_DOWN, self._onListKey)
         self._list.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
         self.Bind(wx.EVT_MENU_OPEN, self._onMenuOpen)
         self.Bind(wx.EVT_CHAR_HOOK, self._onCharHook)
         self._buildMenus()
+        _pages.append(self)
+        self.Bind(wx.EVT_CLOSE, self._onPageClose)
         if views:
             self.showView(0)
 
-    # ----- opening -----
+    # ----- opening: every window is a page of one window -----
 
     def Show(self, show=True):
-        """Every window comes to the front with the focus on its list, also when it opens after a download."""
-        result = super().Show(show)
-        if show:
-            wx.CallAfter(self._bringToFront)
+        """Every window comes to the front with the focus on its list, also when it opens after a download.
+        Showing a page puts it in the place of the page shown before, which is hidden (one window)."""
+        if not show:
+            return super().Show(False)
+        old = currentPage()
+        if old is not None and old is not self:
+            maximized = old.IsMaximized()
+            if not maximized:
+                if self.IsMaximized():
+                    self.Maximize(False)
+                self.SetRect(old.GetRect())
+            result = super().Show(True)
+            if maximized:
+                self.Maximize(True)
+            old.Hide()  # after the new page is shown, so the focus never leaves the program
+        else:
+            result = super().Show(True)
+        _current[0] = self
+        if self in _recent:
+            _recent.remove(self)
+        _recent.append(self)
+        wx.CallAfter(self._bringToFront)
         return result
 
     def bringToFront(self):
         """An already open window that is asked for again: show it (also when minimized) with focus on its list."""
-        if not self.IsShown():
+        if not self.IsShown() or currentPage() is not self:
             self.Show()
         self._bringToFront()
+
+    def _onPageClose(self, event):
+        """Ctrl+W, Alt+F4: the page closes and the page used before it comes back in its place."""
+        wasCurrent = currentPage() is self
+        isMain = bool(openPages()) and openPages()[0] is self  # closing the main window ends the program
+        _forget(self)
+        if wasCurrent and not isMain:
+            back = next((page for page in reversed(_recent) if _alive(page) and page is not self), None)
+            if back is not None:
+                if not back.IsMaximized():
+                    back.SetRect(self.GetRect())
+                back.Show()
+        event.Skip()
+
+    def switchPage(self, step=1):
+        """Ctrl+Tab / Ctrl+Shift+Tab: the next or previous open page, in the order they were opened."""
+        pages = openPages()
+        if len(pages) < 2:
+            ui.message(_("Only this window is open."))
+            return
+        index = pages.index(self) if self in pages else 0
+        pages[(index + step) % len(pages)].bringToFront()
+
+    def _windowMenuActions(self):
+        actions = [Action(_("Next window (Ctrl+Tab)"), lambda item: self.switchPage(1), needsItem=False),
+                   Action(_("Previous window (Ctrl+Shift+Tab)"), lambda item: self.switchPage(-1), needsItem=False),
+                   Action(_("The main window"), lambda item: openPages()[0].bringToFront(), "Alt+Home",
+                          needsItem=False, enabled=lambda: bool(openPages()) and openPages()[0] is not self),
+                   SEPARATOR]
+        return actions
+
+    def _fillWindowMenu(self, menu):
+        """The Window menu lists the open pages; it is filled each time it opens."""
+        for menuItem in list(menu.GetMenuItems()):
+            self._menuHandlers.pop(menuItem.GetId(), None)
+            menu.Delete(menuItem)
+        self._fillMenu(menu, self._windowMenuActions())
+        for number, page in enumerate(openPages(), start=1):
+            label = f"&{number} {page.GetTitle()}" if number < 10 else page.GetTitle()
+            item = menu.AppendCheckItem(wx.ID_ANY, label.replace("\t", " "))
+            item.Check(page is self)
+            self.Bind(wx.EVT_MENU, lambda e, p=page: p.bringToFront() if _alive(p) else None, item)
 
     def _bringToFront(self):
         try:
@@ -239,10 +330,10 @@ class BrowserFrame(wx.Frame):
         if self.views:
             viewMenu.AppendSeparator()
         if len(self.views) > 1:
-            # shown in the menu for reference; the keys are handled in _onCharHook (menus cannot hold Ctrl+Tab)
-            self._bindAction(viewMenu, Action(_("Next part (Ctrl+Tab)"), lambda item: self.nextView(1),
+            # shown in the menu for reference; the keys are handled in _onCharHook (Ctrl+Tab is for windows, 2.8.0)
+            self._bindAction(viewMenu, Action(_("Next part (Ctrl+Page Down)"), lambda item: self.nextView(1),
                                               needsItem=False))
-            self._bindAction(viewMenu, Action(_("Previous part (Ctrl+Shift+Tab)"), lambda item: self.nextView(-1),
+            self._bindAction(viewMenu, Action(_("Previous part (Ctrl+Page Up)"), lambda item: self.nextView(-1),
                                               needsItem=False))
         self._bindAction(viewMenu, Action(_("Refresh"), lambda item: self.reload(announce=True), "F5", needsItem=False))
         self._moreAction = Action(_("Load more"), lambda item: self.loadMore(), "Ctrl+Shift+M", needsItem=False,
@@ -253,6 +344,8 @@ class BrowserFrame(wx.Frame):
         bar.Append(wx.Menu(), _("&Item"))  # replaced by the current view's menu
         for title, actions in self._extraMenus:
             bar.Append(self._fillMenu(wx.Menu(), actions), title)
+        self._windowMenu = self._fillMenu(wx.Menu(), self._windowMenuActions())  # filled again when it opens
+        bar.Append(self._windowMenu, _("&Window"))  # Alt+W as in other Windows programs
         if self._helpMenu:
             bar.Append(self._fillMenu(wx.Menu(), self._helpMenu), _("&Help"))
         self.SetMenuBar(bar)
@@ -268,6 +361,8 @@ class BrowserFrame(wx.Frame):
         menu = event.GetMenu()
         if not menu:
             return
+        if menu is getattr(self, "_windowMenu", None):
+            self._fillWindowMenu(menu)
         hasItem = self.selectedItem() is not None
         for menuItem in self._walk(menu):
             action = self._menuHandlers.get(menuItem.GetId())
@@ -344,9 +439,14 @@ class BrowserFrame(wx.Frame):
         if key == wx.WXK_ESCAPE and not event.HasAnyModifiers() and self._filter:
             self.setFilter("")  # Escape never closes the window; Ctrl+W does
             return
-        if key == wx.WXK_TAB and event.ControlDown() and not event.AltDown() and len(self.views) > 1:
-            # Ctrl+Tab / Ctrl+Shift+Tab: the next or previous part of this window, like the tabs of a browser
-            self.nextView(-1 if event.ShiftDown() else 1)
+        if key == wx.WXK_TAB and event.ControlDown() and not event.AltDown():
+            # Ctrl+Tab / Ctrl+Shift+Tab: the next or previous open window (repository, issue...), like browser tabs
+            self.switchPage(-1 if event.ShiftDown() else 1)
+            return
+        if key in (wx.WXK_PAGEDOWN, wx.WXK_PAGEUP, wx.WXK_NUMPAD_PAGEDOWN, wx.WXK_NUMPAD_PAGEUP) \
+                and event.ControlDown() and not event.AltDown() and not event.ShiftDown() and len(self.views) > 1:
+            # Ctrl+Page Down / Ctrl+Page Up: the next or previous part of this window (Changes, Commits...)
+            self.nextView(-1 if key in (wx.WXK_PAGEUP, wx.WXK_NUMPAD_PAGEUP) else 1)
             return
         event.Skip()
 
@@ -400,10 +500,20 @@ class BrowserFrame(wx.Frame):
     def items(self):
         return list(self.view.items) if self.view else []
 
+    def _onUserSelect(self, event):
+        # only the user's own moves come here (wx sends no event for SetSelection by the program)
+        self._userMoved = True
+        self._showDetail()
+
     def reload(self, announce=False):
         view = self.view
         self._loadSeq += 1
         seq = self._loadSeq
+        # The item selected when loading starts is selected again when the list is filled, unless the user moves
+        # meanwhile: after Send changes the selection once jumped to the first line while the list was loading.
+        current = self.selectedItem()
+        startKey = _itemKey(current) if current is not None else None
+        self._userMoved = False
         self._listLabel.SetLabel(f"{view.title}: " + _("loading..."))
         self.SetStatusText(_("Loading..."))
 
@@ -421,7 +531,7 @@ class BrowserFrame(wx.Frame):
                     ui.message(error)
                 return
             view.items, view.loaded = list(items or []), True
-            self._fill(keep=True)
+            self._fill(keep=True, prefer=None if getattr(self, "_userMoved", False) else startKey)
             self._setStatus()
             firstTime = not getattr(view, "spoken", False)
             view.spoken = True
@@ -471,12 +581,14 @@ class BrowserFrame(wx.Frame):
         text = self.view.describe(item).lower()
         return all(w in text for w in words)
 
-    def _fill(self, selection=None, keep=False):
+    def _fill(self, selection=None, keep=False, prefer=None):
         previous = self._list.GetStringSelection() if keep else ""
         # The line text can change on reload (a repository's state after sending), so find the item by what it is
         oldIndex = self._list.GetSelection() if keep else wx.NOT_FOUND
         oldShown = getattr(self, "_shown", None) or []
         oldKey = _itemKey(oldShown[oldIndex]) if 0 <= oldIndex < len(oldShown) else None
+        if keep and prefer is not None:
+            oldKey = prefer                      # the item selected when the reload started
         self._shown = [item for item in self.view.items if self._matches(item)]
         self._list.Set([self.view.describe(item) for item in self._shown])
         if self._shown:

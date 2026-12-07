@@ -331,16 +331,41 @@ check(again.view.title == _("Releases"), "asking for it at Releases switches the
 check(openRepository(main, slug=("O", "R")) is firstWindow, "the same repository from GitHub uses that window too")
 index = firstWindow.views.index(firstWindow.view)
 firstWindow.nextView(1)
-check(firstWindow.views.index(firstWindow.view) == (index + 1) % len(firstWindow.views), "Ctrl+Tab: the next part")
+check(firstWindow.views.index(firstWindow.view) == (index + 1) % len(firstWindow.views),
+      "Ctrl+Page Down: the next part")
 firstWindow.nextView(-1)
-check(firstWindow.views.index(firstWindow.view) == index, "Ctrl+Shift+Tab: the previous part")
+check(firstWindow.views.index(firstWindow.view) == index, "Ctrl+Page Up: the previous part")
 issueWindow = openIssueFrame(main, FakeApi(), "o", "r", ISSUE)
 check(openIssueFrame(main, FakeApi(), "O", "r", ISSUE) is issueWindow, "an issue opens in one window")
 profileWindow = openProfile(main, FakeApi(), "someone")
 check(openProfile(main, FakeApi(), "Someone") is profileWindow, "a person's profile opens in one window")
 pump(0.5)
+
+# one window (2.8.0): every window is a page shown in the place of the one before
+# (wx.Frame.Show is switched off in this test, so the current page is asked, not IsShown)
+from ghx import browser as _browser  # noqa: E402
+check(_browser.currentPage() is profileWindow, "the newest page is the one shown")
+check(_browser.openPages()[0] is main and len(_browser.openPages()) >= 4, "the pages are listed, main first")
+menu = wx.Menu()
+profileWindow._fillWindowMenu(menu)
+labels = [m.GetItemLabelText() for m in menu.GetMenuItems() if not m.IsSeparator()]
+check(any(main.GetTitle() in l for l in labels) and any(issueWindow.GetTitle() in l for l in labels),
+      f"the Window menu lists the open pages: {labels}")
+profileWindow.switchPage(1)                               # Ctrl+Tab
+pump(0.3)
+check(_browser.currentPage() not in (None, profileWindow), "Ctrl+Tab shows another page")
+issueWindow.bringToFront()
+pump(0.2)
+check(_browser.currentPage() is issueWindow, "a page asked for again comes to the front")
+before = [p for p in reversed(_browser._recent) if p is not issueWindow][0]
+issueWindow.Close()                                        # Ctrl+W: the page used before comes back
+pump(0.5)
+check(_browser.currentPage() is before, f"after closing, the page used before is shown: "
+      f"{getattr(_browser.currentPage(), 'GetTitle', lambda: None)()}")
+check(issueWindow not in _browser.openPages(), "the closed page is no longer listed")
 for window in (firstWindow, issueWindow, profileWindow):
-    window.Destroy()
+    if window:
+        window.Destroy()
 pump(0.3)
 check(openProfile(main, FakeApi(), "someone") is not profileWindow, "after closing, it opens again")
 
@@ -354,6 +379,16 @@ repoFrame._list.SetSelection(1)
 view.items = [{"path": "a", "state": "same"}, {"path": "b", "state": "matches GitHub"}, {"path": "c", "state": "x"}]
 repoFrame._fill(keep=True)
 check(repoFrame._list.GetSelection() == 1, "after a reload the same item stays selected, though its line changed")
+# the selection moved by the program while the list loads (seen after Send changes): the item comes back
+savedLoader = view.loader
+view.loader = lambda: (__import__("time").sleep(0.3),
+                       [{"path": "a", "state": "same"}, {"path": "b", "state": "sent"}, {"path": "c", "state": "x"}])[1]
+repoFrame._list.SetSelection(1)
+repoFrame.reload()
+repoFrame._list.SetSelection(0)                        # jumps to the first line during loading
+pump(1.0)
+check(repoFrame._list.GetSelection() == 1, "after loading, the item selected before is selected again")
+view.loader = savedLoader
 view.items, view.describe = saved
 repoFrame._fill()
 

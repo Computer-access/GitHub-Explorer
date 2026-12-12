@@ -7,7 +7,11 @@ import json
 import os
 import re
 import tempfile
+import threading
+import time
 from pathlib import Path
+
+_settingsLock = threading.RLock()
 
 
 class StoreError(ValueError):
@@ -86,18 +90,33 @@ class AddonSettings:
         return value
 
     def set(self, key, value):
-        data = self._read()
-        data[key] = value
-        self._write(data)
+        # background work (notification checks) and the windows both save: one at a time, so neither loses
+        # the other's change (2.9.0)
+        with _settingsLock:
+            data = self._read()
+            data[key] = value
+            self._write(data)
 
     def _write(self, data):
         self.directory.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".tmp")
-        with tmp.open("w", encoding="utf-8") as stream:
-            json.dump(data, stream, ensure_ascii=False, indent=2)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(tmp, self.path)
+        stream = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.directory, prefix="settings-",
+                                             suffix=".tmp", delete=False)
+        try:
+            with stream:
+                json.dump(data, stream, ensure_ascii=False, indent=2)
+                stream.flush()
+                os.fsync(stream.fileno())
+            for attempt in range(5):  # an antivirus or search indexer may hold the file for a moment (Windows)
+                try:
+                    os.replace(stream.name, self.path)
+                    break
+                except PermissionError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(0.1)
+        finally:
+            if os.path.exists(stream.name):
+                os.remove(stream.name)
 
     # Options shown in NVDA's settings panel, with their defaults.
     DEFAULTS = {

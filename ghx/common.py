@@ -66,9 +66,10 @@ def afterWork(parent, okText, onDone=None):
     """A done(result, error) callback that reports the outcome."""
     def done(result, error):
         if error:
+            # onDone is for success only: before 2.9.0 a failed delete still closed the window as if done
             showError(parent, error)
-        else:
-            ui.message(okText(result) if callable(okText) else okText)
+            return
+        ui.message(okText(result) if callable(okText) else okText)
         if onDone:
             onDone()
     return done

@@ -723,10 +723,14 @@ class ProfileFrame(BrowserFrame):
         if 0 < v["clear"] < 4:
             expires = (now + [None, timedelta(minutes=30), timedelta(hours=1), timedelta(hours=4)][v["clear"]])
             expires = expires.strftime("%Y-%m-%dT%H:%M:%SZ")
-        elif v["clear"] == 4:
-            expires = now.replace(hour=23, minute=59, second=0).strftime("%Y-%m-%dT%H:%M:%SZ")
-        elif v["clear"] == 5:
-            expires = (now + timedelta(days=7 - now.weekday())).strftime("%Y-%m-%dT00:00:00Z")
+        elif v["clear"] in (4, 5):
+            # the end of today / this week where you are, not in London (2.9.0)
+            local = datetime.now().astimezone()
+            if v["clear"] == 4:
+                end = local.replace(hour=23, minute=59, second=0, microsecond=0)
+            else:
+                end = (local + timedelta(days=7 - local.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+            expires = end.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         runAsync(self, lambda: users.setStatus(self._api, v["message"].strip(), v["emoji"].strip(), v["busy"], expires),
                  afterWork(self, _("Status saved."), lambda: self.reloadView(self.profile)))
 
@@ -896,6 +900,10 @@ class SettingsFrame(BrowserFrame):
             ui.message(_("Saved."))
 
     def _answer(self, inv, accept):
+        # Del declines: ask first, because a declined invitation cannot be taken back (2.9.0)
+        if not accept and not confirm(self, _("Decline the invitation to {repo}? It cannot be accepted later.").format(
+                repo=(inv.get("repository") or {}).get("full_name", ""))):
+            return False
         users.answerRepoInvitation(self._api, inv["id"], accept)
         ui.message(_("Invitation accepted.") if accept else _("Invitation declined."))
         return True
@@ -908,11 +916,15 @@ class SettingsFrame(BrowserFrame):
             return True
 
     def _unblock(self, u):
+        if not confirm(self, _("Unblock {name}?").format(name=u["login"])):
+            return False
         users.setBlocked(self._api, u["login"], False)
         ui.message(_("Unblocked."))
         return True
 
     def _unwatch(self, r):
+        if not confirm(self, _("Stop watching {r}?").format(r=r["full_name"])):
+            return False
         users.unwatch(self._api, r["full_name"])
         ui.message(_("You no longer watch {r}.").format(r=r["full_name"]))
         return True

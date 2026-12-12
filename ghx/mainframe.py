@@ -665,7 +665,12 @@ class MainFrame(BrowserFrame):
         text = askText(self, _("owner/repository or a GitHub link"), _("Add a bookmark"))
         parsed = repoApi.parseRepoText(text or "")
         if parsed:
-            appstate.settings.toggleBookmark(f"{parsed[0]}/{parsed[1]}")
+            fullName = f"{parsed[0]}/{parsed[1]}"
+            if fullName.lower() in (b.lower() for b in appstate.settings.bookmarks()):
+                # toggling here took an existing bookmark away (before 2.9.0)
+                ui.message(_("{name} is already a bookmark.").format(name=fullName))
+                return False
+            appstate.settings.toggleBookmark(fullName)
             return True
         if text:
             showError(self, _("Type it as owner/repository, for example nvaccess/nvda."))

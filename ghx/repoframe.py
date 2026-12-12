@@ -376,7 +376,9 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
     def _commitOne(self, change):
         message = askText(self, _("Commit message"), _("Commit {path}").format(path=change["path"]), multiline=True)
         if message and message.strip():
-            addAndCommit(self.git, self.path, message.strip(), paths=[change["path"]])
+            # a renamed file: the old name goes in the same commit, or the old file would stay (2.9.0)
+            paths = [change["path"]] + ([change["oldPath"]] if change.get("oldPath") else [])
+            addAndCommit(self.git, self.path, message.strip(), paths=paths)
             self.say(_("Committed. To put it on GitHub, use Send changes to GitHub (Ctrl+Shift+U)."))
             self._refreshLocal()
 

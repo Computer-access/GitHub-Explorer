@@ -152,7 +152,10 @@ def newRelease(parent, api, owner, repo, onDone):
         return
     paths = []
     if confirm(parent, _("Attach files or folders to the release now, for example your .nvda-addon file?")):
-        paths = choosePaths(parent, _("Files for the release (folders are zipped)"), _("&Create the release")) or []
+        paths = choosePaths(parent, _("Files for the release (folders are zipped)"), _("&Create the release"))
+        if paths is None:  # Cancel stops it all; before 2.9.0 the release was made without the files
+            ui.message(_("The release was not created."))
+            return
     progress = progressAnnouncer(_("Uploaded"))
 
     def work():

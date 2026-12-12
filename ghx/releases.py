@@ -78,8 +78,8 @@ def deleteRelease(api, owner, repo, releaseId):
 
 
 def listAssets(api, owner, repo, releaseId):
-    data, _ = api.request("GET", f"{_repoPath(owner, repo)}/releases/{int(releaseId)}/assets")
-    return data or []
+    # all files, not only the first 30 (2.9.0)
+    return api.getAll(f"{_repoPath(owner, repo)}/releases/{int(releaseId)}/assets")
 
 
 def describeRelease(release):

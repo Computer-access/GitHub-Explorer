@@ -259,6 +259,9 @@ class PageMixin:
         if key in (wx.WXK_HOME, wx.WXK_NUMPAD_HOME) and alt and not ctrl and not shift:
             showMain()
             return True
+        if key == wx.WXK_F1 and shift and not ctrl and not alt:
+            showKeys(self)
+            return True
         return False
 
     def chooseWindow(self, backwards=False):
@@ -280,6 +283,7 @@ class PageMixin:
             (_("Open windows... (Ctrl+Tab)"), lambda: self.chooseWindow(), True),
             (_("The main window (Alt+Home)"), showMain, mainPage() is not self),
             (_("Close this window (Ctrl+W)"), lambda: self.Close(), True),
+            (_("Keys of this window (Shift+F1)"), lambda: showKeys(self), True),
         ]
 
     def fillWindowMenu(self, menu):
@@ -299,6 +303,47 @@ class PageMixin:
             item.Check(page is self)
             self.Bind(wx.EVT_MENU, lambda e, p=page: wx.CallAfter(lambda: p.bringToFront() if alive(p) else None),
                       item)
+
+
+def keysText(frame):
+    """Every key of a window: the menus as they are now (the current view's menu included), then the keys that
+    work in every window."""
+    lines = []
+    bar = frame.GetMenuBar()
+
+    def walk(menu, path):
+        for item in menu.GetMenuItems():
+            if item.IsSeparator():
+                continue
+            text, _tab, key = item.GetItemLabel().partition("\t")
+            text = text.replace("&&", "\0").replace("&", "").replace("\0", "&")
+            if item.GetSubMenu():
+                walk(item.GetSubMenu(), path + [text])
+            elif key:
+                lines.append(_("{key}: {command} ({menu})").format(key=key, command=text, menu=" > ".join(path)))
+    if bar is not None:
+        for index in range(bar.GetMenuCount()):
+            title = bar.GetMenuLabelText(index)
+            if title.replace("&", "") in (_("&Window").replace("&", ""),):
+                continue
+            walk(bar.GetMenu(index), [title])
+    lines.append("")
+    lines.append(_("In every window:"))
+    lines += [
+        _("Alt+Left: back to the page you came from"),
+        _("Alt+Right: forward again"),
+        _("Ctrl+Tab: the list of open windows (Enter goes there, Delete closes the chosen one)"),
+        _("Alt+Home: the main window"),
+        _("Ctrl+W: close this window and go back"),
+        _("Applications key or Shift+F10: the menu of the selected item"),
+        _("Shift+F1: this list"),
+    ]
+    return "\n".join(lines)
+
+
+def showKeys(frame):
+    from .textwin import TextFrame
+    TextFrame(frame, _("Keys: {title}").format(title=frame.GetTitle()), keysText(frame)).Show()
 
 
 def describePage(page, number, count):

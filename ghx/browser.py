@@ -14,7 +14,7 @@ Enter runs the view's main action, F5 refreshes, Ctrl+F filters the list.
 import ui
 import wx
 
-from . import winfocus
+from . import keys, winfocus
 from .common import KNOWN_ERRORS, copyAndSay, runAsync
 from .forms import askText, showError
 
@@ -30,6 +30,18 @@ class Action:
 
 
 SEPARATOR = None
+
+
+class _Recorder(set):
+    """A set of taken keys that also notes the keys given out from the key table."""
+
+    def __init__(self, taken, given):
+        super().__init__(taken)
+        self._given = given
+
+    def add(self, key):
+        super().add(key)
+        self._given.add(key)
 
 # One window per repository, issue, pull request, commit, run, person or organization: opening it again brings the
 # open window to the front instead of making a second window that downloads everything again.
@@ -194,8 +206,24 @@ class BrowserFrame(PageMixin, wx.Frame):
 
     # ----- menus -----
 
+    def _keyFor(self, action):
+        """The action's own key, else the key table's (keys.py) when that key is still free in this window."""
+        if action.key:
+            return action.key
+        scope = getattr(self, "_keyScope", None)
+        key = keys.defaultKey(action.label)
+        if not key or scope is None or keys.normal(key) in scope:
+            return ""
+        scope.add(keys.normal(key))
+        return key
+
+    def _viewKeyScope(self):
+        """Keys taken while the current view's menu is built: the window's own menus and the view's own keys."""
+        return set(getattr(self, "_staticKeys", keys.FIXED)) | keys.explicitKeys(self.viewMenuActions())
+
     def _bindAction(self, menu, action):
-        label = action.label + (f"\t{action.key}" if action.key else "")
+        key = self._keyFor(action)
+        label = action.label + (f"\t{key}" if key else "")
         item = menu.Append(wx.ID_ANY, label)
         self._menuHandlers[item.GetId()] = action
         self.Bind(wx.EVT_MENU, lambda e, a=action: self.runAction(a), item)
@@ -214,6 +242,18 @@ class BrowserFrame(PageMixin, wx.Frame):
         return menu
 
     def _buildMenus(self):
+        # keys from the table (keys.py) go only where no key written in the code is: in the window's menus no key
+        # of any view, in a view's menu no key of the window's menus
+        staticActions = list(self._fileMenu) + [a for _title, actions in self._extraMenus for a in actions] + \
+            list(self._helpMenu or [])
+        allViews = set()
+        for view in self.views:
+            allViews |= keys.explicitKeys(view.actions)
+        taken = set(keys.FIXED) | keys.explicitKeys(staticActions) | allViews
+        if "\t" in self._exitLabel:
+            taken.add(keys.normal(self._exitLabel.split("\t")[1]))
+        staticDefaults = set()
+        self._keyScope = _Recorder(taken, staticDefaults)
         bar = wx.MenuBar()
         fileMenu = self._fillMenu(wx.Menu(), self._fileMenu)
         if self._fileMenu:
@@ -233,9 +273,9 @@ class BrowserFrame(PageMixin, wx.Frame):
         ]), _("&Edit"))
         viewMenu = wx.Menu()
         self._viewMenuIds = []
-        keys = ["Ctrl+1", "Ctrl+2", "Ctrl+3", "Ctrl+4", "Ctrl+5", "Ctrl+6", "Ctrl+7", "Ctrl+8", "Ctrl+9", "Ctrl+0"]
+        viewKeys = ["Ctrl+1", "Ctrl+2", "Ctrl+3", "Ctrl+4", "Ctrl+5", "Ctrl+6", "Ctrl+7", "Ctrl+8", "Ctrl+9", "Ctrl+0"]
         for index, view in enumerate(self.views):
-            label = view.title + (f"\t{keys[index]}" if index < len(keys) else "")
+            label = view.title + (f"\t{viewKeys[index]}" if index < len(viewKeys) else "")
             item = viewMenu.AppendRadioItem(wx.ID_ANY, label)
             self._viewMenuIds.append(item.GetId())
             self.Bind(wx.EVT_MENU, lambda e, i=index: self.showView(i, focus=True), item)
@@ -261,10 +301,18 @@ class BrowserFrame(PageMixin, wx.Frame):
         if self._helpMenu:
             bar.Append(self._fillMenu(wx.Menu(), self._helpMenu), _("&Help"))
         self.SetMenuBar(bar)
+        self._staticKeys = set(keys.FIXED) | keys.explicitKeys(staticActions) | staticDefaults
+        if "\t" in self._exitLabel:
+            self._staticKeys.add(keys.normal(self._exitLabel.split("\t")[1]))
+        self._keyScope = None
 
     def _rebuildViewMenu(self):
         bar = self.GetMenuBar()
-        menu = self._fillMenu(wx.Menu(), self.viewMenuActions())
+        self._keyScope = self._viewKeyScope()
+        try:
+            menu = self._fillMenu(wx.Menu(), self.viewMenuActions())
+        finally:
+            self._keyScope = None
         old = bar.Replace(self._viewActionsIndex, menu, self.view.menuTitle)
         if old:
             old.Destroy()
@@ -329,7 +377,11 @@ class BrowserFrame(PageMixin, wx.Frame):
     def _onContextMenu(self, event):
         if not self.view:
             return
-        menu = self._fillMenu(wx.Menu(), self.contextActions())
+        self._keyScope = self._viewKeyScope()
+        try:
+            menu = self._fillMenu(wx.Menu(), self.contextActions())
+        finally:
+            self._keyScope = None
         self._onMenuOpen(type("E", (), {"GetMenu": lambda s: menu})())
         self._list.PopupMenu(menu)
         menu.Destroy()

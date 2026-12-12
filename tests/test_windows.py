@@ -355,6 +355,12 @@ check(any(main.GetTitle() in l for l in labels) and any(issueWindow.GetTitle() i
       f"the Window menu lists the open pages: {labels}")
 check(any("Alt+Left" in l for l in labels) and any("Ctrl+Tab" in l for l in labels),
       "the Window menu names the keys for back and the list of windows")
+# Shift+F1: every key of the window, the current view's menu included
+firstWindow.showView(firstWindow.views.index([v for v in firstWindow.views if v.title == _("Releases")][0]))
+keyList = _pages.keysText(firstWindow)
+check("Ctrl+Shift+B" in keyList and "Ctrl+N" in keyList and "Alt+Left" in keyList and "Ctrl+Tab" in keyList,
+      "Shift+F1 lists the keys of the window and the keys of every window")
+check(keyList.count(_("New release...")) >= 1, "the keys of the current view are in the list")
 # Back and Forward: the path the user took
 _pages.goBack(-1)                                          # Alt+Left
 pump(0.2)

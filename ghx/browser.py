@@ -193,6 +193,13 @@ class BrowserFrame(PageMixin, wx.Frame):
         """Every window comes to the front with the focus on its list, also when it opens after a download."""
         return self._showPage(show, super().Show)
 
+    def _isSeen(self):
+        """True when this window is the one shown (a page in the background must not speak)."""
+        try:
+            return self.IsShown() and (not getattr(self, "_inPlace", False) or currentPage() in (None, self))
+        except RuntimeError:
+            return False
+
     def pageFocus(self):
         return self._list
 
@@ -489,8 +496,8 @@ class BrowserFrame(PageMixin, wx.Frame):
                 self._listLabel.SetLabel(f"{view.title}: {error}")
                 self.SetStatusText(error)
                 from .forms import offerSignIn
-                if not offerSignIn(self, error):
-                    ui.message(error)
+                if not offerSignIn(self, error) and self._isSeen():
+                    ui.message(error)  # a page that is not shown stays quiet; its list says what went wrong
                 return
             view.items, view.loaded = list(items or []), True
             self._fill(keep=True, prefer=None if getattr(self, "_userMoved", False) else startKey)

@@ -10,13 +10,27 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
 * The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details and refresh. The same items are in the view's menu in the menu bar.
 * View menu: Ctrl+1 to Ctrl+0 switch views, F5 refreshes, Ctrl+Shift+M loads more.
 * Ctrl+Page Down moves to the next view of the window and Ctrl+Page Up to the previous one; the program says the view's name. A view loads from GitHub only when you first go to it.
-* Everything in one window: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in the place of the window you were in, so the taskbar and Alt+Tab show one GitHub Explorer window. Ctrl+Tab and Ctrl+Shift+Tab move between the open ones, like the tabs of a web browser; the Window menu (Alt+W) lists them, and Alt+Home goes back to the main window. Ctrl+W closes the one you are in and brings back the one you used before it.
+* Everything in one window, moved through like a web browser: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in the place of the page you were in, so the taskbar and Alt+Tab show one GitHub Explorer window.
+  * Alt+Left goes back to the page you came from, and Alt+Right goes forward again.
+  * Ctrl+Tab shows the list of open pages, the one used last first, with the one before already selected. Enter goes there, Delete closes the selected page, Escape stays where you are. Ctrl+Tab and Ctrl+Shift+Tab also move in the list.
+  * Alt+Home goes to the main window. Ctrl+W closes the page you are in and goes back to the one before it.
+  * The Window menu (Alt+W) has the same commands and lists the open pages.
+  * Shift+F1 lists every key of the page you are in, with the menu each command is in.
+* Messages never hide: a message or question that comes while you are in another program, or while a window is busy, waits and appears when you come back to GitHub Explorer, in the window it belongs to. While GitHub is slow, the window keeps answering and says "Waiting for GitHub..." after two seconds.
 * Each thing opens only once: opening it again (also from another menu, or at another view such as Releases) brings it back at that view, instead of opening it a second time and downloading everything again.
 * Edit menu: Ctrl+F filters the list (every word must match), Ctrl+Shift+F clears the filter, Ctrl+Shift+C copies the selected line, Ctrl+Shift+D copies the details.
 * The menu after the View menu belongs to the current view: Repository, Notification, Issue, Release and so on.
-* Escape does not close windows (it only clears a filter). Switch views with Ctrl+1 to Ctrl+0; close a window with Ctrl+W, or Alt+F4.
+* Escape does not close windows (it only clears a filter). Switch views with Ctrl+1 to Ctrl+0; close a page with Ctrl+W or Alt+F4. In the main window Alt+F4 ends the program; a page with unsaved changes asks first.
 * Uploads: wherever you upload or attach, a list collects files and folders together. Ctrl+O adds files, Ctrl+Shift+O adds folders (several at once), Delete removes one, Enter starts. Folders keep their structure on GitHub; for a release each folder becomes a ZIP file. A file already in a release can be replaced.
 * If something goes wrong, the message explains GitHub's reason, and Tools, Open the error log shows what happened.
+* Most commands have a shortcut, shown next to them in the menus. Some that come up often:
+  * Main window: Ctrl+Shift+S scans a folder for repositories, Shift+F5 checks notifications, Ctrl+F2 adds a bookmark.
+  * Repository: Ctrl+J clones it to this computer, Ctrl+D downloads a ZIP, Ctrl+Shift+K forks it, Ctrl+Shift+T opens its settings, Ctrl+F1 reads the README, Ctrl+Shift+B opens it on GitHub, Ctrl+Shift+L copies its link.
+  * Work on this computer: F9 stashes changes and Shift+F9 lists stashes, F8 merges a branch and Shift+F8 updates from the main branch, Ctrl+F8 finishes and Ctrl+Shift+F8 cancels a merge, Ctrl+Shift+Z changes the last commit, F12 opens a command prompt there and Ctrl+Shift+E File Explorer.
+  * Conflicts: F7 keeps your version, Shift+F7 keeps theirs, Ctrl+F7 marks the file as fixed.
+  * Commits and branches: Ctrl+Shift+H copies a commit ID, Ctrl+Shift+N makes a branch from a commit, Ctrl+Shift+S switches to a branch, Ctrl+M merges it into the current one.
+  * Issues and pull requests: Ctrl+E edits, Ctrl+Shift+G edits labels, Ctrl+Shift+A assignees, Ctrl+Shift+O checks out a pull request.
+  * Workflow runs: Ctrl+Shift+A runs all jobs again, Ctrl+Shift+X cancels a run.
 * In text windows: Ctrl+F finds, F3 finds the next match, Ctrl+G goes to a line. In editors Ctrl+S saves, or commits to GitHub.
 
 ## First start and signing in

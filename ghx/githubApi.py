@@ -49,6 +49,15 @@ class GitHubApi:
 
     def _open(self, method, path, body=None, params=None, accept=None, extraHeaders=None, opener=None,
               _moved=False):
+        try:
+            from .winfocus import waitInBackground
+        except ImportError:  # used without the windows
+            return self._openNow(method, path, body, params, accept, extraHeaders, opener, _moved)
+        return waitInBackground(
+            lambda: self._openNow(method, path, body, params, accept, extraHeaders, opener, _moved))
+
+    def _openNow(self, method, path, body=None, params=None, accept=None, extraHeaders=None, opener=None,
+                 _moved=False):
         url = path if path.startswith("http") else self._base + path
         if params:
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
@@ -74,7 +83,7 @@ class GitHubApi:
                 # Before 2.9.0 that counted as done though nothing was changed. Send it again to the new address.
                 location = next((v for k, v in headersOut.items() if k.lower() == "location"), "")
                 if location.startswith(self._base + "/") and not _moved and error.code in (307, 308):
-                    return self._open(method, location, body, None, accept, extraHeaders, opener, _moved=True)
+                    return self._openNow(method, location, body, None, accept, extraHeaders, opener, _moved=True)
                 raise ApiError(MOVED_MESSAGE, error.code) from None
             raise ApiError(_errorMessage(error.code, error.read()), error.code) from None
         except (TimeoutError, socket.timeout):

@@ -133,6 +133,21 @@ def runGit(gitExe, args, cwd, timeout=GIT_TIMEOUT_SECONDS, extraEnv=None):
     if extraEnv:
         env.update(extraEnv)
     args = _literalPaths(list(args))
+    if args and args[0] in _NETWORK_COMMANDS:
+        # talking to GitHub can take long: the windows keep answering meanwhile (winfocus.waitInBackground)
+        try:
+            from .winfocus import waitInBackground
+        except ImportError:
+            waitInBackground = None
+        if waitInBackground is not None:
+            return waitInBackground(lambda: _run(gitExe, args, cwd, timeout, env))
+    return _run(gitExe, args, cwd, timeout, env)
+
+
+_NETWORK_COMMANDS = {"fetch", "pull", "push", "clone", "ls-remote"}
+
+
+def _run(gitExe, args, cwd, timeout, env):
     try:
         result = subprocess.run(
             [str(gitExe), *args],

@@ -221,3 +221,67 @@ def fastRichText(ctrl):
         send(hwnd, EM_SETLANGOPTIONS, 0, options & ~(IMF_AUTOFONT | IMF_AUTOFONTSIZEADJUST))
     except Exception:
         pass
+
+
+# ----- waiting for GitHub without freezing -----
+
+_waiting = [0]
+
+
+def _canWait():
+    try:
+        app = wx.GetApp()
+        return app is not None and wx.IsMainThread() and app.IsMainLoopRunning()
+    except Exception:
+        return False
+
+
+def waitInBackground(work, sayAfter=2.0):
+    """Run work() (a call to GitHub) in a background thread while the window thread keeps answering.
+
+    Some commands still ask GitHub directly from the window thread; while GitHub was slow, the program then did not
+    answer at all (Windows: "Not responding", NVDA silent) for up to half a minute. Now the windows keep being drawn
+    and read, keys wait until the answer comes (so nothing runs twice), and after two seconds NVDA says that the
+    program waits for GitHub. Outside the window thread, or without a running program (tests), work() simply runs.
+    """
+    if not _canWait():
+        return work()
+    import threading
+    import time
+    box = {}
+
+    def run():
+        try:
+            box["result"] = work()
+        except BaseException as error:  # handed to the caller below
+            box["error"] = error
+    thread = threading.Thread(target=run, daemon=True, name="github-call")
+    thread.start()
+    thread.join(0.15)  # most answers come at once: no change at all then
+    if thread.is_alive():
+        started = time.monotonic()
+        said = False
+        _waiting[0] += 1
+        try:
+            while thread.is_alive():
+                # only drawing and the like: keys and clicks wait until the answer is there (nothing runs twice),
+                # and no other work starts in between; the focus stays where it is
+                try:
+                    loop = wx.EventLoopBase.GetActive()
+                    if loop is not None:
+                        loop.YieldFor(wx.EVT_CATEGORY_UI)
+                except Exception:
+                    pass
+                thread.join(0.05)
+                if not said and time.monotonic() - started > sayAfter:
+                    said = True
+                    try:
+                        import ui
+                        ui.message(_("Waiting for GitHub..."))
+                    except Exception:
+                        pass
+        finally:
+            _waiting[0] -= 1
+    if "error" in box:
+        raise box["error"]
+    return box.get("result")

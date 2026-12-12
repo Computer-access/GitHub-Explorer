@@ -16,6 +16,8 @@ USER_AGENT = "GitHubExplorer-App"
 TIMEOUT_SECONDS = 30
 OFFLINE_MESSAGE = "GitHub could not be reached. Check your internet connection."
 TIMEOUT_MESSAGE = "GitHub did not answer in time. Try again; for very big files use fewer files at once."
+MOVED_MESSAGE = ("GitHub says this repository has moved (it was renamed or given to another owner), so nothing was "
+                 "changed. Refresh the list, open the repository again and try once more.")
 # Shown when GitHub no longer accepts the sign-in; the windows recognise it and offer to sign in again.
 SIGNIN_MESSAGE = "GitHub no longer accepts your sign-in. Sign in again: Account menu, Sign in to GitHub."
 
@@ -32,7 +34,7 @@ class GitHubApi:
     def __init__(self, token, apiBase=API_BASE, opener=None):
         self._token = token
         self._base = apiBase.rstrip("/")
-        self._opener = opener or urllib.request.build_opener()
+        self._opener = opener or urllib.request.build_opener(_SafeRedirect)
 
     def _headers(self, extra=None):
         headers = {
@@ -45,7 +47,17 @@ class GitHubApi:
             headers.update(extra)
         return headers
 
-    def _open(self, method, path, body=None, params=None, accept=None, extraHeaders=None, opener=None):
+    def _open(self, method, path, body=None, params=None, accept=None, extraHeaders=None, opener=None,
+              _moved=False):
+        try:
+            from .winfocus import waitInBackground
+        except ImportError:  # used without the windows
+            return self._openNow(method, path, body, params, accept, extraHeaders, opener, _moved)
+        return waitInBackground(
+            lambda: self._openNow(method, path, body, params, accept, extraHeaders, opener, _moved))
+
+    def _openNow(self, method, path, body=None, params=None, accept=None, extraHeaders=None, opener=None,
+                 _moved=False):
         url = path if path.startswith("http") else self._base + path
         if params:
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
@@ -63,8 +75,16 @@ class GitHubApi:
             with (opener or self._opener).open(req, timeout=timeout) as response:
                 return response.status, response.read(), dict(response.headers.items())
         except urllib.error.HTTPError as error:
-            if error.code in (301, 302, 303, 304, 307, 308):
-                return error.code, b"", dict(error.headers.items())
+            headersOut = dict(error.headers.items())
+            if error.code == 304 or (opener is not None and error.code in (301, 302, 303, 307, 308)):
+                return error.code, b"", headersOut
+            if error.code in (301, 302, 303, 307, 308):
+                # A renamed or moved repository: GitHub answers a change (POST, PATCH, PUT, DELETE) with a redirect.
+                # Before 2.9.0 that counted as done though nothing was changed. Send it again to the new address.
+                location = next((v for k, v in headersOut.items() if k.lower() == "location"), "")
+                if location.startswith(self._base + "/") and not _moved and error.code in (307, 308):
+                    return self._openNow(method, location, body, None, accept, extraHeaders, opener, _moved=True)
+                raise ApiError(MOVED_MESSAGE, error.code) from None
             raise ApiError(_errorMessage(error.code, error.read()), error.code) from None
         except (TimeoutError, socket.timeout):
             raise ApiError(TIMEOUT_MESSAGE) from None
@@ -146,7 +166,7 @@ class GitHubApi:
             page, headers = self.request("GET", url, params=params if nextUrl is None else None)
             if isinstance(page, list):
                 items.extend(page)
-            nextUrl = _nextLink(headers.get("Link", ""))
+            nextUrl = _nextLink(next((v for k, v in headers.items() if k.lower() == "link"), ""))
             url = nextUrl
         return items[:limit]
 
@@ -161,6 +181,25 @@ class GitHubApi:
             if key.lower() == "x-oauth-scopes":
                 return {s.strip() for s in value.split(",") if s.strip()}
         return set()
+
+
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow redirects of reading only (a change is sent again by _open, never turned into a reading), and never
+    send the token to another server (downloads are redirected to storage servers)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if req.get_method() not in ("GET", "HEAD"):
+            return None  # urllib then raises HTTPError; _open decides
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urllib.parse.urlsplit(newurl).netloc.lower() != \
+                urllib.parse.urlsplit(req.full_url).netloc.lower():
+            for name in list(new.headers):
+                if name.lower() == "authorization":
+                    del new.headers[name]
+            for name in list(new.unredirected_hdrs):
+                if name.lower() == "authorization":
+                    del new.unredirected_hdrs[name]
+        return new
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

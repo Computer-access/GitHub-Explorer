@@ -118,6 +118,9 @@ def amendLastCommit(gitExe, path, message, includeChanges=True):
     if not message.strip():
         raise GitError("The commit message cannot be empty.")
     if includeChanges:
+        left = conflictFiles(gitExe, path)
+        if left:  # "add -A" would put the conflict lines into the commit
+            raise GitError(f"{len(left)} file(s) still have conflicts: " + ", ".join(left[:5]))
         runGit(gitExe, ["add", "-A"], path)
     runGit(gitExe, ["commit", "--amend", "-m", message.strip()], path)
 

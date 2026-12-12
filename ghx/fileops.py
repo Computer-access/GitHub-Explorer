@@ -265,6 +265,7 @@ _FOF_SILENT = 0x0004
 _FOF_NOCONFIRMATION = 0x0010
 _FOF_ALLOWUNDO = 0x0040
 _FOF_NOERRORUI = 0x0400
+_FOF_WANTNUKEWARNING = 0x4000  # ask first when Windows would delete for good (no Recycle Bin on that drive, too big)
 
 
 def moveToRecycleBin(root, relative):
@@ -280,7 +281,7 @@ def moveToRecycleBin(root, relative):
     op.wFunc = _FO_DELETE
     op.pFrom = str(path.resolve()) + "\0"  # ctypes adds the second terminating zero
     op.pTo = None
-    op.fFlags = _FOF_ALLOWUNDO | _FOF_NOCONFIRMATION | _FOF_SILENT | _FOF_NOERRORUI
+    op.fFlags = _FOF_ALLOWUNDO | _FOF_NOCONFIRMATION | _FOF_SILENT | _FOF_NOERRORUI | _FOF_WANTNUKEWARNING
     result = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op))
     if result != 0 or op.fAnyOperationsAborted or path.exists():
         raise FileOpError("The file or folder could not be moved to the Recycle Bin.")

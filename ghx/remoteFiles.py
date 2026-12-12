@@ -138,6 +138,11 @@ def moveItem(api, owner, repo, branch, path, newPath, message, keepOld=False):
     if newPath.startswith(path + "/"):
         raise ApiError("A folder cannot be moved into itself.")
     items, isFolder = _itemsUnder(api, owner, repo, branch, path)
+    # never write over what is already at the new place (before 2.9.0 a file there was replaced without a word)
+    _headSha, treeSha = _head(api, owner, repo, branch)
+    taken = {e["path"] for e in treeEntries(api, owner, repo, treeSha)}
+    if newPath in taken or any(p.startswith(newPath + "/") for p in taken):
+        raise ApiError("Something with that name is already there. Choose another name, or delete it first.")
     changes = []
     for e in items:
         target = newPath + e["path"][len(path):] if isFolder else newPath
@@ -219,7 +224,9 @@ def zipUrl(owner, repo, ref):
 
 
 def downloadFile(api, owner, repo, path, ref, destination):
-    raw, _sha = readFile(api, owner, repo, path, ref)
+    """Any size GitHub serves through the API (up to 100 MB); the 5 MB limit of the text window does not apply."""
+    url = f"{_repo(owner, repo)}/contents/{quote(_path(path), safe='/')}"
+    raw = api.requestBytes(url, params={"ref": ref} if ref else None)
     Path(destination).write_bytes(raw)
     return destination
 

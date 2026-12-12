@@ -10,7 +10,19 @@ when the input gets focus. Ctrl+Enter accepts a form from any field, Escape canc
 import ui
 import wx
 
+from . import winfocus
+
 _offering = [False]
+
+
+def owner(parent):
+    """The window a dialog belongs to: never a hidden or closed page (that would lock the window you see)."""
+    return winfocus.owner(parent)
+
+
+def messageBox(message, style, parent, caption=None):
+    """wx.MessageBox owned by a window that can be seen."""
+    return wx.MessageBox(message, caption or _("GitHub Explorer"), style, owner(parent))
 
 
 def offerSignIn(parent, message):
@@ -21,16 +33,23 @@ def offerSignIn(parent, message):
         return False
     _offering[0] = True
     try:
+        from .signin import logSignIn
+        logSignIn("GitHub refused the saved key (401)", appstate.token())
+    except Exception:  # the log must never stop the offer
+        pass
+
+    def ask():
         try:
-            from .signin import logSignIn
-            logSignIn("GitHub refused the saved key (401)", appstate.token())
-        except Exception:  # the log must never stop the offer
-            pass
-        if wx.MessageBox(_("GitHub no longer accepts your sign-in. Sign in again now?"), _("GitHub Explorer"),
-                         wx.YES_NO | wx.ICON_QUESTION, parent) == wx.YES:
-            appstate.signInHandler(parent)
-    finally:
+            if messageBox(_("GitHub no longer accepts your sign-in. Sign in again now?"),
+                          wx.YES_NO | wx.ICON_QUESTION, parent) == wx.YES:
+                appstate.signInHandler(owner(parent))
+        finally:
+            _offering[0] = False
+    try:
+        winfocus.later(ask)
+    except Exception:
         _offering[0] = False
+        raise
     return True
 
 
@@ -42,24 +61,23 @@ def showError(parent, message):
         pass
     if offerSignIn(parent, message):
         return
-    ui.message(message)
-    wx.MessageBox(message, _("GitHub Explorer"), wx.OK | wx.ICON_WARNING, parent)
+    # while another program is in front the message waits (the taskbar button flashes) and comes up on return
+    winfocus.later(lambda: (ui.message(message), messageBox(message, wx.OK | wx.ICON_WARNING, parent)))
 
 
 def showInfo(parent, message, title=None):
-    wx.MessageBox(message, title or _("GitHub Explorer"), wx.OK | wx.ICON_INFORMATION, parent)
+    winfocus.later(lambda: messageBox(message, wx.OK | wx.ICON_INFORMATION, parent, title))
 
 
 def confirm(parent, message):
-    return wx.MessageBox(message, _("GitHub Explorer"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
-                         parent) == wx.YES
+    return messageBox(message, wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION, parent) == wx.YES
 
 
 def pickOne(parent, prompt, choices, selection=0):
     """Let the user choose one entry. Returns its index, or None when cancelled."""
     if not choices:
         return None
-    with wx.SingleChoiceDialog(parent, prompt, _("GitHub Explorer"), list(choices)) as dlg:
+    with wx.SingleChoiceDialog(owner(parent), prompt, _("GitHub Explorer"), list(choices)) as dlg:
         dlg.SetSelection(max(0, min(selection, len(choices) - 1)))
         if dlg.ShowModal() != wx.ID_OK:
             return None
@@ -68,7 +86,7 @@ def pickOne(parent, prompt, choices, selection=0):
 
 def askText(parent, prompt, title, default="", multiline=False):
     """Ask for one text. Returns the text, or None when cancelled."""
-    with FormDialog(parent, title, [("value", "multiline" if multiline else "text", prompt, default)]) as dlg:
+    with FormDialog(owner(parent), title, [("value", "multiline" if multiline else "text", prompt, default)]) as dlg:
         if dlg.ShowModal() != wx.ID_OK:
             return None
         return dlg.values()["value"]
@@ -82,7 +100,7 @@ def chooseDownloadFolder(parent):
     folder = appstate.settings.option("downloadFolder") if appstate.settings else ""
     if folder and os.path.isdir(folder):
         return folder
-    with wx.DirDialog(parent, _("Choose the folder to save into"), defaultPath=str(Path.home() / "Downloads")) as dlg:
+    with wx.DirDialog(owner(parent), _("Choose the folder to save into"), defaultPath=str(Path.home() / "Downloads")) as dlg:
         if dlg.ShowModal() != wx.ID_OK:
             return None
         return dlg.GetPath()
@@ -199,7 +217,7 @@ class PathsDialog(wx.Dialog):
 
 def choosePaths(parent, title, okLabel, folders=True):
     """Let the user collect files (and folders). Returns the list, or None when cancelled."""
-    with PathsDialog(parent, title, okLabel, folders) as dlg:
+    with PathsDialog(owner(parent), title, okLabel, folders) as dlg:
         if dlg.ShowModal() != wx.ID_OK:
             return None
         return dlg.paths()
@@ -241,6 +259,7 @@ class FormDialog(wx.Dialog):
 
     def __init__(self, parent, title, fields, okLabel=None, extraButtons=(), validate=None, size=None):
         multi = any(f[1] in ("multiline", "checklist", "info") for f in fields)
+        parent = owner(parent)
         super().__init__(parent, title=title, size=size or ((620, 560) if multi else (520, -1)),
                          style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self._controls = {}
@@ -258,12 +277,14 @@ class FormDialog(wx.Dialog):
             else:
                 sizer.Add(wx.StaticText(self, label=label), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
                 if kind == "multiline":
-                    ctrl = wx.TextCtrl(self, value=default or "", style=wx.TE_MULTILINE | wx.TE_RICH2,
-                                       size=(-1, 150))
+                    ctrl = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_RICH2, size=(-1, 150))
+                    winfocus.fastRichText(ctrl)
+                    ctrl.SetValue(default or "")
                     proportion = 1
                 elif kind == "info":
-                    ctrl = wx.TextCtrl(self, value=default or "",
-                                       style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2, size=(-1, 120))
+                    ctrl = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2, size=(-1, 120))
+                    winfocus.fastRichText(ctrl)
+                    ctrl.SetValue(default or "")
                     proportion = 1
                 elif kind == "choice":
                     ctrl = wx.Choice(self, choices=choices)
@@ -356,7 +377,7 @@ class TypeToConfirmDialog(wx.Dialog):
     """A strong confirmation: the user must type a given text, such as the repository name."""
 
     def __init__(self, parent, title, message, expected, okLabel):
-        super().__init__(parent, title=title, size=(560, 330))
+        super().__init__(owner(parent), title=title, size=(560, 330))
         self._expected = expected
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(wx.StaticText(self, label=_("Warning")), 0, wx.LEFT | wx.TOP, 8)

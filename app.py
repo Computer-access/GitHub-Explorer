@@ -18,11 +18,15 @@ def main():
     appstate.init()
     i18n.install(appstate.settings.get("language", "auto"))
     app = wx.App(False)
+    from ghx import watchdog, winfocus
     from ghx.mainframe import MainFrame  # after _() is installed
+    winfocus.install()
+    watchdog.start()
     frame = MainFrame()
     frame.Show()
     frame.Raise()
     app.MainLoop()
+    watchdog.stop()
     return 0
 
 

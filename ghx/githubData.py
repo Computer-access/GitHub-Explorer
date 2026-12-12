@@ -584,8 +584,12 @@ def uploadFilesToRepository(api, owner, repo, pairs, message, branch, progress=N
     try:
         ref, _ = api.request("GET", refPath)
     except ApiError as error:
-        if error.status in (404, 409):
+        if error.status == 409:  # an empty repository: the first files make the first commit
             return _uploadByContents(api, owner, repo, pairs, message, branch, progress)
+        if error.status == 404:
+            # before 2.9.0 the files then went to the main branch without a word
+            raise ApiError(f"The branch {branch} is not on GitHub. Choose another branch, or send this branch to "
+                           "GitHub first.", 404) from None
         raise
     headSha = ref["object"]["sha"]
     commit, _ = api.request("GET", f"{base}/git/commits/{headSha}")

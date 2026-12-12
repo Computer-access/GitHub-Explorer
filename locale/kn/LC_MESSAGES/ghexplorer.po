@@ -4174,3 +4174,114 @@ msgstr "Workflow run (&K)"
 
 msgid "Work &item"
 msgstr "ಕೆಲಸದ ಅಂಶ (&I)"
+
+msgid "&Open windows (Enter goes there, Delete closes it)"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು (&O) (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಅದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
+
+msgid "A window with changes is still open, so the account was not changed."
+msgstr "ಬದಲಾವಣೆಗಳಿರುವ ಒಂದು ವಿಂಡೋ ಇನ್ನೂ ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ ಖಾತೆಯನ್ನು ಬದಲಾಯಿಸಲಿಲ್ಲ."
+
+msgid "Alt+Home: the main window"
+msgstr "Alt+Home: ಮುಖ್ಯ ವಿಂಡೋ"
+
+msgid "Alt+Left: back to the page you came from"
+msgstr "Alt+Left: ನೀವು ಬಂದ ಪುಟಕ್ಕೆ ಹಿಂದಕ್ಕೆ"
+
+msgid "Alt+Right: forward again"
+msgstr "Alt+Right: ಮತ್ತೆ ಮುಂದಕ್ಕೆ"
+
+msgid "Applications key or Shift+F10: the menu of the selected item"
+msgstr "Applications ಕೀ ಅಥವಾ Shift+F10: ಆಯ್ಕೆಮಾಡಿದ ಅಂಶದ ಮೆನು"
+
+msgid "Back to the previous page (Alt+Left)"
+msgstr "ಹಿಂದಿನ ಪುಟಕ್ಕೆ (Alt+Left)"
+
+msgid "Close this window (Ctrl+W)"
+msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ (Ctrl+W)"
+
+msgid "Ctrl+Tab: the list of open windows (Enter goes there, Delete closes the chosen one)"
+msgstr "Ctrl+Tab: ತೆರೆದ ವಿಂಡೋಗಳ ಪಟ್ಟಿ (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
+
+msgid "Ctrl+W: close this window and go back"
+msgstr "Ctrl+W: ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ ಹಿಂದಕ್ಕೆ ಹೋಗಿ"
+
+msgid "Decline the invitation to {repo}? It cannot be accepted later."
+msgstr "{repo} ಗೆ ಬಂದ ಆಹ್ವಾನವನ್ನು ನಿರಾಕರಿಸಬೇಕೆ? ನಂತರ ಅದನ್ನು ಒಪ್ಪಲು ಆಗುವುದಿಲ್ಲ."
+
+msgid "Forward (Alt+Right)"
+msgstr "ಮುಂದಕ್ಕೆ (Alt+Right)"
+
+msgid "In every window:"
+msgstr "ಪ್ರತಿಯೊಂದು ವಿಂಡೋದಲ್ಲಿ:"
+
+msgid "Keys of this window (Shift+F1)"
+msgstr "ಈ ವಿಂಡೋದ ಕೀಗಳು (Shift+F1)"
+
+msgid "Keys: {title}"
+msgstr "ಕೀಗಳು: {title}"
+
+msgid "Next view (Ctrl+Page Down)"
+msgstr "ಮುಂದಿನ ನೋಟ (Ctrl+Page Down)"
+
+msgid "Open windows"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು"
+
+msgid "Open windows... (Ctrl+Tab)"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು... (Ctrl+Tab)"
+
+msgid "Previous view (Ctrl+Page Up)"
+msgstr "ಹಿಂದಿನ ನೋಟ (Ctrl+Page Up)"
+
+msgid "Shift+F1: this list"
+msgstr "Shift+F1: ಈ ಪಟ್ಟಿ"
+
+msgid "Stop watching {r}?"
+msgstr "{r} ಅನ್ನು ವೀಕ್ಷಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೆ?"
+
+msgid "The main window (Alt+Home)"
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ (Alt+Home)"
+
+msgid "The main window stays open. Alt+F4 there ends the program."
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ ತೆರೆದೇ ಇರುತ್ತದೆ. ಅಲ್ಲಿ Alt+F4 ಒತ್ತಿದರೆ ಪ್ರೋಗ್ರಾಂ ಮುಗಿಯುತ್ತದೆ."
+
+msgid "The other windows were closed, because they belonged to the account used before."
+msgstr "ಉಳಿದ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಲಾಯಿತು, ಏಕೆಂದರೆ ಅವು ಹಿಂದೆ ಬಳಸಿದ ಖಾತೆಗೆ ಸೇರಿದ್ದವು."
+
+msgid "The release was not created."
+msgstr "Release ಅನ್ನು ರಚಿಸಲಿಲ್ಲ."
+
+msgid "There is no next page."
+msgstr "ಮುಂದಿನ ಪುಟ ಇಲ್ಲ."
+
+msgid "This is the first page."
+msgstr "ಇದು ಮೊದಲ ಪುಟ."
+
+msgid "This is the main window."
+msgstr "ಇದು ಮುಖ್ಯ ವಿಂಡೋ."
+
+msgid "To close this window, press Escape, then Ctrl+W."
+msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಲು Escape ಒತ್ತಿ, ನಂತರ Ctrl+W ಒತ್ತಿ."
+
+msgid "Unblock {name}?"
+msgstr "{name} ಅವರ ತಡೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?"
+
+msgid "Waiting for GitHub..."
+msgstr "GitHub ಗಾಗಿ ಕಾಯುತ್ತಿದೆ..."
+
+msgid "{key}: {command} ({menu})"
+msgstr "{key}: {command} ({menu})"
+
+msgid "{name} is already a bookmark."
+msgstr "{name} ಈಗಾಗಲೇ ಬುಕ್‌ಮಾರ್ಕ್ ಆಗಿದೆ."
+
+msgid "{title} (main window)"
+msgstr "{title} (ಮುಖ್ಯ ವಿಂಡೋ)"
+
+msgid "{title} (this window)"
+msgstr "{title} (ಈ ವಿಂಡೋ)"
+
+msgid "{title} closed."
+msgstr "{title} ಮುಚ್ಚಲಾಯಿತು."
+
+msgid "{title} stays open."
+msgstr "{title} ತೆರೆದೇ ಇರುತ್ತದೆ."

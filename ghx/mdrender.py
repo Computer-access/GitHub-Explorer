@@ -27,7 +27,8 @@ def _inline(text):
     text = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: f"<strong>{m.group(1) or m.group(2)}</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
-    text = re.sub(r"(?<![\"'>=])(https?://[^\s<]+)", r'<a href="\1">\1</a>', text)
+    # bare web addresses become links; a quote ends the address, so it cannot leave the href (2.9.0)
+    text = re.sub(r"(?<![\"'>=])(https?://[^\s<\"']+)", r'<a href="\1">\1</a>', text)
     return text
 
 

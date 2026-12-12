@@ -18,7 +18,7 @@ from . import githubData as data
 from . import releases as rel
 from . import repos as repoApi
 from .common import afterWork, copyAndSay, openInBrowser, runAsync
-from .forms import (FormDialog, TypeToConfirmDialog, chooseDownloadFolder, choosePaths, confirm, pickOne,
+from .forms import (messageBox, FormDialog, TypeToConfirmDialog, chooseDownloadFolder, choosePaths, confirm, pickOne,
                     progressAnnouncer, showError, showInfo)
 from .gitcli import cloneRepository
 from .githubApi import ApiError
@@ -127,8 +127,8 @@ def _askReplace(parent, release, paths):
     clash = sorted(names & existing)
     if not clash:
         return set()
-    answer = wx.MessageBox(_("These files are already in the release: {names}\nReplace them with the new ones?").format(
-        names=", ".join(clash)), _("GitHub Explorer"), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
+    answer = messageBox(_("These files are already in the release: {names}\nReplace them with the new ones?").format(
+        names=", ".join(clash)), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
     if answer == wx.CANCEL:
         return None
     return set(clash) if answer == wx.YES else set()
@@ -152,7 +152,10 @@ def newRelease(parent, api, owner, repo, onDone):
         return
     paths = []
     if confirm(parent, _("Attach files or folders to the release now, for example your .nvda-addon file?")):
-        paths = choosePaths(parent, _("Files for the release (folders are zipped)"), _("&Create the release")) or []
+        paths = choosePaths(parent, _("Files for the release (folders are zipped)"), _("&Create the release"))
+        if paths is None:  # Cancel stops it all; before 2.9.0 the release was made without the files
+            ui.message(_("The release was not created."))
+            return
     progress = progressAnnouncer(_("Uploaded"))
 
     def work():
@@ -790,8 +793,8 @@ def syncRepository(parent, path, onDone=None):
     from . import gitcli
     status = gitcli.getStatus(appstate.gitExe, path)
     if status.hasChanges:
-        answer = wx.MessageBox(_("There are changes that are not committed yet. Commit and send them too?"),
-                               _("GitHub Explorer"), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
+        answer = messageBox(_("There are changes that are not committed yet. Commit and send them too?"),
+                            wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
         if answer == wx.CANCEL:
             return
         if answer == wx.YES:
@@ -866,9 +869,8 @@ def beforeRelease(parent, path, then):
     if not (status.hasChanges or status.ahead or not status.hasUpstream):
         then()
         return
-    answer = wx.MessageBox(_("Some work on this computer is not on GitHub yet, so the release would not contain it. "
-                             "Send it to GitHub first?"), _("GitHub Explorer"),
-                           wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
+    answer = messageBox(_("Some work on this computer is not on GitHub yet, so the release would not contain it. "
+                          "Send it to GitHub first?"), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, parent)
     if answer == wx.CANCEL:
         return
     if answer == wx.NO:

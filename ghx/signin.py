@@ -11,6 +11,7 @@ signIn(parent) asks how to sign in:
   is picked up from the clipboard the same way.
 """
 
+import time
 import datetime
 import threading
 
@@ -241,10 +242,17 @@ class SignInDialog(wx.Dialog):
             token = pollForToken(self._clientId, deviceCode, interval, expires, cancelled=lambda: self._cancelled)
             if self._cancelled:
                 return
-            try:
-                login = GitHubApi(token).currentUser()
-            except ApiError:
-                login = ""
+            login = ""
+            for attempt in range(3):  # the account name names the saved sign-in: never save one without it
+                try:
+                    login = GitHubApi(token).currentUser()
+                    break
+                except ApiError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(2)
+            if not login:
+                raise ApiError("GitHub did not say which account signed in. Try signing in again.")
             self._accounts.addAccount(login, token)
             logSignIn(f"saved a device-code key for {login or '(unknown)'}", token)
             wx.CallAfter(self._done, login)

@@ -128,11 +128,30 @@ def runGit(gitExe, args, cwd, timeout=GIT_TIMEOUT_SECONDS, extraEnv=None):
     env["GIT_TERMINAL_PROMPT"] = "0"
     env["GIT_ASKPASS"] = ""
     env["GCM_INTERACTIVE"] = "never"  # Git for Windows' credential manager must not open a sign-in window
+    # reading the status must not lock the repository for another program (an editor, GitHub Desktop)
+    env.setdefault("GIT_OPTIONAL_LOCKS", "0")
     if extraEnv:
         env.update(extraEnv)
+    args = _literalPaths(list(args))
+    if args and args[0] in _NETWORK_COMMANDS:
+        # talking to GitHub can take long: the windows keep answering meanwhile (winfocus.waitInBackground)
+        try:
+            from .winfocus import waitInBackground
+        except ImportError:
+            waitInBackground = None
+        if waitInBackground is not None:
+            return waitInBackground(lambda: _run(gitExe, args, cwd, timeout, env))
+    return _run(gitExe, args, cwd, timeout, env)
+
+
+_NETWORK_COMMANDS = {"fetch", "pull", "push", "clone", "ls-remote"}
+
+
+def _run(gitExe, args, cwd, timeout, env):
     try:
         result = subprocess.run(
             [str(gitExe), *args],
+            stdin=subprocess.DEVNULL,  # nothing may wait for typing that nobody can see
             cwd=str(cwd),
             capture_output=True,
             text=True,
@@ -151,6 +170,18 @@ def runGit(gitExe, args, cwd, timeout=GIT_TIMEOUT_SECONDS, extraEnv=None):
         error.details = (result.stderr or "") + (result.stdout or "")
         raise error
     return result.stdout
+
+
+_PATHSPEC_COMMANDS = {"add", "commit", "restore", "rm", "checkout", "diff", "show", "log", "reset", "stash"}
+
+
+def _literalPaths(args):
+    """File names after "--" are names, not patterns: a file called [draft].txt or *.md must touch only itself
+    (before 2.9.0 discarding the changes of "*.md" discarded every .md file)."""
+    if not args or args[0] not in _PATHSPEC_COMMANDS or "--" not in args:
+        return args
+    cut = args.index("--") + 1
+    return args[:cut] + [a if a.startswith(":(") else ":(literal)" + a for a in args[cut:]]
 
 
 def _meaningfulLine(text):
@@ -180,8 +211,10 @@ def getStatus(gitExe, path):
         status.error = "This folder is not a Git repository."
         return status
     try:
-        status.branch = runGit(gitExe, ["rev-parse", "--abbrev-ref", "HEAD"], path).strip()
-        if status.branch == "HEAD":
+        # symbolic-ref also works in a new repository without commits; it is empty on a detached HEAD
+        try:
+            status.branch = runGit(gitExe, ["symbolic-ref", "--short", "-q", "HEAD"], path).strip()
+        except GitError:
             status.branch = ""
         status.hasChanges = bool(runGit(gitExe, ["status", "--porcelain"], path).strip())
         try:
@@ -263,6 +296,10 @@ def push(gitExe, path, token=None):
             runGit(gitExe, ["push", "-u", "origin", status.branch], path, extraEnv=env, timeout=900)
     except GitError as error:
         text = (str(error) + getattr(error, "details", "")).lower()
+        if "remote rejected" in text or "declined" in text:
+            # refused by GitHub itself (a protected branch, a rule or a hook), not because of newer commits
+            raise _withGitText(GitError("GitHub refused to take the commits: " + _remoteReason(error)),
+                               error) from None
         if "rejected" in text or "fetch first" in text or "non-fast-forward" in text:
             raise _withGitText(GitError("GitHub has newer commits. Use Sync with GitHub, which gets them first."),
                                error) from None
@@ -292,6 +329,19 @@ def _fetch(gitExe, path, env):
         raise
 
 
+def _remoteReason(error):
+    """GitHub's own reason for refusing a push, from git's output."""
+    lines = (str(error) + "\n" + getattr(error, "details", "")).splitlines()
+    for line in lines:
+        line = line.strip()
+        if "[remote rejected]" in line and "(" in line:
+            return line[line.find("(") + 1:].rstrip(")")
+    for line in lines:
+        if line.strip().lower().startswith("remote: error"):
+            return line.strip()[len("remote:"):].strip()
+    return str(error)
+
+
 def _withGitText(new, original):
     """A clearer message that still says what git itself reported (and keeps git's whole output for the log)."""
     gitLine = str(original).strip()
@@ -317,19 +367,31 @@ def sync(gitExe, path, token=None):
         return f"Branch {status.branch} is now on GitHub."
     _fetch(gitExe, path, env)
     after = getStatus(gitExe, path)
+    if not after.hasUpstream:
+        # the branch was deleted on GitHub (for example after its pull request was merged): send it again
+        # (before 2.9.0 this said "Already the same as GitHub" and sent nothing)
+        push(gitExe, path, token)
+        return f"Branch {status.branch} was no longer on GitHub; it is there again now."
     received = after.behind
     if after.behind:
         # --autostash parks uncommitted files during the pull and puts them back afterwards.
-        args = ["pull", "--rebase", "--autostash"] if after.ahead else ["pull", "--ff-only", "--autostash"]
+        args = ["pull", "--rebase=merges", "--autostash"] if after.ahead else ["pull", "--ff-only", "--autostash"]
         try:
             runGit(gitExe, args, path, extraEnv=env)
-        except GitError:
+        except GitError as error:
+            text = (str(error) + getattr(error, "details", "")).lower()
             try:
                 runGit(gitExe, ["rebase", "--abort"], path)
             except GitError:
                 pass
-            raise GitError("Your work and the new commits on GitHub change the same lines. Nothing was lost "
-                           "and nothing was sent. They can be combined with a merge instead.") from None
+            if "conflict" in text or "could not apply" in text:
+                raise GitError("Your work and the new commits on GitHub change the same lines. Nothing was lost "
+                               "and nothing was sent. They can be combined with a merge instead.") from None
+            raise
+        if _unresolved(gitExe, path):
+            # the commits came, but putting the uncommitted changes back clashed with them
+            raise GitError("The new commits arrived, but your uncommitted changes clash with them. The files with "
+                           "conflicts are in Changes; your changes are also kept in Changes left aside (stashes).")
     final = getStatus(gitExe, path)
     sent = final.ahead
     if final.ahead:
@@ -423,6 +485,10 @@ def pushBranchTo(gitExe, path, remote, branch, token=None):
         runGit(gitExe, ["push", "-u", remote, branch], path, extraEnv=authEnv(token), timeout=900)
     except GitError as error:
         text = (str(error) + getattr(error, "details", "")).lower()
+        if "remote rejected" in text or "declined" in text:
+            # refused by GitHub itself (a protected branch, a rule or a hook), not because of newer commits
+            raise _withGitText(GitError("GitHub refused to take the commits: " + _remoteReason(error)),
+                               error) from None
         if "rejected" in text or "fetch first" in text or "non-fast-forward" in text:
             raise _withGitText(GitError(f"The branch {branch} on GitHub has commits that are not here. Use another "
                                         "branch name, or Sync with GitHub first."), error) from None
@@ -432,8 +498,10 @@ def pushBranchTo(gitExe, path, remote, branch, token=None):
 
 
 def currentBranch(gitExe, path):
-    branch = runGit(gitExe, ["rev-parse", "--abbrev-ref", "HEAD"], path).strip()
-    return "" if branch == "HEAD" else branch
+    try:  # also in a new repository without commits; "" on a detached HEAD
+        return runGit(gitExe, ["symbolic-ref", "--short", "-q", "HEAD"], path).strip()
+    except GitError:
+        return ""
 
 
 def branchExists(gitExe, path, name):
@@ -715,7 +783,9 @@ def createBranch(gitExe, path, name, startPoint=""):
     """Create a branch and switch to it. startPoint may be a branch, remote branch, tag or commit."""
     if not re.fullmatch(BRANCH_NAME_PATTERN, name) or ".." in name or name.endswith((".", "/", ".lock")):
         raise GitError("The branch name contains characters that Git does not allow.")
-    args = ["switch", "-c", name]
+    # --no-track: a branch started from a GitHub branch is a new branch of its own; it must not send to and get
+    # from the branch it started from (2.9.0)
+    args = ["switch", "--no-track", "-c", name]
     if startPoint.strip():
         start = startPoint.strip()
         if start.startswith("-"):
@@ -724,10 +794,24 @@ def createBranch(gitExe, path, name, startPoint=""):
     runGit(gitExe, args, path)
 
 
+def _unresolved(gitExe, path):
+    """Files that still have conflicts (not yet marked as fixed)."""
+    try:
+        text = runGit(gitExe, ["diff", "--name-only", "--diff-filter=U"], path)
+    except GitError:
+        return []
+    return [line for line in text.splitlines() if line.strip()]
+
+
 def addAndCommit(gitExe, path, message, paths=None):
     """Stage and commit all changes, or only the given paths. Never pushes."""
     if not message.strip():
         raise GitError("The commit message cannot be empty.")
+    unresolved = _unresolved(gitExe, path)
+    if unresolved:
+        # "add -A" would commit the conflict markers (<<<<<<<) as if they were the file's text
+        raise GitError("These files still have conflicts: {names}. Fix them, then use Conflict: mark as fixed, or "
+                       "choose my or their version.".format(names=", ".join(unresolved[:5])))
     try:
         if paths:
             runGit(gitExe, ["add", "-A", "--", *paths], path)

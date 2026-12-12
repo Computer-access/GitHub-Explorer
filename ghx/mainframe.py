@@ -27,7 +27,7 @@ from . import users
 from .auth import DEVICE_PAGE_URL, OAUTH_APP_SETUP_URL, AuthError
 from .browser import SEPARATOR, Action, BrowserFrame, View
 from .common import afterWork, clipboardText, copyAndSay, openInBrowser, requireApi, runAsync, when
-from .forms import FormDialog, askText, confirm, pickOne, showError, showInfo
+from .forms import FormDialog, askText, confirm, messageBox, pickOne, showError, showInfo
 from .gitcli import addAndCommit, getStatus, isRepository, updateRepository
 from .githubApi import ApiError
 from .browser import openOnce, windowKey
@@ -864,11 +864,26 @@ class MainFrame(BrowserFrame):
 
     def _signIn(self, another=False, parent=None):
         from .signin import signIn
+        before = appstate.accounts.activeLogin()
         login = signIn(parent or self, another=another)
         if login:
             self._login = None
+            if before and login != before:
+                self._closeAccountPages()
             self._afterAccountChange()
         return login
+
+    def _closeAccountPages(self):
+        """Windows opened with one account would go on working with it after a change of account: close them.
+        An editor with changes asks first; False when one of them stays open."""
+        if not any(isinstance(c, wx.TopLevelWindow) and not isinstance(c, wx.Dialog) for c in self.GetChildren()):
+            return True
+        if not self.closeOwnedPages():
+            ui.message(_("A window with changes is still open, so the account was not changed."))
+            return False
+        self.bringToFront()
+        self.say(_("The other windows were closed, because they belonged to the account used before."))
+        return True
 
     def _startChecks(self):
         """At start: offer Git for Windows when no git is found, then offer to sign in."""
@@ -902,9 +917,8 @@ class MainFrame(BrowserFrame):
         if appstate.token() or appstate.settings.get("welcomeDone", False):
             return
         appstate.settings.set("welcomeDone", True)
-        if wx.MessageBox(_("Welcome to GitHub Explorer. Sign in to GitHub now? It takes one page on GitHub; the "
-                           "program picks up the sign-in by itself."), _("GitHub Explorer"),
-                         wx.YES_NO | wx.ICON_QUESTION, self) == wx.YES:
+        if messageBox(_("Welcome to GitHub Explorer. Sign in to GitHub now? It takes one page on GitHub; the "
+                        "program picks up the sign-in by itself."), wx.YES_NO | wx.ICON_QUESTION, self) == wx.YES:
             self._signIn()
 
     def _afterAccountChange(self):
@@ -923,6 +937,8 @@ class MainFrame(BrowserFrame):
         index = pickOne(self, _("Use which account?"), [f"{n} ({_('in use')})" if n == active else n for n in names],
                         names.index(active) if active in names else 0)
         if index is not None:
+            if names[index] != active and not self._closeAccountPages():
+                return
             appstate.accounts.setActive(names[index])
             self._login = None
             self.say(_("Using account {name}.").format(name=names[index]))
@@ -933,6 +949,8 @@ class MainFrame(BrowserFrame):
         question = (_("Sign out of GitHub account {name} on this computer?").format(name=login) if login
                     else _("Sign out of GitHub on this computer?"))
         if confirm(self, question):
+            if not self._closeAccountPages():
+                return
             try:
                 appstate.accounts.deleteToken()
             except AuthError as error:
@@ -1103,9 +1121,14 @@ class MainFrame(BrowserFrame):
                      else _("{n} unread GitHub notification(s).").format(n=count))))
 
     def _onClose(self, event):
+        """Closing the main window ends the program: every open page is asked first (an editor with changes asks
+        to save; Cancel there keeps the program open)."""
+        if event.CanVeto() and not self.closeOwnedPages():
+            event.Veto()
+            return
         self._watcher.stop()
         for child in list(self.GetChildren()):
-            if isinstance(child, wx.TopLevelWindow):
+            if isinstance(child, wx.TopLevelWindow) and not child.IsBeingDeleted():
                 child.Destroy()
         event.Skip()
 

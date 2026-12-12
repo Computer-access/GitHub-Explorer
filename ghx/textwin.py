@@ -15,25 +15,39 @@ import wx
 
 from . import mdrender
 from .common import copyAndSay, runAsync
-from .forms import askText, showError
+from .forms import askText, messageBox, showError
+from .pages import PageMixin, currentPage as pagesCurrent, modalOpen
+from . import winfocus
 
 
-class _TextWindow(wx.Frame):
-    """Shared parts: one text box, Edit menu with find and go to line."""
+class _TextWindow(PageMixin, wx.Frame):
+    """Shared parts: one text box, Edit menu with find and go to line. A page of the one window (pages.py)."""
 
     def __init__(self, parent, title, text, readOnly=True, size=(900, 650)):
-        super().__init__(parent, title=title, size=size)
+        owner = self._initPage(parent)
+        super().__init__(owner, title=title, size=size)
         self._findText = ""
         panel = wx.Panel(self)
         sizer = wx.BoxSizer(wx.VERTICAL)
         self._label = wx.StaticText(panel, label=title)
         sizer.Add(self._label, 0, wx.ALL, 6)
-        style = wx.TE_MULTILINE | wx.TE_RICH2 | wx.HSCROLL | (wx.TE_READONLY if readOnly else 0)
-        self._text = wx.TextCtrl(panel, value=text, style=style)
+        style = wx.TE_MULTILINE | wx.TE_RICH2 | wx.HSCROLL | (wx.TE_READONLY if readOnly else wx.TE_PROCESS_TAB)
+        self._text = wx.TextCtrl(panel, style=style)
+        winfocus.fastRichText(self._text)  # before the text: Kannada in a rich text box is slow otherwise
+        self._text.SetValue(text)
         sizer.Add(self._text, 1, wx.EXPAND | wx.ALL, 6)
         panel.SetSizer(sizer)
         self.CreateStatusBar()
         self.Bind(wx.EVT_CHAR_HOOK, self._onKey)
+        self._pageReady()
+
+    def _windowMenu(self, bar):
+        menu = wx.Menu()
+        bar.Append(menu, _("&Window"))
+        self.Bind(wx.EVT_MENU_OPEN, lambda e: self.fillWindowMenu(menu) if e.GetMenu() is menu else e.Skip())
+
+    def pageFocus(self):
+        return self._text
 
     def _menu(self, bar, title, items):
         menu = wx.Menu()
@@ -57,20 +71,12 @@ class _TextWindow(wx.Frame):
         ]
 
     def _onKey(self, event):
+        if self.handlePageKey(event):  # Ctrl+Tab, Alt+Left, Alt+Right, Alt+Home
+            return
         event.Skip()  # Escape does not close; Ctrl+W does
 
     def Show(self, show=True):
-        result = super().Show(show)
-        if show:
-            wx.CallAfter(self._front)
-        return result
-
-    def _front(self):
-        try:
-            self.Raise()
-            self._text.SetFocus()
-        except RuntimeError:
-            pass
+        return self._showPage(show, super().Show)
 
     def findText(self):
         text = askText(self, _("Text to find"), _("Find"), default=self._findText)
@@ -122,12 +128,18 @@ class TextFrame(_TextWindow):
         self._menu(bar, _("&Edit"), self._editItems())
         self._menu(bar, _("&View"), [(_("Next part\tCtrl+PageDown"), lambda: self._show(self._page + 1)),
                                      (_("Previous part\tCtrl+PageUp"), lambda: self._show(self._page - 1))])
+        self._windowMenu(bar)
         self.SetMenuBar(bar)
+        self.Bind(wx.EVT_CLOSE, self._onCloseText)
         if pager:
             self._show(0)
         self.Show()
         self._text.SetFocus()
         self._text.SetInsertionPoint(0)
+
+    def _onCloseText(self, event):
+        self.leavePage()
+        event.Skip()
 
     def _show(self, page):
         if not self._pager:
@@ -187,6 +199,7 @@ class EditorFrame(_TextWindow):
         fileItems += [None, (_("&Close\tCtrl+W"), self.Close)]
         self._menu(bar, _("&File"), fileItems)
         self._menu(bar, _("&Edit"), self._editItems())
+        self._windowMenu(bar)
         self.SetMenuBar(bar)
         self.Bind(wx.EVT_CLOSE, self._onClose)
         if readOnly:
@@ -249,9 +262,7 @@ class EditorFrame(_TextWindow):
             self.SetStatusText(_("Committed to GitHub."))
             ui.message(_("Committed to GitHub."))
             if closeAfter:
-                self.Destroy()
-                if self._onClosed:
-                    self._onClosed()
+                self._closed()
         runAsync(self, lambda: self._commit(text, message.strip()), done)
 
     def _onClose(self, event):
@@ -261,7 +272,10 @@ class EditorFrame(_TextWindow):
             return
         if self._changed() and event.CanVeto():
             question = _("Commit the changes before closing?") if self._remote else _("Save the changes before closing?")
-            answer = wx.MessageBox(question, _("GitHub Explorer"), wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, self)
+            if (not self.IsShown() or not self.IsActive()) and not modalOpen():
+                self.bringToFront()  # the question is about this text: show it first
+            # the title says which text is asked about, also when it is closed from the list of open windows
+            answer = messageBox(question, wx.YES_NO | wx.CANCEL | wx.ICON_QUESTION, self, self.GetTitle())
             if answer == wx.CANCEL:
                 event.Veto()
                 return
@@ -273,16 +287,24 @@ class EditorFrame(_TextWindow):
                 if not self._saveLocal():
                     event.Veto()
                     return
+        self._closed()
+
+    def _closed(self):
+        self.leavePage()
         self.Destroy()
         if self._onClosed:
-            self._onClosed()
+            try:
+                self._onClosed()
+            except RuntimeError:
+                pass  # the window that asked to be told has closed meanwhile
 
 
-class HtmlFrame(wx.Frame):
+class HtmlFrame(PageMixin, wx.Frame):
     """A web page inside the program (Edge WebView2), so NVDA's browse mode works: H for headings, K for links."""
 
     def __init__(self, parent, title, html):
-        super().__init__(parent, title=title, size=(950, 700))
+        owner = self._initPage(parent)
+        super().__init__(owner, title=title, size=(950, 700))
         import wx.html2
         self._html = html
         self._view = wx.html2.WebView.New(self)
@@ -293,17 +315,33 @@ class HtmlFrame(wx.Frame):
         self.Bind(wx.EVT_MENU, lambda e: _openPageInBrowser(self._html), browser)
         self.Bind(wx.EVT_MENU, lambda e: self.Close(), close)
         bar.Append(menu, _("&File"))
+        windowMenu = wx.Menu()
+        bar.Append(windowMenu, _("&Window"))
+        self.Bind(wx.EVT_MENU_OPEN, lambda e: self.fillWindowMenu(windowMenu) if e.GetMenu() is windowMenu
+                  else e.Skip())
         self.SetMenuBar(bar)
-        self._view.Bind(wx.html2.EVT_WEBVIEW_LOADED, lambda e: wx.CallLater(200, self._focusPage))
+        self.Bind(wx.EVT_CLOSE, self._onCloseHtml)
+        self.Bind(wx.EVT_CHAR_HOOK, lambda e: None if self.handlePageKey(e) else e.Skip())
+        self._view.Bind(wx.html2.EVT_WEBVIEW_LOADED, lambda e: wx.CallLater(200, self._loaded))
+        self._pageReady()
         self._view.SetPage(html, "")
         self.Show()
-        self.Raise()
 
-    def _focusPage(self):
+    def Show(self, show=True):
+        return self._showPage(show, super().Show)
+
+    def pageFocus(self):
+        return self._view
+
+    def _onCloseHtml(self, event):
+        self.leavePage()
+        event.Skip()
+
+    def _loaded(self):
         try:
-            self.Raise()
-            self._view.SetFocus()
-            ui.message(self.GetTitle())
+            if self.IsShown() and (not self._inPlace or self is pagesCurrent()):
+                self._focusPage()
+                ui.message(self.GetTitle())
         except RuntimeError:
             pass
 

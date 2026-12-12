@@ -7,7 +7,7 @@ import ui
 import wx
 
 from . import appstate
-from .forms import FormDialog
+from .forms import FormDialog, showInfo
 from .i18n import LANGUAGES
 from .notifier import INTERVALS
 
@@ -57,6 +57,5 @@ def showSettings(parent):
     s.set("cloneFolder", v["clone"].strip())
     ui.message(_("Settings saved."))
     if languages[v["language"]] != current:
-        wx.MessageBox(_("The new language is used after GitHub Explorer is started again."), _("GitHub Explorer"),
-                      wx.OK | wx.ICON_INFORMATION, parent)
+        showInfo(parent, _("The new language is used after GitHub Explorer is started again."))
     return True

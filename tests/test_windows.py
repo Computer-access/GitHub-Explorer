@@ -341,30 +341,100 @@ profileWindow = openProfile(main, FakeApi(), "someone")
 check(openProfile(main, FakeApi(), "Someone") is profileWindow, "a person's profile opens in one window")
 pump(0.5)
 
-# one window (2.8.0): every window is a page shown in the place of the one before
-# (wx.Frame.Show is switched off in this test, so the current page is asked, not IsShown)
-from ghx import browser as _browser  # noqa: E402
-check(_browser.currentPage() is profileWindow, "the newest page is the one shown")
-check(_browser.openPages()[0] is main and len(_browser.openPages()) >= 4, "the pages are listed, main first")
+# one window (2.8.0), moved through like a web browser (2.9.0): every window is a page shown in the place of the
+# one before (wx.Frame.Show is switched off in this test, so the current page is asked, not IsShown)
+from ghx import pages as _pages  # noqa: E402
+check(_pages.currentPage() is profileWindow, "the newest page is the one shown")
+check(_pages.openPages()[0] is main and len(_pages.openPages()) >= 4, "the pages are listed, main first")
+check(all(p.GetParent() is main for p in _pages.openPages()[1:]),
+      "every page belongs to the main window, so closing one does not take others along")
 menu = wx.Menu()
-profileWindow._fillWindowMenu(menu)
+profileWindow.fillWindowMenu(menu)
 labels = [m.GetItemLabelText() for m in menu.GetMenuItems() if not m.IsSeparator()]
 check(any(main.GetTitle() in l for l in labels) and any(issueWindow.GetTitle() in l for l in labels),
       f"the Window menu lists the open pages: {labels}")
-profileWindow.switchPage(1)                               # Ctrl+Tab
-pump(0.3)
-check(_browser.currentPage() not in (None, profileWindow), "Ctrl+Tab shows another page")
+check(any("Alt+Left" in l for l in labels) and any("Ctrl+Tab" in l for l in labels),
+      "the Window menu names the keys for back and the list of windows")
+# Back and Forward: the path the user took
+_pages.goBack(-1)                                          # Alt+Left
+pump(0.2)
+check(_pages.currentPage() is issueWindow, "Alt+Left goes back to the page opened before")
+_pages.goBack(1)                                           # Alt+Right
+pump(0.2)
+check(_pages.currentPage() is profileWindow, "Alt+Right goes forward again")
+_pages.goBack(1)
+check(_pages.currentPage() is profileWindow, "Alt+Right on the last page stays there")
+_pages.showMain()                                          # Alt+Home
+pump(0.2)
+check(_pages.currentPage() is main, "Alt+Home shows the main window")
+_pages.goBack(-1)
+pump(0.2)
+check(_pages.currentPage() is profileWindow, "Alt+Left after Alt+Home comes back to the page left")
+# Ctrl+Tab: the list of open windows, the most recently used first, the page used before selected
+listDialog = _pages.WindowList(profileWindow)
+check(listDialog._pages[0] is profileWindow and listDialog._list.GetSelection() == 1
+      and listDialog._pages[1] is main, "Ctrl+Tab lists the windows, the one used before selected")
+check(profileWindow.GetTitle() in listDialog._list.GetString(0) and listDialog._list.GetString(0) != profileWindow.GetTitle(),
+      "the list marks this window")
+listDialog._move(1)
+check(listDialog._list.GetSelection() == 2, "Ctrl+Tab again moves down the list")
+listDialog._move(-1)
+listDialog.EndModal = lambda code: None
+listDialog._go()
+check(listDialog.chosen is main, "Enter chooses the window")
+listDialog.Destroy()
+listDialog = _pages.WindowList(profileWindow)
+listDialog.EndModal = lambda code: None
+listDialog._list.SetSelection(listDialog._pages.index(main))
+listDialog._closeChosen()
+check(_pages.alive(main) and main in _pages.openPages(), "Delete in the list never closes the main window")
+listDialog.Destroy()
 issueWindow.bringToFront()
 pump(0.2)
-check(_browser.currentPage() is issueWindow, "a page asked for again comes to the front")
-before = [p for p in reversed(_browser._recent) if p is not issueWindow][0]
-issueWindow.Close()                                        # Ctrl+W: the page used before comes back
+check(_pages.currentPage() is issueWindow, "a page asked for again comes to the front")
+before = _pages._history[_pages._history.index(issueWindow) - 1]
+issueWindow.Close()                                        # Ctrl+W: the page before comes back
 pump(0.5)
-check(_browser.currentPage() is before, f"after closing, the page used before is shown: "
-      f"{getattr(_browser.currentPage(), 'GetTitle', lambda: None)()}")
-check(issueWindow not in _browser.openPages(), "the closed page is no longer listed")
+check(_pages.currentPage() is before, f"after closing, the page before is shown: "
+      f"{getattr(_pages.currentPage(), 'GetTitle', lambda: None)()}")
+check(issueWindow not in _pages.openPages(), "the closed page is no longer listed")
+# a dialog asked for by a page that is not shown belongs to the page shown now (the freeze of other programs)
+from ghx import forms as _forms  # noqa: E402
+hidden = firstWindow if _pages.currentPage() is not firstWindow else profileWindow
+hidden.IsShown = lambda: False
+shownNow = _pages.currentPage()
+shownNow.IsShown = lambda: True
+check(_forms.owner(hidden) is shownNow, "a message from a hidden window belongs to the window shown now")
+check(_forms.owner(shownNow) is shownNow, "a message from the window shown stays there")
+del hidden.IsShown, shownNow.IsShown
+# a message that only informs waits while another program is in front, and comes when the program is active again
+from ghx import winfocus as _winfocus  # noqa: E402
+shownMessages = []
+savedActive = _winfocus.appActive
+_winfocus.appActive = lambda: False
+_winfocus.later(lambda: shownMessages.append(1))
+check(shownMessages == [], "a message waits while another program is in front")
+_winfocus.appActive = lambda: True
+_winfocus._afterActivate()
+pump(0.2)
+check(shownMessages == [1], "the waiting message comes when you return")
+_winfocus.appActive = savedActive
+# closing the main window asks every page first; an editor with changes can say no
+from ghx.textwin import EditorFrame  # noqa: E402
+editor = EditorFrame(main, "notes.txt", "one", lambda text: True)
+editor.Show()
+pump(0.2)
+editor._text.SetValue("one two")
+savedBox = wx.MessageBox
+wx.MessageBox = lambda *a, **k: wx.CANCEL
+check(not editor.Close(), "Cancel in an editor with changes keeps it open (closing the program stops there too)")
+check(_pages.alive(editor), "the editor with changes stays open")
+wx.MessageBox = savedBox
+editor._text.SetValue("one")
+editor.Close()
+pump(0.3)
 for window in (firstWindow, issueWindow, profileWindow):
-    if window:
+    if window and _pages.alive(window):
         window.Destroy()
 pump(0.3)
 check(openProfile(main, FakeApi(), "someone") is not profileWindow, "after closing, it opens again")

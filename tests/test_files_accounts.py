@@ -139,6 +139,23 @@ acc.removeAccount("bob")
 check(acc.accounts() == [] and acc.loadToken() is None, "no accounts left")
 check(not any("token" in str(v) for v in AddonSettings(config)._read().values()), "no token in settings.json")
 
+# a sign-in found in Credential Manager is reported, so the start can say where it came from
+class Listed(Mem):
+    def listTargets(self, prefix): return [t for t in self.d if t.startswith(prefix)]
+
+
+listed = Listed()
+listed.write(CREDENTIAL_TARGET + "/carol", "carol-token")
+fresh = AccountManager(AddonSettings(Path(tempfile.mkdtemp())), backend=listed)
+check(fresh.activeLogin() == "carol" and fresh.foundOnComputer == ["carol"],
+      "a new copy reports the sign-in it found on this computer")
+keeps = AccountManager(AddonSettings(Path(tempfile.mkdtemp())), backend=listed)
+keeps._settings.set("accounts", ["carol"])
+keeps._settings.set("activeAccount", "carol")
+check(keeps.activeLogin() == "carol" and keeps.foundOnComputer == [], "a copy with its own account list found nothing new")
+empty = AccountManager(AddonSettings(Path(tempfile.mkdtemp())), backend=Listed())
+check(empty.activeLogin() == "" and empty.foundOnComputer == [], "nothing saved: nothing found")
+
 # markdown
 page = mdrender.toHtml("# Head\n\nText **bold** [link](https://x.y) [bad](javascript:alert(1))\n\n"
                        "- [x] done\n- item\n\n```\ncode <b>\n```\n<script>alert(1)</script>\n| a | b |\n|---|---|\n| 1 | 2 |")

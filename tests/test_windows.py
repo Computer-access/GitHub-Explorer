@@ -529,6 +529,23 @@ if problems:
         print("  " + p)
     sys.stdout.flush()
     os._exit(1)
+# at start the program says which saved sign-in it uses: a box when this copy took it from Credential Manager
+import ghx.mainframe as _mf
+_shown, _said = [], []
+_oldInfo, _oldSay = _mf.showInfo, main.say
+_mf.showInfo = lambda parent, text, title=None: _shown.append(text)
+main.say = lambda text: _said.append(text)
+try:
+    appstate.accounts.foundOnComputer = []
+    main._welcome()
+    check(_said and "me" in _said[-1] and not _shown, "a normal start says the account in one line")
+    appstate.accounts.foundOnComputer = ["me"]
+    main._welcome()
+    check(_shown and "me" in _shown[-1] and "Credential Manager" in _shown[-1],
+          "a copy that found a saved sign-in says so in a message")
+finally:
+    _mf.showInfo, main.say = _oldInfo, _oldSay
+    appstate.accounts.foundOnComputer = []
 print("WINDOW TEST PASSED")
 sys.stdout.flush()
 os._exit(0)  # web view windows can delay a normal exit

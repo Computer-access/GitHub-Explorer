@@ -464,6 +464,16 @@ repoFrame.reload()
 repoFrame._list.SetSelection(0)                        # jumps to the first line during loading
 pump(1.0)
 check(repoFrame._list.GetSelection() == 1, "after loading, the item selected before is selected again")
+# after an action (Sync...) the item it was done on comes back, even when the selection was elsewhere at the start
+repoFrame._list.SetSelection(2)
+repoFrame.reloadView(view, select={"path": "b"})
+pump(1.0)
+check(repoFrame._list.GetSelection() == 1, "after an action the item it was done on is selected again (2.9.2)")
+# a view not shown keeps the wish until it is loaded
+otherView = next(v for v in repoFrame.views if v is not view)
+repoFrame.reloadView(otherView, select={"path": "b"})
+check(getattr(otherView, "pendingSelect", None) == ("path", "b"), "a hidden view remembers the item to select")
+otherView.pendingSelect = None
 view.loader = savedLoader
 view.items, view.describe = saved
 repoFrame._fill()

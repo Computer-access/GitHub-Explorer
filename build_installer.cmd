@@ -9,7 +9,7 @@ REM  build_installer.cmd nopip          builds without updating the Python packa
 REM  build_installer.cmd nopause        no "press a key" at the end
 REM  The words can be combined, for example: build_installer.cmd nopip nopause
 REM
-REM  The version number is read from ghx\__init__.py, line 3 (for example VERSION = "2.9.1").
+REM  The version number is read from ghx\__init__.py, line 3 (for example VERSION = "2.9.2").
 REM  The settings in dist\GitHubExplorer\data are never put into the installer.
 REM ------------------------------------------------------------
 setlocal EnableExtensions

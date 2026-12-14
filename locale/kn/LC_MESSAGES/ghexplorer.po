@@ -4294,3 +4294,6 @@ msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಬ
 
 msgid "Signed in as {name}, with the sign-in saved on this computer."
 msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸೈನ್ ಇನ್‌ನಿಂದ {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ."
+
+msgid "This repository is not on GitHub yet. Publish it to GitHub now?"
+msgstr "ಈ repository ಇನ್ನೂ GitHub ನಲ್ಲಿಲ್ಲ. ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"

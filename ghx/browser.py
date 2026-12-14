@@ -474,14 +474,20 @@ class BrowserFrame(PageMixin, wx.Frame):
         self._userMoved = True
         self._showDetail()
 
-    def reload(self, announce=False):
+    def reload(self, announce=False, select=None):
         view = self.view
         self._loadSeq += 1
         seq = self._loadSeq
         # The item selected when loading starts is selected again when the list is filled, unless the user moves
         # meanwhile: after Send changes the selection once jumped to the first line while the list was loading.
+        # After an action (Sync, Send, Publish...) the item it was done on is selected again (select=item):
+        # on 2026-12-14 the selection still moved to another repository after a Sync that sent commits.
         current = self.selectedItem()
-        startKey = _itemKey(current) if current is not None else None
+        startKey = _itemKey(select) if select is not None else (_itemKey(current) if current is not None else None)
+        pending = getattr(view, "pendingSelect", None)
+        if select is None and pending is not None:
+            startKey = pending
+        view.pendingSelect = None
         self._userMoved = False
         self._listLabel.SetLabel(f"{view.title}: " + _("loading..."))
         self.SetStatusText(_("Loading..."))
@@ -500,7 +506,16 @@ class BrowserFrame(PageMixin, wx.Frame):
                     ui.message(error)  # a page that is not shown stays quiet; its list says what went wrong
                 return
             view.items, view.loaded = list(items or []), True
-            self._fill(keep=True, prefer=None if getattr(self, "_userMoved", False) else startKey)
+            userMoved = getattr(self, "_userMoved", False)
+            self._fill(keep=True, prefer=None if userMoved else startKey)
+            if not userMoved and startKey is not None:
+                chosen = self.selectedItem()
+                if chosen is not None and _itemKey(chosen) != startKey \
+                        and any(_itemKey(item) == startKey for item in self._shown):
+                    from .common import logError
+                    logError(f"Selection moved after a reload in {view.title}: wanted {startKey}, "
+                             f"got {_itemKey(chosen)}")
+                    self._selectKey(startKey)
             self._setStatus()
             firstTime = not getattr(view, "spoken", False)
             view.spoken = True
@@ -509,11 +524,20 @@ class BrowserFrame(PageMixin, wx.Frame):
                 ui.message(self.GetStatusBar().GetStatusText())
         runAsync(self, view.loader, done)
 
-    def reloadView(self, view):
-        """Mark another view out of date (it reloads when shown) or reload it now if it is shown."""
+    def reloadView(self, view, select=None):
+        """Mark another view out of date (it reloads when shown) or reload it now if it is shown.
+        select: the item an action was done on; it is selected again after the reload."""
         view.loaded = False
         if view is self.view:
-            self.reload()
+            self.reload(select=select)
+        elif select is not None:
+            view.pendingSelect = _itemKey(select)
+
+    def _selectKey(self, key):
+        index = next((i for i, item in enumerate(self._shown) if _itemKey(item) == key), wx.NOT_FOUND)
+        if index != wx.NOT_FOUND:
+            self._list.SetSelection(index)
+            self._showDetail()
 
     def loadMore(self):
         view = self.view

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.2 - 2026-12-14
+* After Sync, Send changes, Publish and the other actions on a local repository, the list selects the
+  repository the action was done on again. Before, the selection sometimes moved to another repository,
+  and the next command went to the wrong one. If it still moves, the error log says so.
+* Sync and Send changes in a repository that is not on GitHub yet no longer show git's English error
+  ("'origin' does not appear to be a git repository"); they offer Publish to GitHub instead.
+
+## 2.9.1 - 2026-12-13
+* At start the program says which saved sign-in it uses.
+* The version number is kept in one place only (ghx\__init__.py).
+
 ## 2.9.0 - 2026-12-12
 * Freeze fix: a window that is not shown stays quiet about load errors.
 * Browser-like page switching, and shortcuts for most commands.

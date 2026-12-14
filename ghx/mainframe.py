@@ -127,17 +127,17 @@ class MainFrame(BrowserFrame):
             onActivate=lambda r: self._openLocal(r),
             actions=[
                 Action(_("Send changes to GitHub..."), lambda r: flows.sendChanges(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+U"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+U"),
                 Action(_("Get changes from GitHub"), self._update, "Ctrl+U"),
                 Action(_("Sync with GitHub (get and send)"), lambda r: flows.syncRepository(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+Y"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+Y"),
                 Action(_("Publish to GitHub..."), lambda r: flows.publish(
-                    self, r["path"], lambda: self.reloadView(self.localView))),
+                    self, r["path"], lambda: self.reloadView(self.localView, r))),
                 Action(_("Send changes to the owner (pull request)..."), lambda r: flows.contribute(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+G"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+G"),
                 Action(_("Get the original repository's new changes (update my fork)"),
                        lambda r: flows.updateFromOriginal(self, path=r["path"],
-                                                          onDone=lambda: self.reloadView(self.localView))),
+                                                          onDone=lambda: self.reloadView(self.localView, r))),
                 Action(_("Commit all changes (without sending)..."), self._commitAll, "Ctrl+K"),
                 (_("Open at"), self._openAtMenu(local=True)),
                 SEPARATOR,
@@ -384,7 +384,7 @@ class MainFrame(BrowserFrame):
         self.say(_("Updating {name}...").format(name=Path(r["path"]).name))
         runAsync(self, lambda: updateRepository(appstate.gitExe, r["path"], token=token),
                  lambda msg, error: (showError(self, error) if error else self.say(msg),
-                                     self.reloadView(self.localView)))
+                                     self.reloadView(self.localView, r)))
 
     def _commitAll(self, r):
         message = askText(self, _("Commit message"), _("Commit all changes"), multiline=True)

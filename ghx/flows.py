@@ -643,6 +643,8 @@ def sendChanges(parent, path, onDone=None, paths=None):
     if not appstate.gitExe:
         showError(parent, appstate.gitError or _("Git is not available."))
         return
+    if offerPublishWhenNotOnGitHub(parent, path, onDone):
+        return
     status = gitcli.getStatus(appstate.gitExe, path)
     if status.error:
         showError(parent, status.error)
@@ -788,9 +790,25 @@ def _offerMergeInstead(parent, onDone):
     runAsync(parent, lambda: localgit.pullWithMerge(appstate.gitExe, path, token), done)
 
 
+def offerPublishWhenNotOnGitHub(parent, path, onDone=None):
+    """A repository with no remote cannot be synced or sent (git only says "'origin' does not appear to be a git
+    repository"). Say so and offer Publish to GitHub instead. Returns True when the repository has no remote."""
+    from . import gitcli
+    if gitcli.remotes(appstate.gitExe, path):
+        return False
+    if confirm(parent, _("This repository is not on GitHub yet. Publish it to GitHub now?")):
+        publish(parent, path, onDone)
+    return True
+
+
 def syncRepository(parent, path, onDone=None):
     """Get new commits from GitHub and send the committed local ones."""
     from . import gitcli
+    if not appstate.gitExe:
+        showError(parent, appstate.gitError or _("Git is not available."))
+        return
+    if offerPublishWhenNotOnGitHub(parent, path, onDone):
+        return
     status = gitcli.getStatus(appstate.gitExe, path)
     if status.hasChanges:
         answer = messageBox(_("There are changes that are not committed yet. Commit and send them too?"),

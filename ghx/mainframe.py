@@ -918,13 +918,38 @@ class MainFrame(BrowserFrame):
         flows.installGit(self, lambda: self.reloadView(self.localView))
 
     def _welcome(self):
-        """First start, or nobody signed in: offer to sign in."""
-        if appstate.token() or appstate.settings.get("welcomeDone", False):
+        """First start, or nobody signed in: offer to sign in. Signed in: say with which saved account."""
+        if appstate.token():
+            self._sayStartAccount()
+            return
+        if appstate.settings.get("welcomeDone", False):
             return
         appstate.settings.set("welcomeDone", True)
         if messageBox(_("Welcome to GitHub Explorer. Sign in to GitHub now? It takes one page on GitHub; the "
                         "program picks up the sign-in by itself."), wx.YES_NO | wx.ICON_QUESTION, self) == wx.YES:
             self._signIn()
+
+    def _sayStartAccount(self):
+        """The sign-in comes from Windows Credential Manager on this computer, never from the program's files. Say so at
+        start, so that a sign-in nobody typed in this copy is never a surprise, and note it in the error log."""
+        from .signin import logSignIn
+        login = appstate.accounts.activeLogin()
+        found = appstate.accounts.foundOnComputer
+        logSignIn(f"started with the key saved on this computer for {login or '(unnamed)'}"
+                  + (" (taken over from Credential Manager by this copy)" if found else ""), appstate.token())
+        if not login:
+            return
+        if found:
+            others = [n for n in found if n != login]
+            text = _("GitHub Explorer is signed in as {name}, with a sign-in saved earlier on this computer in Windows "
+                     "Credential Manager, by this or another copy of the program. The program itself contains no "
+                     "sign-in. To use another account, choose Account, Sign out, then sign in.").format(name=login)
+            if others:
+                text += "\n\n" + _("Other accounts saved on this computer: {names}. Account, Switch account uses "
+                                     "one of them.").format(names=", ".join(others))
+            showInfo(self, text, _("Signed in"))
+        else:
+            self.say(_("Signed in as {name}, with the sign-in saved on this computer.").format(name=login))
 
     def _afterAccountChange(self):
         for view in self.views[1:]:

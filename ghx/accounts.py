@@ -20,6 +20,7 @@ class AccountManager:
         self._backend = backend
         self._legacy = CredentialStore(CREDENTIAL_TARGET, backend=backend)
         self._discovered = False
+        self.foundOnComputer = []  # accounts this copy took from Credential Manager at this start (no list of its own)
 
     def _store(self, login):
         return CredentialStore(f"{CREDENTIAL_TARGET}/{login}", backend=self._backend)
@@ -51,14 +52,16 @@ class AccountManager:
             return []
         names = sorted(set(n for n in names if n and "/" not in n), key=str.lower)
         if names:
+            self.foundOnComputer = list(names)
             self._settings.set("accounts", names)
             if self._settings.get("activeAccount", "") not in names:
                 self._settings.set("activeAccount", names[0])
         return names
 
     def activeLogin(self):
+        names = self.accounts()  # first: finding saved sign-ins also sets the active account
         active = self._settings.get("activeAccount", "")
-        return active if active in self.accounts() else ""
+        return active if active in names else ""
 
     def setActive(self, login):
         if login not in self.accounts():

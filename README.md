@@ -16,6 +16,8 @@ Build the portable folder: `build_exe.bat` (makes `dist\GitHubExplorer`; keeps i
 Build the installer: `build_installer.cmd` (needs NSIS 3; makes `installer\output\GitHubExplorer-Setup-<version>.exe`; `nobuild` uses the existing dist folder).
 Tests: `run_tests.bat`. Translations: `python tools\translations.py --check`.
 
+Version number: it is written in one place only, line 3 of `ghx\__init__.py` (`VERSION = "2.9.1"`). Change it there before a release; the program's About text, the .exe file properties (`GitHubExplorer.spec`) and the installer's name and properties (`build_installer.cmd`) all read it from that line. To publish a release, push a tag with the same number and a `v` in front (for example `v2.9.1`): the Build workflow then makes the installer and attaches it to a new release. The workflow stops when the tag and the version number differ.
+
 ## Code signing policy
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by

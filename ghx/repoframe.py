@@ -5,7 +5,8 @@
 
 Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub,
 Commits on GitHub, Issues, Pull requests, Releases, Actions. Each view has its own menu;
-the Repository and Add-on Store menus work on the whole repository.
+the Repository and Add-on Store menus work on the whole repository. Since 2.12.0 the views are lists side by
+side (three to a row): Tab goes from list to list and then to the details, the menu follows the focused list.
 """
 
 import os
@@ -23,8 +24,9 @@ from . import githubData as data
 from . import releases as rel
 from . import remoteFiles as rf
 from . import repos as repoApi
+from . import website
 from .browser import SEPARATOR, Action, BrowserFrame, View, findOpen, openOnce, windowKey
-from .common import afterWork, copyAndSay, openInBrowser, runAsync, when
+from .common import afterWork, copyAndSay, openInBrowser, requireApi, runAsync, when
 from .forms import FormDialog, askText, choosePaths, confirm, pickOne, progressAnnouncer, showError, showInfo
 from .gitcli import (addAndCommit, commitDiff, commitLog, createBranch, getStatus, listBranches, listRemoteBranches,
                      listTags, localChanges, remoteRepo, updateRepository, workingDiff)
@@ -52,7 +54,10 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             views += self._localViews()
         if self.api:
             views += self._githubViews()
-        title = Path(path).name if path else f"{self.owner}/{self.repo}"
+        for view in views:
+            # 2.12.0: every view is a list of its own, side by side; Tab goes from list to list, then to the details
+            view.group = "repository"
+        title =Path(path).name if path else f"{self.owner}/{self.repo}"
         repoMenu = self._repositoryMenu()
         storeMenu = [
             Action(_("Submit an add-on release to the store..."), lambda x: self._storeRelease(flows.submitToStore),
@@ -105,6 +110,9 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             Action(_("Switch branch..."), lambda x: self._switchBranchDialog(), "Ctrl+B", needsItem=False, enabled=local),
             Action(_("New branch..."), lambda x: self._newBranch(), needsItem=False, enabled=local),
             SEPARATOR,
+            website.menu(self, lambda x: (self.owner, self.repo) if self.owner else None,
+                         lambda: self.api or requireApi(self), needsItem=False,
+                         localPathOf=(lambda x: self.path) if self.path else None),
             *self._localRepositoryActions(),
             Action(_("Open the folder in File Explorer"), lambda x: os.startfile(self.path), needsItem=False,
                    enabled=local),

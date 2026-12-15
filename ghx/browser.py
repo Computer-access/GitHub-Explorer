@@ -7,9 +7,13 @@ A window shows one list and a details box. Everything you can do is in the menu 
 - File, Edit and View menus, and the window's own menus;
 - one menu that belongs to the current view (Issue, Release, File and so on). The same
   items open with the Applications key on the list.
-There are no buttons to tab through: Tab moves only between the list and the details.
+There are no buttons to tab through: Tab moves only between the list and the details. Views of one group
+(View.group) are shown side by side as columns of lists (three to a row); then Tab goes through each list of
+the group and then to the details, and the menu follows the list that has the focus.
 Enter runs the view's main action, F5 refreshes, Ctrl+F filters the list.
 """
+
+from contextlib import contextmanager
 
 import ui
 import wx
@@ -118,7 +122,7 @@ class View:
     """One list of things: what to load, how to say each item, its details and its menu."""
 
     def __init__(self, title, menuTitle, loader, describe, detail=None, actions=(), onActivate=None,
-                 emptyText="", asyncDetail=False, moreLoader=None, statusText=None, autoLoad=True):
+                 emptyText="", asyncDetail=False, moreLoader=None, statusText=None, autoLoad=True, group=None):
         self.title = title
         self.menuTitle = menuTitle
         self.loader = loader
@@ -134,6 +138,11 @@ class View:
         self.items = []
         self.loaded = False
         self.selection = 0
+        self.group = group      # views of one group are shown together, each in its own list (a column)
+        self.shown = []         # the items in the list (after the filter)
+        self.filter = ""
+        self.loadSeq = 0
+        self.userMoved = False
 
 
 class BrowserFrame(PageMixin, wx.Frame):
@@ -154,20 +163,27 @@ class BrowserFrame(PageMixin, wx.Frame):
         self._extraMenus = list(extraMenus)
         self._helpMenu = list(helpMenu)
         self._exitLabel = exitLabel or _("&Close\tCtrl+W")
-        self._filter = ""
-        self._shown = []
-        self._loadSeq = 0
+        self._noView = View("", "", lambda: [], str)   # stands in before the first view is shown
+        self._columns = {}                             # view -> (label, list) of the views shown as columns
+        self._groupShown = None
+        self._background = False
         self._detailSeq = 0
         self._menuHandlers = {}
         self._viewMenuIds = []
 
-        panel = wx.Panel(self)
+        panel = self._panel = wx.Panel(self)
         sizer = wx.BoxSizer(wx.VERTICAL)
-        self._listLabel = wx.StaticText(panel, label="")
-        sizer.Add(self._listLabel, 0, wx.LEFT | wx.TOP, 8)
+        self._mainLabel = wx.StaticText(panel, label="")
+        sizer.Add(self._mainLabel, 0, wx.LEFT | wx.TOP, 8)
         # WANTS_CHARS: without it the panel takes Enter before the list sees it.
-        self._list = wx.ListBox(panel, style=wx.LB_SINGLE | wx.WANTS_CHARS)
-        sizer.Add(self._list, 3, wx.EXPAND | wx.ALL, 8)
+        self._mainList = wx.ListBox(panel, style=wx.LB_SINGLE | wx.WANTS_CHARS)
+        sizer.Add(self._mainList, 3, wx.EXPAND | wx.ALL, 8)
+        # the columns of a group of views: made before the details so that Tab reaches them first
+        self._groupPanel = wx.Panel(panel)
+        self._groupSizer = wx.GridSizer(0, 3, 4, 8)
+        self._groupPanel.SetSizer(self._groupSizer)
+        self._groupPanel.Hide()
+        sizer.Add(self._groupPanel, 3, wx.EXPAND | wx.ALL, 8)
         sizer.Add(wx.StaticText(panel, label=_("Details")), 0, wx.LEFT, 8)
         self._text = wx.TextCtrl(panel, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2)
         winfocus.fastRichText(self._text)
@@ -175,17 +191,182 @@ class BrowserFrame(PageMixin, wx.Frame):
         panel.SetSizer(sizer)
         self.CreateStatusBar()
 
-        self._list.Bind(wx.EVT_LISTBOX, self._onUserSelect)
-        self._list.Bind(wx.EVT_LISTBOX_DCLICK, lambda e: self.activate())
-        self._list.Bind(wx.EVT_KEY_DOWN, self._onListKey)
-        self._list.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
+        self._bindList(self._mainList)
         self.Bind(wx.EVT_MENU_OPEN, self._onMenuOpen)
         self.Bind(wx.EVT_CHAR_HOOK, self._onCharHook)
         self._buildMenus()
         self._pageReady()
         self.Bind(wx.EVT_CLOSE, self._onPageClose)
+        for view in views:
+            if view.group is not None:
+                self._makeColumn(view)
         if views:
             self.showView(0)
+
+    # ----- the list of the current view: the one list, or the view's column -----
+
+    @property
+    def _list(self):
+        column = self._columns.get(self.view)
+        return column[1] if column else self._mainList
+
+    @property
+    def _listLabel(self):
+        column = self._columns.get(self.view)
+        return column[0] if column else self._mainLabel
+
+    @property
+    def _shown(self):
+        return (self.view or self._noView).shown
+
+    @_shown.setter
+    def _shown(self, items):
+        (self.view or self._noView).shown = items
+
+    @property
+    def _filter(self):
+        return (self.view or self._noView).filter
+
+    @_filter.setter
+    def _filter(self, text):
+        (self.view or self._noView).filter = text
+
+    def _bindList(self, listBox):
+        listBox.Bind(wx.EVT_LISTBOX, self._onUserSelect)
+        listBox.Bind(wx.EVT_LISTBOX_DCLICK, lambda e: self.activate())
+        listBox.Bind(wx.EVT_KEY_DOWN, self._onListKey)
+        listBox.Bind(wx.EVT_CONTEXT_MENU, self._onContextMenu)
+
+    def _makeColumn(self, view):
+        """A list of its own for a view of a group, in the next free cell (three to a row)."""
+        box = wx.BoxSizer(wx.VERTICAL)
+        label = wx.StaticText(self._groupPanel, label=view.title)
+        listBox = wx.ListBox(self._groupPanel, style=wx.LB_SINGLE | wx.WANTS_CHARS)
+        box.Add(label, 0, wx.BOTTOM, 2)
+        box.Add(listBox, 1, wx.EXPAND)
+        self._groupSizer.Add(box, 1, wx.EXPAND)
+        self._bindList(listBox)
+        listBox.Bind(wx.EVT_SET_FOCUS, lambda e, v=view: (self._onColumnFocus(v), e.Skip()))
+        self._columns[view] = (label, listBox)
+        visible = view.group is not None and view.group == self._groupShown
+        label.Show(visible)
+        listBox.Show(visible)
+        return listBox
+
+    def addColumn(self, view):
+        """Add a view to a group while the window is open (for example one list per organization). It goes after
+        the other columns, also for Tab. The view is not in the View menu; Tab reaches it."""
+        if view in self._columns:
+            return self._columns[view][1]
+        listBox = self._makeColumn(view)
+        self._groupPanel.Layout()
+        self._panel.Layout()
+        return listBox
+
+    def orderColumns(self, views):
+        """Put the columns of these views in this order, on screen and for Tab (the others keep their place before
+        them)."""
+        cells = {}
+        for item in list(self._groupSizer.GetChildren()):
+            sizer = item.GetSizer()
+            for view, (label, listBox) in self._columns.items():
+                if sizer and listBox in [c.GetWindow() for c in sizer.GetChildren()]:
+                    cells[view] = sizer
+        wanted = [v for v in views if v in cells]
+        if [v for v in self._columns if v in wanted] == wanted:
+            return
+        for view in wanted:
+            self._groupSizer.Detach(cells[view])
+        previous = next((self._columns[v][1] for v in reversed(list(self._columns)) if v not in wanted), None)
+        for view in wanted:
+            self._groupSizer.Add(cells[view], 1, wx.EXPAND)
+            label, listBox = self._columns.pop(view)
+            self._columns[view] = (label, listBox)        # the dict keeps the order of the columns too
+            if previous is not None:
+                label.MoveAfterInTabOrder(previous)
+            listBox.MoveAfterInTabOrder(label)
+            previous = listBox
+        self._groupPanel.Layout()
+
+    def removeColumn(self, view):
+        column = self._columns.pop(view, None)
+        if column is None:
+            return
+        label, listBox = column
+        if self.view is view:
+            # the list with the focus goes: the first list of its group takes its place (menu, details, status)
+            hadFocus = self.FindFocus() is listBox
+            group = [v for v in self._columns if v.group == view.group]
+            if group:
+                self._onColumnFocus(group[0])
+            else:
+                self.showView(0)
+            if hadFocus:
+                wx.CallAfter(lambda: self._alive() and self._list.SetFocus())
+        for item in list(self._groupSizer.GetChildren()):
+            sizer = item.GetSizer()
+            if sizer and listBox in [c.GetWindow() for c in sizer.GetChildren()]:
+                self._groupSizer.Detach(sizer)
+                sizer.Clear(delete_windows=True)
+                break
+        self._groupPanel.Layout()
+
+    def _alive(self):
+        try:
+            return not self.IsBeingDeleted()
+        except RuntimeError:
+            return False
+
+    def columns(self, group=None):
+        """The views shown as columns (of one group)."""
+        return [v for v in self._columns if group is None or v.group == group]
+
+    def _showGroup(self, group):
+        self._groupShown = group
+        for view, (label, listBox) in self._columns.items():
+            visible = group is not None and view.group == group
+            label.Show(visible)
+            listBox.Show(visible)
+        self._groupPanel.Show(group is not None)
+        self._mainLabel.Show(group is None)
+        self._mainList.Show(group is None)
+        self._panel.Layout()
+
+    def _onColumnFocus(self, view):
+        """Tab into another column: the menu, details and status follow it."""
+        if view is self.view or view not in self._columns:
+            return
+        self.view = view
+        if view in self.views:
+            self.GetMenuBar().Check(self._viewMenuIds[self.views.index(view)], True)
+        self._rebuildViewMenu()
+        if not view.loaded and view.autoLoad and not getattr(view, "loading", False):
+            self.reload()
+        else:
+            self._showDetail()
+            self._setStatus()
+
+    @contextmanager
+    def _asView(self, view):
+        """Work on another view's column for a moment without touching the details or the status bar.
+        Gives True when view is the current one."""
+        if view is self.view:
+            yield True
+            return
+        real, quiet = self.view, self._background
+        self.view, self._background = view, True
+        try:
+            yield False
+        finally:
+            self.view, self._background = real, quiet
+
+    def setViewItems(self, view, items):
+        """Give a view new items made elsewhere (one download that fills several columns)."""
+        view.items, view.loaded = list(items or []), True
+        if view is self.view or (view in self._columns and view.group == self._groupShown):
+            with self._asView(view):
+                self._fill(keep=True)
+                self._setStatus()
 
     # ----- opening: every window is a page of one window (pages.py) -----
 
@@ -399,6 +580,11 @@ class BrowserFrame(PageMixin, wx.Frame):
         if event.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and not event.HasAnyModifiers():
             self.activate()
             return
+        if event.GetKeyCode() == wx.WXK_TAB and not (event.ControlDown() or event.AltDown()):
+            # WANTS_CHARS (needed for Enter) makes Windows give Tab to the list instead of moving on: move ourselves
+            flags = wx.NavigationKeyEvent.IsBackward if event.ShiftDown() else wx.NavigationKeyEvent.IsForward
+            event.GetEventObject().Navigate(flags)
+            return
         event.Skip()
 
     def _onCharHook(self, event):
@@ -420,7 +606,11 @@ class BrowserFrame(PageMixin, wx.Frame):
         event.Skip()
 
     def nextView(self, step=1):
-        index = (self.views.index(self.view) + step) % len(self.views) if self.view in self.views else 0
+        current = self.view
+        if current not in self.views and current is not None:
+            # a column added later (an organization): count from the first view of its group
+            current = next((v for v in self.views if v.group == current.group), None)
+        index = (self.views.index(current) + step) % len(self.views) if current in self.views else 0
         self.showView(index, focus=True)
         ui.message(self.view.title)
 
@@ -438,11 +628,32 @@ class BrowserFrame(PageMixin, wx.Frame):
     # ----- views and items -----
 
     def showView(self, index, focus=False):
-        if self.view is not None:
+        if self.view is not None and self.view not in self._columns:
             self.view.selection = self._list.GetSelection()
         self.view = self.views[index]
         self.GetMenuBar().Check(self._viewMenuIds[index], True)
         self._rebuildViewMenu()
+        if self.view.group is not None:
+            # a group: every column keeps its items, selection and filter; the ones not loaded load now
+            self._showGroup(self.view.group)
+            for view in self.columns(self.view.group):
+                if view is not self.view and not view.loaded and view.autoLoad \
+                        and not getattr(view, "loading", False):
+                    self.reload(view=view)
+            if self.view.loaded:
+                self._showDetail()
+                self._setStatus()
+            elif self.view.autoLoad:
+                if not getattr(self.view, "loading", False):
+                    self.reload()
+            else:
+                self._fill()
+                self._setStatus()
+            if focus:
+                self._list.SetFocus()
+            return
+        if self._groupShown is not None:
+            self._showGroup(None)
         self._filter = ""
         if self.view.loaded:
             self._fill(self.view.selection)
@@ -471,65 +682,78 @@ class BrowserFrame(PageMixin, wx.Frame):
 
     def _onUserSelect(self, event):
         # only the user's own moves come here (wx sends no event for SetSelection by the program)
-        self._userMoved = True
+        if self.view is not None:
+            self.view.userMoved = True
         self._showDetail()
 
-    def reload(self, announce=False, select=None):
-        view = self.view
-        self._loadSeq += 1
-        seq = self._loadSeq
+    def reload(self, announce=False, select=None, view=None):
+        """Load the items of a view (the current one, or another column of the group shown)."""
+        view = view or self.view
+        view.loadSeq += 1
+        seq = view.loadSeq
+        view.loading = True
         # The item selected when loading starts is selected again when the list is filled, unless the user moves
         # meanwhile: after Send changes the selection once jumped to the first line while the list was loading.
         # After an action (Sync, Send, Publish...) the item it was done on is selected again (select=item):
         # on 2026-12-14 the selection still moved to another repository after a Sync that sent commits.
-        current = self.selectedItem()
-        startKey = _itemKey(select) if select is not None else (_itemKey(current) if current is not None else None)
-        pending = getattr(view, "pendingSelect", None)
-        if select is None and pending is not None:
-            startKey = pending
-        view.pendingSelect = None
-        self._userMoved = False
-        self._listLabel.SetLabel(f"{view.title}: " + _("loading..."))
-        self.SetStatusText(_("Loading..."))
+        with self._asView(view) as current:
+            selected = self.selectedItem()
+            startKey = _itemKey(select) if select is not None else (_itemKey(selected) if selected is not None
+                                                                     else None)
+            pending = getattr(view, "pendingSelect", None)
+            if select is None and pending is not None:
+                startKey = pending
+            view.pendingSelect = None
+            view.userMoved = False
+            self._listLabel.SetLabel(f"{view.title}: " + _("loading..."))
+            if current:
+                self.SetStatusText(_("Loading..."))
 
         def done(items, error):
-            if seq != self._loadSeq or view is not self.view:
+            if seq != view.loadSeq:
+                return
+            view.loading = False
+            shownAsColumn = view in self._columns and view.group == self._groupShown
+            if view is not self.view and not shownAsColumn:
                 view.loaded = False
                 return
-            if error:
-                view.items, view.loaded = [], False
-                self._fill()
-                self._listLabel.SetLabel(f"{view.title}: {error}")
-                self.SetStatusText(error)
-                from .forms import offerSignIn
-                if not offerSignIn(self, error) and self._isSeen():
-                    ui.message(error)  # a page that is not shown stays quiet; its list says what went wrong
-                return
-            view.items, view.loaded = list(items or []), True
-            userMoved = getattr(self, "_userMoved", False)
-            self._fill(keep=True, prefer=None if userMoved else startKey)
-            if not userMoved and startKey is not None:
-                chosen = self.selectedItem()
-                if chosen is not None and _itemKey(chosen) != startKey \
-                        and any(_itemKey(item) == startKey for item in self._shown):
-                    from .common import logError
-                    logError(f"Selection moved after a reload in {view.title}: wanted {startKey}, "
-                             f"got {_itemKey(chosen)}")
-                    self._selectKey(startKey)
-            self._setStatus()
-            firstTime = not getattr(view, "spoken", False)
-            view.spoken = True
-            if announce or (firstTime and self.IsActive()):
-                # A list that fills in after a download is otherwise silent.
-                ui.message(self.GetStatusBar().GetStatusText())
+            with self._asView(view) as current:
+                if error:
+                    view.items, view.loaded = [], False
+                    self._fill()
+                    self._listLabel.SetLabel(f"{view.title}: {error}")
+                    if current:
+                        self.SetStatusText(error)
+                        from .forms import offerSignIn
+                        if not offerSignIn(self, error) and self._isSeen():
+                            ui.message(error)  # a page that is not shown stays quiet; its list says what went wrong
+                    return
+                view.items, view.loaded = list(items or []), True
+                userMoved = view.userMoved
+                self._fill(keep=True, prefer=None if userMoved else startKey)
+                if not userMoved and startKey is not None:
+                    chosen = self.selectedItem()
+                    if chosen is not None and _itemKey(chosen) != startKey \
+                            and any(_itemKey(item) == startKey for item in self._shown):
+                        from .common import logError
+                        logError(f"Selection moved after a reload in {view.title}: wanted {startKey}, "
+                                 f"got {_itemKey(chosen)}")
+                        self._selectKey(startKey)
+                self._setStatus()
+                if current:
+                    firstTime = not getattr(view, "spoken", False)
+                    view.spoken = True
+                    if announce or (firstTime and self.IsActive()):
+                        # A list that fills in after a download is otherwise silent.
+                        ui.message(self.GetStatusBar().GetStatusText())
         runAsync(self, view.loader, done)
 
     def reloadView(self, view, select=None):
         """Mark another view out of date (it reloads when shown) or reload it now if it is shown.
         select: the item an action was done on; it is selected again after the reload."""
         view.loaded = False
-        if view is self.view:
-            self.reload(select=select)
+        if view is self.view or (view in self._columns and view.group == self._groupShown):
+            self.reload(select=select, view=view)
         elif select is not None:
             view.pendingSelect = _itemKey(select)
 
@@ -608,9 +832,12 @@ class BrowserFrame(PageMixin, wx.Frame):
         if self._filter:
             text += " " + _("(filter {words}: {count} shown)").format(words=self._filter, count=len(self._shown))
         self._listLabel.SetLabel(f"{view.title}: {text}")
-        self.SetStatusText(text)
+        if not self._background:
+            self.SetStatusText(text)
 
     def _showDetail(self):
+        if self._background:
+            return                  # another column: the details belong to the list with the focus
         item = self.selectedItem()
         self._detailSeq += 1
         if item is None:
@@ -627,7 +854,7 @@ class BrowserFrame(PageMixin, wx.Frame):
         view = self.view
 
         def done(text, error):
-            if seq == self._detailSeq:
+            if seq == self._detailSeq and view is self.view:
                 self._text.SetValue(text if text is not None else (error or ""))
         runAsync(self, lambda: view.detail(item), done)
 

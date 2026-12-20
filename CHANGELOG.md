@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.12.0 - 2026-12-15
+* The repository window shows its views side by side too, as lists three to a row: Changes, Commits,
+  Branches and tags, Files, and the GitHub views (About, Files on GitHub, Commits on GitHub, Issues,
+  Pull requests, Releases, Actions, Notifications). Tab goes from list to list and then to the details;
+  Shift+Tab goes back. The menu and the details follow the list that has the focus. Ctrl+Page Down,
+  Ctrl+Page Up and Ctrl+1 to Ctrl+0 still work.
+
+## 2.11.0 - 2026-12-14
+* Tab now really goes from list to list on the first page. In 2.10.0 the Tab key stayed in the list
+  (only the tests moved on); the lists now pass Tab and Shift+Tab on themselves, in every window.
+* New Website menu (in the Repository menu of every repository list and of the repository window):
+  * Preview on this computer: opens the built website of a local repository in the browser. It is
+    served from this computer only (127.0.0.1). The folder is the repository folder when it has
+    index.html, else _site, site, dist, build, public, docs, out or www; you choose when there are several.
+    Build the website first with its own tool. Stop the previews stops them (closing the program does too).
+  * Publish with GitHub Pages: turn the website on, from a branch and folder (/ or /docs) or from a
+    GitHub Actions workflow; change it later, or turn it off.
+  * Website status, Open the website, Copy the website address, Build the website again.
+
+## 2.10.0 - 2026-12-14
+* The first page shows the repositories as columns of lists, three to a row: local repositories, your
+  account's own GitHub repositories, one list for each organization, and one for other people's
+  repositories shared with you. Tab goes from list to list and then to the details; Shift+Tab goes back.
+* The menu, the details and the status bar follow the list that has the focus. Each list keeps its own
+  selection and filter. F5 in any GitHub list downloads them all again.
+* Ctrl+1 goes to the local list, Ctrl+2 to your account's list.
+
+## 2.9.2 - 2026-12-14
+* After Sync, Send changes, Publish and the other actions on a local repository, the list selects the
+  repository the action was done on again. Before, the selection sometimes moved to another repository,
+  and the next command went to the wrong one. If it still moves, the error log says so.
+* Sync and Send changes in a repository that is not on GitHub yet no longer show git's English error
+  ("'origin' does not appear to be a git repository"); they offer Publish to GitHub instead.
+
+## 2.9.1 - 2026-12-13
+* At start the program says which saved sign-in it uses.
+* The version number is kept in one place only (ghx\__init__.py).
+
 ## 2.9.0 - 2026-12-12
 * Freeze fix: a window that is not shown stays quiet about load errors.
 * Browser-like page switching, and shortcuts for most commands.

@@ -4294,3 +4294,159 @@ msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಬ
 
 msgid "Signed in as {name}, with the sign-in saved on this computer."
 msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸೈನ್ ಇನ್‌ನಿಂದ {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ."
+
+msgid "This repository is not on GitHub yet. Publish it to GitHub now?"
+msgstr "ಈ repository ಇನ್ನೂ GitHub ನಲ್ಲಿಲ್ಲ. ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"
+
+msgid "Organization {name}"
+msgstr "ಸಂಸ್ಥೆ {name}"
+
+msgid "Shared with me"
+msgstr "ನನ್ನೊಂದಿಗೆ ಹಂಚಿಕೊಂಡವು"
+
+msgid "&Website"
+msgstr "Website (&W)"
+
+msgid "&Folder"
+msgstr "ಫೋಲ್ಡರ್ (&F)"
+
+msgid "&Publish from"
+msgstr "ಎಲ್ಲಿಂದ ಪ್ರಕಟಿಸಬೇಕು (&P)"
+
+msgid "/ (the whole repository)"
+msgstr "/ (ಇಡೀ repository)"
+
+msgid "/docs"
+msgstr "/docs"
+
+msgid "A GitHub Actions workflow (the site is built)"
+msgstr "GitHub Actions workflow (ಸೈಟ್ build ಆಗುತ್ತದೆ)"
+
+msgid "A branch and folder (the files as they are)"
+msgstr "ಒಂದು branch ಮತ್ತು ಫೋಲ್ಡರ್ (ಫೈಲ್‌ಗಳು ಇದ್ದ ಹಾಗೆಯೇ)"
+
+msgid "A new build was asked for. The website changes in a minute or two."
+msgstr "ಹೊಸ build ಕೇಳಲಾಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
+
+msgid "Address: {url}"
+msgstr "ವಿಳಾಸ: {url}"
+
+msgid "Build error: {message}"
+msgstr "Build ದೋಷ: {message}"
+
+msgid "Build the website again"
+msgstr "Website ಅನ್ನು ಮತ್ತೆ build ಮಾಡು"
+
+msgid "Built by a GitHub Actions workflow (see the Actions view of the repository)."
+msgstr "GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ (repository ಯ Actions ವಿಭಾಗ ನೋಡಿ)."
+
+msgid "Choose a branch."
+msgstr "ಒಂದು branch ಆರಿಸಿ."
+
+msgid "Copy the website address"
+msgstr "Website ವಿಳಾಸವನ್ನು copy ಮಾಡು"
+
+msgid "GitHub Pages is off for this repository."
+msgstr "ಈ repository ಗೆ GitHub Pages ಆಫ್ ಆಗಿದೆ."
+
+msgid "GitHub Pages is on. Add a workflow that builds and deploys the site; then it will be at {url}"
+msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಸೈಟ್ ಅನ್ನು build ಮತ್ತು deploy ಮಾಡುವ workflow ಸೇರಿಸಿ; ಆಮೇಲೆ ಅದು ಇಲ್ಲಿರುತ್ತದೆ: {url}"
+
+msgid "GitHub Pages is on. In a minute or two the website will be at {url}"
+msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಇಲ್ಲಿರುತ್ತದೆ: {url}"
+
+msgid "HTTPS: not enforced"
+msgstr "HTTPS: ಕಡ್ಡಾಯವಿಲ್ಲ"
+
+msgid "HTTPS: on"
+msgstr "HTTPS: ಆನ್"
+
+msgid "Last build: {status}, {when}"
+msgstr "ಕೊನೆಯ build: {status}, {when}"
+
+msgid "No built website (index.html) was found in the repository folder or in {folders}. Build the website first, or choose its folder."
+msgstr "Repository ಫೋಲ್ಡರ್‌ನಲ್ಲಾಗಲಿ {folders} ಗಳಲ್ಲಾಗಲಿ build ಮಾಡಿದ website (index.html) ಸಿಗಲಿಲ್ಲ. ಮೊದಲು website ಅನ್ನು build ಮಾಡಿ, ಅಥವಾ ಅದರ ಫೋಲ್ಡರ್ ಆರಿಸಿ."
+
+msgid "No preview is running."
+msgstr "ಯಾವ preview ಕೂಡ ನಡೆಯುತ್ತಿಲ್ಲ."
+
+msgid "Only people with access to the repository can see it."
+msgstr "Repository ಗೆ ಪ್ರವೇಶ ಇರುವವರು ಮಾತ್ರ ಇದನ್ನು ನೋಡಬಹುದು."
+
+msgid "Open the website"
+msgstr "Website ತೆರೆ"
+
+msgid "Own domain: {name}"
+msgstr "ಸ್ವಂತ domain: {name}"
+
+msgid "Preview on this computer"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ preview"
+
+msgid "Preview opened in the browser."
+msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು."
+
+msgid "Previews stopped."
+msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು."
+
+msgid "Publish as a website (GitHub Pages)"
+msgstr "Website ಆಗಿ ಪ್ರಕಟಿಸು (GitHub Pages)"
+
+msgid "Publish with GitHub Pages..."
+msgstr "GitHub Pages ಮೂಲಕ ಪ್ರಕಟಿಸು..."
+
+msgid "Published from branch {branch}, folder {folder}"
+msgstr "{branch} branch ನ {folder} ಫೋಲ್ಡರ್‌ನಿಂದ ಪ್ರಕಟವಾಗಿದೆ"
+
+msgid "Status: {status}"
+msgstr "ಸ್ಥಿತಿ: {status}"
+
+msgid "Stop the previews"
+msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸು"
+
+msgid "The preview could not start: {err}"
+msgstr "Preview ಶುರುವಾಗಲಿಲ್ಲ: {err}"
+
+msgid "The repository folder"
+msgstr "Repository ಫೋಲ್ಡರ್"
+
+msgid "The website is turned off."
+msgstr "Website ಆಫ್ ಆಯಿತು."
+
+msgid "This folder has no web pages (.html files)."
+msgstr "ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ web ಪುಟಗಳಿಲ್ಲ (.html ಫೈಲ್‌ಗಳು)."
+
+msgid "This website is built by a GitHub Actions workflow: run the workflow again in the Actions view."
+msgstr "ಈ website GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ: Actions ವಿಭಾಗದಲ್ಲಿ workflow ಅನ್ನು ಮತ್ತೆ ಓಡಿಸಿ."
+
+msgid "Turn off the website of {repo}? Its address stops working."
+msgstr "{repo} ಯ website ಆಫ್ ಮಾಡಲೇ? ಅದರ ವಿಳಾಸ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ."
+
+msgid "Turn the website &off"
+msgstr "Website ಆಫ್ ಮಾಡು (&O)"
+
+msgid "Website of {repo}"
+msgstr "{repo} ಯ website"
+
+msgid "Website settings (GitHub Pages)"
+msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು (GitHub Pages)"
+
+msgid "Website settings saved. The website changes in a minute or two."
+msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
+
+msgid "Website status"
+msgstr "Website ಸ್ಥಿತಿ"
+
+msgid "Which folder holds the website?"
+msgstr "Website ಯಾವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿದೆ?"
+
+msgid "being built"
+msgstr "build ಆಗುತ್ತಿದೆ"
+
+msgid "published"
+msgstr "ಪ್ರಕಟವಾಗಿದೆ"
+
+msgid "the build failed"
+msgstr "build ವಿಫಲವಾಯಿತು"
+
+msgid "waiting to be built"
+msgstr "build ಗಾಗಿ ಕಾಯುತ್ತಿದೆ"

@@ -1,6 +1,6 @@
 # GitHub Explorer ಬಳಕೆದಾರ ಕೈಪಿಡಿ
 
-GitHub Explorer ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಮೂಲಕ Git ಮತ್ತು GitHub ಬಳಸಲು ಒಂದು ಪೋರ್ಟೇಬಲ್ ಪ್ರೋಗ್ರಾಂ. ಮಾಡಬಹುದಾದ ಎಲ್ಲವೂ ಮೆನುಗಳಲ್ಲಿವೆ. Tab ಮೂಲಕ ಹುಡುಕಬೇಕಾದ ಬಟನ್‌ಗಳಿಲ್ಲ: ಪ್ರತಿ ವಿಂಡೋದಲ್ಲೂ Tab ಪಟ್ಟಿ ಮತ್ತು ವಿವರಗಳ ನಡುವೆ ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ.
+GitHub Explorer ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಮೂಲಕ Git ಮತ್ತು GitHub ಬಳಸಲು ಒಂದು ಪೋರ್ಟೇಬಲ್ ಪ್ರೋಗ್ರಾಂ. ಮಾಡಬಹುದಾದ ಎಲ್ಲವೂ ಮೆನುಗಳಲ್ಲಿವೆ. Tab ಮೂಲಕ ಹುಡುಕಬೇಕಾದ ಬಟನ್‌ಗಳಿಲ್ಲ: ಪ್ರತಿ ವಿಂಡೋದಲ್ಲೂ Tab ಪಟ್ಟಿ ಮತ್ತು ವಿವರಗಳ ನಡುವೆ ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ. ಮುಖ್ಯ ವಿಂಡೋದ ಮೊದಲ ಪುಟದಲ್ಲಿ ಮಾತ್ರ ಹೆಚ್ಚು ಪಟ್ಟಿಗಳಿವೆ: ಕೆಳಗಿನ "ಅಕ್ಕಪಕ್ಕದ repository ಪಟ್ಟಿಗಳು" ನೋಡಿ.
 
 ## ಪ್ರತಿ ವಿಂಡೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ
 
@@ -85,6 +85,8 @@ GitHub Explorer ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಮೂಲಕ Git ಮತ
 
 ## ಮುಖ್ಯ ವಿಂಡೋ
 
+ಅಕ್ಕಪಕ್ಕದ repository ಪಟ್ಟಿಗಳು: ಮೊದಲ ಪುಟದಲ್ಲಿ repository ಗಳು ಕಾಲಮ್‌ಗಳಲ್ಲಿ ಪಟ್ಟಿಗಳಾಗಿ ಇವೆ, ಒಂದು ಸಾಲಿನಲ್ಲಿ ಮೂರು. Tab ಈ ಕ್ರಮದಲ್ಲಿ ಹೋಗುತ್ತದೆ: ಸ್ಥಳೀಯ repository ಗಳು, ನನ್ನ GitHub repository ಗಳು (ನಿಮ್ಮ ಖಾತೆಯವು ಮಾತ್ರ), ನೀವಿರುವ ಪ್ರತಿ ಸಂಸ್ಥೆಗೆ ಒಂದು ಪಟ್ಟಿ ("ಸಂಸ್ಥೆ" ಮತ್ತು ಅದರ ಹೆಸರು, ಅಕಾರಾದಿ ಕ್ರಮದಲ್ಲಿ), ನನ್ನೊಂದಿಗೆ ಹಂಚಿಕೊಂಡವು (ನೀವು collaborator ಆಗಿರುವ ಬೇರೆಯವರ repository ಗಳು; ಇದ್ದರೆ ಮಾತ್ರ), ಕೊನೆಗೆ ವಿವರಗಳು. Shift+Tab ಹಿಂದಕ್ಕೆ. ಮೆನು, ವಿವರಗಳು ಮತ್ತು status bar focus ಇರುವ ಪಟ್ಟಿಯವು; ಪ್ರತಿ ಪಟ್ಟಿಗೂ ತನ್ನದೇ ಆಯ್ಕೆ ಮತ್ತು ಫಿಲ್ಟರ್. ಯಾವುದೇ GitHub ಪಟ್ಟಿಯಲ್ಲಿ F5 ಎಲ್ಲವನ್ನೂ ಮತ್ತೆ ತರುತ್ತದೆ. ಸಂಸ್ಥೆಗಳ ಪಟ್ಟಿಗಳು ನೋಟ ಮೆನುವಿನಲ್ಲಿಲ್ಲ; Tab ಮೂಲಕ ಸಿಗುತ್ತವೆ.
+
 ನೋಟಗಳು: ಸ್ಥಳೀಯ repository ಗಳು (Ctrl+1), ನನ್ನ GitHub repository ಗಳು (Ctrl+2), ಅಧಿಸೂಚನೆಗಳು (Ctrl+3), ನನ್ನ ಕೆಲಸ (Ctrl+4), ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು (Ctrl+5), Gist ಗಳು (Ctrl+6), ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು (Ctrl+7), ಆಡ್‌ಆನ್ ಸ್ಟೋರ್ ಸಲ್ಲಿಕೆಗಳು (Ctrl+8), ಸಂಸ್ಥೆಗಳು (Ctrl+9).
 
 * ಕಡತ: ಸ್ಥಳೀಯ repository ಸೇರಿಸಿ (Ctrl+O), ಫೋಲ್ಡರ್ ಸ್ಕ್ಯಾನ್, clone (Ctrl+Shift+O), GitHub ನಲ್ಲಿ ಹೊಸ repository (Ctrl+Shift+N), ಲಿಂಕ್ ಅಥವಾ repository ತೆರೆಯಿರಿ (Ctrl+L), GitHub ನಲ್ಲಿ ಹುಡುಕಿ (Ctrl+E).
@@ -97,7 +99,7 @@ GitHub Explorer ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಮೂಲಕ Git ಮತ
 
 ## Repository ವಿಂಡೋ
 
-ಸ್ಥಳೀಯ ನೋಟಗಳು: ಬದಲಾವಣೆಗಳು, Commit ಗಳು, Branch ಮತ್ತು tag ಗಳು, ಕಡತಗಳು. GitHub ನೋಟಗಳು: ಬಗ್ಗೆ, GitHub ನಲ್ಲಿರುವ ಕಡತಗಳು, GitHub ನಲ್ಲಿರುವ commit ಗಳು, Issue ಗಳು, Pull request ಗಳು, Release ಗಳು, Actions, ಅಧಿಸೂಚನೆಗಳು. ಒಂದು repository ಯ ಎಲ್ಲವೂ ಇದೇ ಒಂದು ವಿಂಡೋದಲ್ಲಿದೆ: ನೋಟಗಳ ನಡುವೆ Ctrl+Page Down ಮತ್ತು Ctrl+Page Up, ಅಥವಾ Ctrl+1 ರಿಂದ Ctrl+0.
+ಸ್ಥಳೀಯ ನೋಟಗಳು: ಬದಲಾವಣೆಗಳು, Commit ಗಳು, Branch ಮತ್ತು tag ಗಳು, ಕಡತಗಳು. GitHub ನೋಟಗಳು: ಬಗ್ಗೆ, GitHub ನಲ್ಲಿರುವ ಕಡತಗಳು, GitHub ನಲ್ಲಿರುವ commit ಗಳು, Issue ಗಳು, Pull request ಗಳು, Release ಗಳು, Actions, ಅಧಿಸೂಚನೆಗಳು. ಒಂದು repository ಯ ಎಲ್ಲವೂ ಇದೇ ಒಂದು ವಿಂಡೋದಲ್ಲಿದೆ. ನೋಟಗಳು ಅಕ್ಕಪಕ್ಕದ ಪಟ್ಟಿಗಳು, ಒಂದು ಸಾಲಿಗೆ ಮೂರು: Tab ಒಂದು ಪಟ್ಟಿಯಿಂದ ಇನ್ನೊಂದಕ್ಕೆ, ಕೊನೆಗೆ ವಿವರಗಳಿಗೆ ಹೋಗುತ್ತದೆ; Shift+Tab ಹಿಂದಕ್ಕೆ. ಮೆನು ಮತ್ತು ವಿವರಗಳು ಫೋಕಸ್ ಇರುವ ಪಟ್ಟಿಗೆ ಸೇರಿದವು. Ctrl+Page Down ಮತ್ತು Ctrl+Page Up, ಅಥವಾ Ctrl+1 ರಿಂದ Ctrl+0 ಕೂಡ ಒಂದು ನೋಟಕ್ಕೆ ಹೋಗುತ್ತವೆ.
 
 * ಅಧಿಸೂಚನೆಗಳು: ಈ repository ಯ ಓದದ ಅಧಿಸೂಚನೆಗಳು ಮಾತ್ರ. Enter issue ಅಥವಾ pull request ತೆರೆಯುತ್ತದೆ; ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಿ (Ctrl+Shift+R), ಈ repository ಯ ಎಲ್ಲವನ್ನೂ ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಿ, ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.
 
@@ -111,6 +113,18 @@ GitHub Explorer ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಮೂಲಕ Git ಮತ
 * Release ಗಳು: ಹೊಸದು (Ctrl+N, ಕಡತಗಳೊಂದಿಗೆ), ಸಂಪಾದಿಸಿ (Ctrl+E), ಅಳಿಸಿ (Del), ಕಡತ ಲಗತ್ತಿಸಿ, ಡೌನ್‌ಲೋಡ್, ಡೌನ್‌ಲೋಡ್ ಲಿಂಕ್ ನಕಲು, NVDA ಆಡ್‌ಆನ್ ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ (Ctrl+Shift+S), ಆಡ್‌ಆನ್ ಅನ್ನು NVDA ಯಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.
 * Actions: run ತೆರೆಯಿರಿ (job, step, log), ವಿಫಲವಾದ job ಮತ್ತೆ ನಡೆಸಿ (Ctrl+Shift+R), ರದ್ದುಮಾಡಿ, workflow ನಡೆಸಿ (Ctrl+N), ಫಿಲ್ಟರ್.
 * ಆಡ್‌ಆನ್ ಸ್ಟೋರ್ ಮೆನು: ಈ repository ಯ ಒಂದು release ನಿಂದ ಸಲ್ಲಿಸಿ ಅಥವಾ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.
+
+## Website: preview ಮತ್ತು GitHub Pages
+
+Repository ಪಟ್ಟಿಗಳ ಮತ್ತು repository ವಿಂಡೋದ Repository ಮೆನುವಿನಲ್ಲಿ Website ಎಂಬ ಉಪಮೆನು ಇದೆ.
+
+* ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ preview (ಸ್ಥಳೀಯ repository ಗಳಿಗೆ ಮಾತ್ರ): build ಮಾಡಿದ website ಅನ್ನು browser ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. GitHub Explorer ಮೊದಲು repository ಫೋಲ್ಡರ್‌ನಲ್ಲಿ index.html ಹುಡುಕುತ್ತದೆ, ಆಮೇಲೆ _site, site, dist, build, public, docs, out ಮತ್ತು www ಗಳಲ್ಲಿ. ಹಲವು ಸಿಕ್ಕರೆ ನೀವು ಆರಿಸುತ್ತೀರಿ; ಯಾವುದೂ ಸಿಗದಿದ್ದರೆ ಫೋಲ್ಡರ್ ಅನ್ನು ನೀವೇ ಆರಿಸಬಹುದು. GitHub Explorer website ಅನ್ನು build ಮಾಡುವುದಿಲ್ಲ: ಮೊದಲು ಅದರದೇ tool ನಿಂದ build ಮಾಡಿ (ಉದಾ: Jekyll, MkDocs, npm run build). Preview ಈ ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ಮಾತ್ರ (127.0.0.1) ಸಿಗುತ್ತದೆ; ಹೊಸ build ನಂತರ browser ನಲ್ಲಿ ಪುಟವನ್ನು refresh (F5) ಮಾಡಿ. "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸು" ಅವುಗಳನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ; GitHub Explorer ಮುಚ್ಚಿದಾಗಲೂ ನಿಲ್ಲುತ್ತವೆ.
+* GitHub Pages ಮೂಲಕ ಪ್ರಕಟಿಸು: repository ಯನ್ನು https://ಹೆಸರು.github.io/repository/ ಎಂಥ ವಿಳಾಸದ website ಆಗಿ ಮಾಡುತ್ತದೆ. ಎಲ್ಲಿಂದ ಎಂದು ಆರಿಸಿ: ಒಂದು branch ಮತ್ತು ಫೋಲ್ಡರ್ (ಇಡೀ repository ಗೆ /, ಅಥವಾ /docs; ಫೈಲ್‌ಗಳು ಇದ್ದ ಹಾಗೆಯೇ ಪ್ರಕಟವಾಗುತ್ತವೆ), ಅಥವಾ GitHub Actions workflow (workflow ಸೈಟ್ ಅನ್ನು build ಮಾಡುತ್ತದೆ; ಆ workflow ಅನ್ನು ನೀವು repository ಗೆ ಸೇರಿಸಬೇಕು). ಮತ್ತೆ ತೆರೆದರೆ ಅದೇ dialog ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸಬಹುದು ಅಥವಾ website ಆಫ್ ಮಾಡಬಹುದು.
+* Website ಸ್ಥಿತಿ: ವಿಳಾಸ, ಪ್ರಕಟವಾಗಿದೆಯೇ, build ಆಗುತ್ತಿದೆಯೇ ಅಥವಾ ವಿಫಲವಾಯಿತೇ, ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ, HTTPS, ಮತ್ತು ಕೊನೆಯ build ಹಾಗೂ ಅದರ ದೋಷ.
+* Website ತೆರೆ, website ವಿಳಾಸವನ್ನು copy ಮಾಡು.
+* Website ಅನ್ನು ಮತ್ತೆ build ಮಾಡು: branch ಅನ್ನು ಮತ್ತೆ ಪ್ರಕಟಿಸಲು GitHub ಗೆ ಕೇಳುತ್ತದೆ (workflow ಸೈಟ್ ಆದರೆ Actions ವಿಭಾಗದಲ್ಲಿ workflow ಅನ್ನು ಮತ್ತೆ ಓಡಿಸಿ).
+
+Private repository ಗೆ website ಬೇಕಾದರೆ GitHub ನ ಪಾವತಿ plan ಬೇಕು; ಇಲ್ಲದಿದ್ದರೆ GitHub ಅದನ್ನು ತಿಳಿಸುತ್ತದೆ.
 
 ## ಸಂಸ್ಥೆಗಳು (Organizations)
 

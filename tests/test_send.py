@@ -96,6 +96,16 @@ check(gc.initRepository(GIT, fresh) and not gc.initRepository(GIT, fresh), "fold
 gc.setIdentity(GIT, fresh, "Test Person", "1+test@users.noreply.github.com")
 check(gc.identity(GIT, fresh) == ("Test Person", "1+test@users.noreply.github.com"), "commit identity set")
 check(not gc.hasCommits(GIT, fresh), "a new repository has no commits")
+# 2.9.2: Sync or Send in a repository with no remote offers Publish instead of git's "'origin' does not appear..."
+from ghx import appstate as _appstate, flows as _flows  # noqa: E402
+_appstate.gitExe = GIT
+_asked = []
+_savedFlows = (_flows.confirm, _flows.publish)
+_flows.confirm = lambda parent, text: _asked.append(text) or True
+_flows.publish = lambda parent, path, onDone=None: _asked.append(("publish", str(path)))
+check(_flows.offerPublishWhenNotOnGitHub(None, fresh) and _asked[-1] == ("publish", str(fresh))
+      and "not on GitHub yet" in _asked[0], "no remote: Publish is offered")
+_flows.confirm, _flows.publish = _savedFlows
 try:
     gc.setOrigin(GIT, fresh, "https://example.com/x.git")
     raise AssertionError("non-GitHub origin")
@@ -103,6 +113,7 @@ except gc.GitError:
     print("ok: only github.com origins")
 gc.setOrigin(GIT, fresh, "https://github.com/me/fresh.git")
 check(gc.remoteRepo(GIT, fresh) == ("me", "fresh"), "origin set")
+check(not _flows.offerPublishWhenNotOnGitHub(None, fresh), "with a remote, Sync goes on as before")
 
 # 9. sign-in helpers: the token and the Client ID are recognised in copied text
 from ghx import auth  # noqa: E402

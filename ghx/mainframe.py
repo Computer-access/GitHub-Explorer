@@ -24,6 +24,7 @@ from . import githubData as data
 from . import orgs as orgApi
 from . import repos as repoApi
 from . import users
+from . import website
 from .auth import DEVICE_PAGE_URL, OAUTH_APP_SETUP_URL, AuthError
 from .browser import SEPARATOR, Action, BrowserFrame, View
 from .common import afterWork, clipboardText, copyAndSay, openInBrowser, requireApi, runAsync, when
@@ -127,19 +128,20 @@ class MainFrame(BrowserFrame):
             onActivate=lambda r: self._openLocal(r),
             actions=[
                 Action(_("Send changes to GitHub..."), lambda r: flows.sendChanges(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+U"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+U"),
                 Action(_("Get changes from GitHub"), self._update, "Ctrl+U"),
                 Action(_("Sync with GitHub (get and send)"), lambda r: flows.syncRepository(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+Y"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+Y"),
                 Action(_("Publish to GitHub..."), lambda r: flows.publish(
-                    self, r["path"], lambda: self.reloadView(self.localView))),
+                    self, r["path"], lambda: self.reloadView(self.localView, r))),
                 Action(_("Send changes to the owner (pull request)..."), lambda r: flows.contribute(
-                    self, r["path"], lambda: self.reloadView(self.localView)), "Ctrl+Shift+G"),
+                    self, r["path"], lambda: self.reloadView(self.localView, r)), "Ctrl+Shift+G"),
                 Action(_("Get the original repository's new changes (update my fork)"),
                        lambda r: flows.updateFromOriginal(self, path=r["path"],
-                                                          onDone=lambda: self.reloadView(self.localView))),
+                                                          onDone=lambda: self.reloadView(self.localView, r))),
                 Action(_("Commit all changes (without sending)..."), self._commitAll, "Ctrl+K"),
                 (_("Open at"), self._openAtMenu(local=True)),
+                website.menu(self, self._localSlug, lambda: requireApi(self), localPathOf=lambda r: r["path"]),
                 SEPARATOR,
                 Action(_("New release..."), lambda r: self._onGitHub(r, lambda api, o, n: flows.newRelease(
                     self, api, o, n, lambda: None))),
@@ -156,12 +158,13 @@ class MainFrame(BrowserFrame):
                 Action(_("Add a local repository..."), lambda r: self._addLocal(), needsItem=False),
                 Action(_("Remove from the list..."), self._removeLocal, "Del"),
             ],
-            emptyText=_("No repositories yet. Use File, Add a local repository, or Scan a folder."))
+            emptyText=_("No repositories yet. Use File, Add a local repository, or Scan a folder."), group="repos")
         self.myReposView = View(
             _("My GitHub repositories"), _("&Repository"), self._loadMyRepos, self._describeRepo, self._repoDetail,
             onActivate=lambda r: openRepository(self,slug=tuple(r["full_name"].split("/", 1))),
             actions=[
                 (_("Open at"), self._openAtMenu(local=False)),
+                website.menu(self, lambda r: tuple(r["full_name"].split("/", 1)), lambda: requireApi(self)),
                 Action(_("Clone to this computer..."), lambda r: flows.clone(self, r["full_name"], self._addCloned)),
                 SEPARATOR,
                 Action(_("New release..."), lambda r: flows.newRelease(self, self._api(), *r["full_name"].split("/", 1),
@@ -192,9 +195,9 @@ class MainFrame(BrowserFrame):
                     self, self._api(), r["full_name"], lambda: self.reloadView(self.myReposView)), "Del"),
                 Action(_("Sort by..."), lambda r: self._chooseSort(), needsItem=False),
             ],
-            statusText=lambda items: _("{count} repositories, sorted by {sort}").format(
-                count=len(items), sort=self._repoSorts()[self._repoSort].lower()),
-            emptyText=_("No repositories."))
+            statusText=self._repoStatus,
+            emptyText=_("No repositories."), group="repos")
+        self._ownerViews = {}   # organization login (or SHARED) -> View: a column of its own beside the account's
         self.notificationsView = View(
             _("Notifications"), _("&Notification"), self._loadNotifications,
             lambda n: f"{n['repository']['full_name']}: {n['subject']['title']} ({n['subject']['type']}"
@@ -384,7 +387,7 @@ class MainFrame(BrowserFrame):
         self.say(_("Updating {name}...").format(name=Path(r["path"]).name))
         runAsync(self, lambda: updateRepository(appstate.gitExe, r["path"], token=token),
                  lambda msg, error: (showError(self, error) if error else self.say(msg),
-                                     self.reloadView(self.localView)))
+                                     self.reloadView(self.localView, r)))
 
     def _commitAll(self, r):
         message = askText(self, _("Commit message"), _("Commit all changes"), multiline=True)
@@ -448,6 +451,11 @@ class MainFrame(BrowserFrame):
         owner, repo = fullName.split("/", 1)
         flows.chooseRelease(self, api, owner, repo, lambda rl: flows.submitToStore(self, api, owner, repo, rl),
                             onlyAddons=True)
+
+    def _localSlug(self, r):
+        """(owner, repo) of a local repository's GitHub origin, or None."""
+        from .gitcli import remoteRepo
+        return remoteRepo(appstate.gitExe, r["path"]) if appstate.gitExe else None
 
     def _openLocalOnGitHub(self, r):
         from .gitcli import remoteRepo
@@ -540,13 +548,77 @@ class MainFrame(BrowserFrame):
         return [_("Recently updated"), _("Name"), _("Private first"), _("Public first"), _("Forks first"),
                 _("Archived first")]
 
-    def _loadMyRepos(self):
-        items = data.listMyRepositories(self._api(required=True))
+    # One download of all repositories fills the account's column and one column per organization (and one for
+    # other people's repositories shared with you). F5 in any of these columns downloads them all again.
+    SHARED = ":shared"     # not a GitHub name (they never have a colon)
+
+    def _repoStatus(self, items):
+        return _("{count} repositories, sorted by {sort}").format(count=len(items),
+                                                                  sort=self._repoSorts()[self._repoSort].lower())
+
+    def _sortRepos(self, items):
+        items = list(items)
         keys = {1: lambda r: r["full_name"].lower(), 2: lambda r: not r.get("private"), 3: lambda r: bool(r.get("private")),
                 4: lambda r: not r.get("fork"), 5: lambda r: not r.get("archived")}
         if self._repoSort in keys:
             items.sort(key=keys[self._repoSort])
         return items
+
+    def _ownerKey(self, repo, me):
+        owner = repo.get("owner") or {}
+        login = owner.get("login", "")
+        if login.lower() == me.lower():
+            return None
+        return login if owner.get("type") == "Organization" else self.SHARED
+
+    def _downloadRepos(self, wanted):
+        """All repositories of the account; gives those of wanted (None: the account's own) and fills the other
+        columns when the download is back."""
+        api = self._api(required=True)
+        items = data.listMyRepositories(api)
+        me = self._me(api)
+        wx.CallAfter(self._fillOwnerColumns, items, me)
+        return self._sortRepos(r for r in items if self._ownerKey(r, me) == wanted)
+
+    def _loadMyRepos(self):
+        return self._downloadRepos(None)
+
+    def _ownerView(self, key):
+        view = self._ownerViews.get(key)
+        if view is None:
+            title = _("Shared with me") if key == self.SHARED else _("Organization {name}").format(name=key)
+            view = View(title, _("&Repository"), lambda k=key: self._downloadRepos(k), self._describeRepo,
+                        self._repoDetail, onActivate=self.myReposView.onActivate, actions=self.myReposView.actions,
+                        statusText=self._repoStatus, emptyText=_("No repositories."), group="repos")
+            self._ownerViews[key] = view
+            self.addColumn(view)
+        return view
+
+    def _fillOwnerColumns(self, items, me):
+        try:
+            if not self or self.IsBeingDeleted():
+                return
+        except RuntimeError:
+            return
+        groups = {}
+        for repo in items:
+            groups.setdefault(self._ownerKey(repo, me), []).append(repo)
+        if self.myReposView.loaded or not getattr(self.myReposView, "loading", False):
+            self.setViewItems(self.myReposView, self._sortRepos(groups.get(None, [])))
+        owners = sorted((k for k in groups if k not in (None, self.SHARED)), key=str.lower)
+        if self.SHARED in groups:
+            owners.append(self.SHARED)
+        for key in owners:
+            view = self._ownerView(key)
+            if not getattr(view, "loading", False):
+                self.setViewItems(view, self._sortRepos(groups[key]))
+        for key in [k for k in self._ownerViews if k not in groups]:
+            self.removeColumn(self._ownerViews.pop(key))
+        self.orderColumns([self._ownerViews[k] for k in owners])
+
+    def _clearOwnerColumns(self):
+        for key in list(self._ownerViews):
+            self.removeColumn(self._ownerViews.pop(key))
 
     @staticmethod
     def _describeRepo(r):
@@ -952,10 +1024,13 @@ class MainFrame(BrowserFrame):
             self.say(_("Signed in as {name}, with the sign-in saved on this computer.").format(name=login))
 
     def _afterAccountChange(self):
+        self._clearOwnerColumns()
         for view in self.views[1:]:
             view.loaded = False
         if self.view is not self.localView:
             self.reload()
+        if self.view is not self.myReposView:
+            self.reloadView(self.myReposView)   # its column is beside the local list: load it for the new account
         self._status()
 
     def _switchAccount(self):
@@ -988,8 +1063,10 @@ class MainFrame(BrowserFrame):
                 return
             self._login = None
             self.say(_("Signed out."))
+            self._clearOwnerColumns()
             for view in self.views[1:]:
                 view.loaded = False
+            self.reloadView(self.myReposView)   # the column beside the local list now says to sign in
 
     def _findPerson(self):
         api = requireApi(self)

@@ -1,6 +1,6 @@
 # GitHub Explorer user guide
 
-GitHub Explorer is a portable program for working with Git and GitHub with a screen reader. Everything you can do is in the menus. There are no buttons to tab through: in every window, Tab moves only between the list and the details.
+GitHub Explorer is a portable program for working with Git and GitHub with a screen reader. Everything you can do is in the menus. There are no buttons to tab through: in every window, Tab moves only between the list and the details. The first page of the main window is the one place with more lists: see Repositories side by side below.
 
 ## How every window works
 
@@ -85,6 +85,8 @@ You may not change another person's repository directly. On GitHub you suggest c
 
 ## Main window
 
+Repositories side by side: the first page shows the repositories as lists in columns, three to a row. Tab goes through them in this order: Local repositories, My GitHub repositories (your account's own), one list for each organization you belong to ("Organization" and its name, in alphabetical order), Shared with me (other people's repositories where you are a collaborator; only when there are some), and last the details. Shift+Tab goes back. The menu, the details and the status bar belong to the list that has the focus, and each list keeps its own selection and filter. F5 in any of the GitHub lists downloads them all again. The organization lists are not in the View menu; Tab reaches them.
+
 Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notifications (Ctrl+3), My work (Ctrl+4), Bookmarks (Ctrl+5), Gists (Ctrl+6), Search results (Ctrl+7), Add-on store submissions (Ctrl+8), Organizations (Ctrl+9).
 
 * File: add a local repository (Ctrl+O), scan a folder, clone (Ctrl+Shift+O), new repository on GitHub (Ctrl+Shift+N), open a link or repository (Ctrl+L), search GitHub (Ctrl+E).
@@ -97,7 +99,7 @@ Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notificatio
 
 ## Repository window
 
-Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions, Notifications. All of a repository is in this one window: move between the views with Ctrl+Page Down and Ctrl+Page Up, or Ctrl+1 to Ctrl+0.
+Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Files on GitHub, Commits on GitHub, Issues, Pull requests, Releases, Actions, Notifications. All of a repository is in this one window. The views are lists side by side, three to a row: Tab goes from list to list and then to the details, Shift+Tab goes back. The menu and the details belong to the list that has the focus. Ctrl+Page Down and Ctrl+Page Up, or Ctrl+1 to Ctrl+0, also go to a view.
 
 * Notifications: the unread notifications of this repository only. Enter opens the issue or pull request, mark as read (Ctrl+Shift+R), mark all of this repository as read, open in the browser.
 
@@ -111,6 +113,18 @@ Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Fi
 * Releases: new (Ctrl+N, with files), edit (Ctrl+E), delete (Del), attach files, download, copy a download link, submit to the NVDA Add-on Store (Ctrl+Shift+S), install the add-on in NVDA.
 * Actions: open a run (jobs, steps, logs), re-run failed jobs (Ctrl+Shift+R), cancel, run a workflow (Ctrl+N), filter.
 * Add-on Store menu: submit or install from one of this repository's releases.
+
+## Websites: preview and GitHub Pages
+
+The Repository menu of the repository lists and of the repository window has a Website submenu.
+
+* Preview on this computer (local repositories only): opens the built website in your browser. GitHub Explorer looks for index.html in the repository folder, then in _site, site, dist, build, public, docs, out and www; when several have one, you choose. If none has one, you can choose the folder yourself. GitHub Explorer does not build the website: build it first with its own tool (for example Jekyll, MkDocs or npm run build). The preview is served from this computer only (127.0.0.1); after a new build, refresh the page in the browser (F5). Stop the previews stops them; closing GitHub Explorer does too.
+* Publish with GitHub Pages: turns the repository into a website at an address like https://name.github.io/repository/. Choose where it comes from: a branch and folder (/ for the whole repository or /docs; the files are published as they are), or a GitHub Actions workflow (the workflow builds the site; you add that workflow to the repository). Opened again, the same dialog changes these settings or turns the website off.
+* Website status: the address, whether it is published, being built or failed, where it comes from, HTTPS, and the last build with its error.
+* Open the website, Copy the website address.
+* Build the website again: asks GitHub to publish the branch again (for a workflow site, run the workflow again in the Actions view).
+
+A private repository can have a website only with a paid GitHub plan; GitHub then says so.
 
 ## Organizations
 

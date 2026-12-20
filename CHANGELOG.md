@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.1 - 2026-12-21
+* The release of 2.12.0 was made from older code (2.9.1 with only the number changed), because the
+  work of 2.9.2 to 2.12.0 was on a separate branch that had not been merged into main. On other
+  computers Tab therefore did not go from list to list. 2.12.1 has all of it: the columns, Tab,
+  the Website menu and the fixes of 2.9.2.
+* test_output.txt is no longer stored in the repository.
+
 ## 2.12.0 - 2026-12-15
 * The repository window shows its views side by side too, as lists three to a row: Changes, Commits,
   Branches and tags, Files, and the GitHub views (About, Files on GitHub, Commits on GitHub, Issues,

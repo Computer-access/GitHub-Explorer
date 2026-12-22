@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.13.0 - 2026-12-21
+* Website, Preview settings (new; the recommended choice is first in each list):
+  * Address like GitHub Pages: the preview is at http://127.0.0.1:8000/repository/, so links such as
+    /repository/css/site.css work as they do on GitHub Pages. Several repositories share one address
+    (http://127.0.0.1:8000/ lists them); a name.github.io repository is at the start, as on GitHub Pages.
+    The other choice puts the website at the start (http://127.0.0.1:8000/).
+  * The same port every time (8000, can be changed), so a bookmark keeps working. When another program
+    uses it, the next free port is used and GitHub Explorer says so. The other choice: a free port each time.
+  * Reload the page in the browser when a file of the website changes (after a new build, for example).
+* The preview now works like GitHub Pages in two more ways: /about also finds about.html, and a missing
+  page shows the website's 404.html.
+* Fixed: scripts (.js) could be sent as plain text when Windows has a wrong file type for them, and the
+  browser then did not run them; a second preview could silently take a port already in use; starting a
+  preview could wait several seconds for the computer's network name.
+* The message after starting a preview says its address.
+
 ## 2.12.1 - 2026-12-21
 * The release of 2.12.0 was made from older code (2.9.1 with only the number changed), because the
   work of 2.9.2 to 2.12.0 was on a separate branch that had not been merged into main. On other

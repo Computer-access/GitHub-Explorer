@@ -10,23 +10,60 @@ folders (_site, site, dist, build, public, docs, out, www) that has one; when th
 GitHub Explorer does not build the website: run the site's own build first (Jekyll, MkDocs, npm run build...).
 The server stays until GitHub Explorer closes or the user stops it (Website, Stop the previews).
 
+Preview settings (2.13.0, Website, Preview settings):
+- address like GitHub Pages: the site is at http://127.0.0.1:<port>/<repository>/, so links such as
+  /<repository>/css/site.css work as they do on GitHub Pages; several repositories share one server. A
+  <name>.github.io repository is at the start (/), as on GitHub Pages. The other choice serves every site at /.
+- the same port every time (8000 at first), so a bookmark keeps working; when another program holds it, the next
+  free one is used and the user is told.
+- reload: every web page gets a small script that asks the server once a second whether a file of the site
+  changed, and reloads the page when one did.
+Like GitHub Pages, /about also finds about.html, and a missing page shows the site's 404.html.
+
 GitHub Pages: turn on (from a branch and folder, or from a GitHub Actions workflow), change, turn off, see the
 status and the last build, ask for a new build, open and copy the address.
 """
 
 import http.server
+import os
+import socket
+import socketserver
 import threading
-from functools import partial
+import time
 from pathlib import Path
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 BUILD_FOLDERS = ("_site", "site", "dist", "build", "public", "docs", "out", "www")
 PAGE_FOLDERS = ("/", "/docs")       # the folders GitHub Pages can publish from a branch
+DEFAULT_PORT = 8000
+PORT_TRIES = 20                     # a fixed port that is taken: the next ones are tried
+RELOAD_PATH = "/__ghexplorer_reload__"
+SKIP_FOLDERS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".sass-cache", ".jekyll-cache"}
+MAX_WATCHED_FILES = 20000
+
+# Windows can map .js to text/plain in the registry; browsers then refuse module scripts. These are fixed here.
+TYPES = {
+    ".html": "text/html", ".htm": "text/html", ".css": "text/css", ".js": "text/javascript",
+    ".mjs": "text/javascript", ".json": "application/json", ".map": "application/json",
+    ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".svg": "image/svg+xml",
+    ".wasm": "application/wasm", ".txt": "text/plain; charset=utf-8", ".md": "text/markdown; charset=utf-8",
+    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
+    ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".woff": "font/woff",
+    ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf", ".mp3": "audio/mpeg",
+    ".ogg": "audio/ogg", ".wav": "audio/wav", ".mp4": "video/mp4", ".webm": "video/webm", ".pdf": "application/pdf",
+}
+
+RELOAD_SCRIPT = (
+    '<script>/* GitHub Explorer preview: reload when the site changes */(function(){var seen=null;'
+    'function check(){fetch("' + RELOAD_PATH + '?site=%s",{cache:"no-store"}).then(function(r){return r.text()})'
+    '.then(function(t){if(seen===null){seen=t}else if(t!==seen){location.reload();return}setTimeout(check,1000)})'
+    '.catch(function(){setTimeout(check,3000)})}check()})();</script>')
 
 # ----------------------------------------------------------------
 # preview on this computer
 # ----------------------------------------------------------------
 
-_servers = {}   # resolved folder (str) -> (server, thread)
+_servers = []   # the running _Server objects
 _lock = threading.Lock()
 
 
@@ -43,7 +80,61 @@ def siteFolders(path):
     return found
 
 
-class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+class _Server(http.server.ThreadingHTTPServer):
+    # HTTPServer turns SO_REUSEADDR on; on Windows that lets a second server take a port that is already in use,
+    # and the browser then reaches either one. A taken port must fail, so the next one is tried.
+    allow_reuse_address = False
+    daemon_threads = True
+
+    def __init__(self, port, pagesStyle, reload):
+        self.mounts = {}            # "/" or "/<name>/" -> resolved folder (str)
+        self.pagesStyle = pagesStyle
+        self.reload = reload
+        self._stamps = {}           # folder -> (time checked, stamp)
+        super().__init__(("127.0.0.1", port), _Handler)
+        self.thread = threading.Thread(target=self.serve_forever, daemon=True, name="website preview")
+        self.thread.start()
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        # HTTPServer.server_bind asks the name service for the computer's name (socket.getfqdn), which can take
+        # seconds on Windows; the address is known
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
+
+    @property
+    def port(self):
+        return self.server_address[1]
+
+    def stamp(self, folder):
+        """Something that changes when a file of folder is added, removed or saved (checked at most once a
+        second however many pages ask)."""
+        now = time.monotonic()
+        with _lock:
+            last = self._stamps.get(folder)
+            if last and now - last[0] < 0.8:
+                return last[1]
+        newest, count = 0.0, 0
+        for top, dirs, files in os.walk(folder):
+            dirs[:] = [d for d in dirs if d not in SKIP_FOLDERS]
+            for name in files:
+                try:
+                    newest = max(newest, os.stat(os.path.join(top, name)).st_mtime)
+                except OSError:
+                    continue
+                count += 1
+            if count > MAX_WATCHED_FILES:
+                break
+        value = f"{newest:.3f}-{count}"
+        with _lock:
+            self._stamps[folder] = (now, value)
+        return value
+
+
+class _Handler(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
+
     def log_message(self, format, *args):  # noqa: A002 - the name comes from the base class
         pass
 
@@ -52,41 +143,221 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def do_GET(self):
+        self._handle(True)
 
-def startPreview(folder):
-    """Serve folder on 127.0.0.1 (a free port) and return its address. The same folder gives the same server."""
+    def do_HEAD(self):
+        self._handle(False)
+
+    def _handle(self, withBody):
+        parts = urlsplit(self.path)
+        path = unquote(parts.path)
+        server = self.server
+        if path == RELOAD_PATH:
+            prefix = (parse_qs(parts.query).get("site") or ["/"])[0]
+            folder = server.mounts.get(prefix)
+            if not folder:
+                return self._send(404, b"", "text/plain", withBody)
+            return self._send(200, server.stamp(folder).encode("ascii"), "text/plain", withBody)
+        match = None
+        for prefix in sorted(server.mounts, key=len, reverse=True):
+            if path.startswith(prefix) or path + "/" == prefix:
+                match = prefix
+                break
+        if match is None:
+            if path == "/":
+                return self._listing(withBody)
+            return self._send(404, b"Not found", "text/plain", withBody)
+        if path + "/" == match:
+            return self._redirect(quote(match) + (f"?{parts.query}" if parts.query else ""))
+        folder = server.mounts[match]
+        rest = path[len(match):]
+        target = os.path.normpath(os.path.join(folder, rest))
+        try:
+            inside = os.path.commonpath([folder, target]) == folder
+        except ValueError:      # another drive
+            inside = False
+        if not inside:
+            return self._send(404, b"Not found", "text/plain", withBody)
+        if os.path.isdir(target):
+            if not path.endswith("/"):
+                return self._redirect(quote(path + "/") + (f"?{parts.query}" if parts.query else ""))
+            for index in ("index.html", "index.htm"):
+                if os.path.isfile(os.path.join(target, index)):
+                    return self._html(os.path.join(target, index), 200, match, withBody)
+            return self._passOn(folder, rest, parts.query, withBody)     # a folder list
+        if not os.path.isfile(target) and not os.path.splitext(target)[1] and os.path.isfile(target + ".html"):
+            target += ".html"   # /about finds about.html, as on GitHub Pages
+        if os.path.isfile(target):
+            if os.path.splitext(target)[1].lower() in (".html", ".htm"):
+                return self._html(target, 200, match, withBody)
+            return self._passOn(folder, os.path.relpath(target, folder).replace(os.sep, "/"), parts.query, withBody)
+        missing = os.path.join(folder, "404.html")
+        if os.path.isfile(missing):
+            return self._html(missing, 404, match, withBody)
+        return self._send(404, b"Not found", "text/plain", withBody)
+
+    def _passOn(self, folder, rest, query, withBody):
+        """Let the standard handler send a file or a folder list."""
+        self.directory = folder
+        self.path = quote("/" + rest.lstrip("/")) + (f"?{query}" if query else "")
+        if withBody:
+            super().do_GET()
+        else:
+            super().do_HEAD()
+
+    def _html(self, file, status, prefix, withBody):
+        try:
+            with open(file, "rb") as stream:
+                data = stream.read()
+        except OSError:
+            return self._send(404, b"Not found", "text/plain", withBody)
+        if self.server.reload and not data.startswith((b"\xff\xfe", b"\xfe\xff")):
+            script = (RELOAD_SCRIPT % quote(prefix)).encode("ascii")
+            end = data.lower().rfind(b"</body")
+            data = data[:end] + script + data[end:] if end >= 0 else data + script
+        self._send(status, data, "text/html", withBody)
+
+    def _listing(self, withBody):
+        """The start page of a server shared by several repositories: a link to each."""
+        import html
+        links = "".join(f'<li><a href="{quote(prefix)}">{html.escape(prefix.strip("/") or "/")}</a></li>'
+                        for prefix in sorted(self.server.mounts.copy()))
+        page = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Website previews</title></head>'
+                f'<body><h1>Website previews</h1><ul>{links}</ul></body></html>')
+        self._send(200, page.encode("utf-8"), "text/html; charset=utf-8", withBody)
+
+    def _redirect(self, location):
+        self.send_response(301)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _send(self, status, data, contentType, withBody):
+        self.send_response(status)
+        self.send_header("Content-Type", contentType)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        if withBody:
+            self.wfile.write(data)
+
+
+def _address(server, prefix):
+    return f"http://127.0.0.1:{server.port}{quote(prefix)}"
+
+
+def _newServer(port, fixedPort, pagesStyle, reload):
+    """A new server; with fixedPort, port or the next free one. Returns (server, note for the user or "")."""
+    if fixedPort:
+        ours = {s.port for s in _servers}
+        for candidate in range(port, min(port + PORT_TRIES, 65536)):
+            if candidate in ours:
+                continue
+            try:
+                server = _Server(candidate, pagesStyle, reload)
+            except OSError:
+                continue
+            note = "" if candidate == port or port in ours else _(
+                "Port {port} is used by another program; the preview uses port {used}.").format(
+                port=port, used=candidate)
+            return server, note
+    return _Server(0, pagesStyle, reload), ""
+
+
+def startPreview(folder, name=None, pagesStyle=False, port=DEFAULT_PORT, fixedPort=False, reload=False):
+    """Serve folder on 127.0.0.1 and return (address, note). name is the repository's name: with pagesStyle the
+    site is at /<name>/ as on GitHub Pages (a <name>.github.io site at /), on a server that all such sites share.
+    The same folder in the same place keeps its server. note says when the chosen port was taken."""
     key = str(Path(folder).resolve())
+    shared = bool(pagesStyle and name and not name.lower().endswith(".github.io"))
+    prefix = f"/{name}/" if shared else "/"
     with _lock:
-        running = _servers.get(key)
-        if running and running[1].is_alive():
-            return _address(running[0])
-        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(_QuietHandler, directory=key))
-        server.daemon_threads = True
-        thread = threading.Thread(target=server.serve_forever, daemon=True, name="website preview")
-        thread.start()
-        _servers[key] = (server, thread)
-        return _address(server)
-
-
-def _address(server):
-    return f"http://127.0.0.1:{server.server_address[1]}/"
+        alive = [s for s in _servers if s.thread.is_alive()]
+        _servers[:] = alive
+    for server in alive:
+        if server.mounts.get(prefix) == key and server.reload == reload:
+            return _address(server, prefix), ""
+    if shared:
+        for server in alive:
+            if server.pagesStyle and server.reload == reload:
+                server.mounts[prefix] = key     # a site of the same name from another folder replaces it
+                return _address(server, prefix), ""
+    server, note = _newServer(port, fixedPort, shared, reload)
+    server.mounts[prefix] = key
+    with _lock:
+        _servers.append(server)
+    return _address(server, prefix), note
 
 
 def runningPreviews():
     """(folder, address) of the previews that run now."""
     with _lock:
-        return [(folder, _address(server)) for folder, (server, thread) in _servers.items() if thread.is_alive()]
+        servers = [s for s in _servers if s.thread.is_alive()]
+    return [(folder, _address(s, prefix)) for s in servers for prefix, folder in sorted(s.mounts.items())]
 
 
 def stopPreviews():
     """Stop every preview. Returns how many were running."""
     with _lock:
-        running = list(_servers.values())
+        running = list(_servers)
         _servers.clear()
-    for server, _thread in running:
+    count = 0
+    for server in running:
+        count += len(server.mounts)
         server.shutdown()
         server.server_close()
-    return len(running)
+    return count
+
+
+def previewOptions():
+    """The preview settings: (pagesStyle, fixedPort, port, reload)."""
+    from . import appstate
+    s = appstate.settings
+    port = s.option("previewPort")
+    if not 1024 <= port <= 65535:
+        port = DEFAULT_PORT
+    return s.option("previewPagesStyle"), s.option("previewFixedPort"), port, s.option("previewReload")
+
+
+def previewSettings(parent):
+    """Website, Preview settings: the recommended choice is first in each list."""
+    import ui
+    import wx
+    from . import appstate
+    from .forms import FormDialog
+    pagesStyle, fixedPort, port, reload = previewOptions()
+
+    def validate(v):
+        text = v["port"].strip()
+        if v["portKind"] == 0 and not (text.isdigit() and 1024 <= int(text) <= 65535):
+            return _("The port number must be from 1024 to 65535.")
+        return None
+
+    with FormDialog(parent, _("Preview settings"), [
+        ("address", "choice", _("&Address of the preview"), 0 if pagesStyle else 1,
+         [_("Like GitHub Pages: http://127.0.0.1:{port}/repository/ (recommended)").format(port=port),
+          _("The website at the start: http://127.0.0.1:{port}/").format(port=port)]),
+        ("portKind", "choice", _("&Port"), 0 if fixedPort else 1,
+         [_("The same port every time, so bookmarks keep working (recommended)"), _("A free port each time")]),
+        ("port", "text", _("Port &number (1024 to 65535)"), str(port)),
+        ("reload", "check", _("&Reload the page in the browser when a file of the website changes"), reload),
+    ], okLabel=_("&Save"), validate=validate) as dlg:
+        if dlg.ShowModal() != wx.ID_OK:
+            return False
+        v = dlg.values()
+    s = appstate.settings
+    newPort = int(v["port"].strip()) if v["port"].strip().isdigit() else port
+    new = (v["address"] == 0, v["portKind"] == 0, newPort, bool(v["reload"]))
+    s.set("previewPagesStyle", new[0])
+    s.set("previewFixedPort", new[1])
+    s.set("previewPort", new[2])
+    s.set("previewReload", new[3])
+    if new != (pagesStyle, fixedPort, port, reload) and runningPreviews():
+        stopPreviews()
+        ui.message(_("Settings saved. The running previews were stopped; start the preview again to use them."))
+    else:
+        ui.message(_("Settings saved."))
+    return True
 
 
 # ----------------------------------------------------------------
@@ -179,8 +450,9 @@ def describe(site, build=None):
 # what the menus start
 # ----------------------------------------------------------------
 
-def previewFolder(parent, path):
-    """Website, Preview on this computer: find the built website in a local repository and open it."""
+def previewFolder(parent, path, name=None):
+    """Website, Preview on this computer: find the built website in a local repository and open it. name is the
+    repository's name on GitHub (the folder's name when it has none)."""
     import ui
     import wx
     from .common import openInBrowser
@@ -205,12 +477,13 @@ def previewFolder(parent, path):
         if not (folder / "index.html").is_file() and not any(folder.glob("*.htm*")):
             showError(parent, _("This folder has no web pages (.html files)."))
             return
+    pagesStyle, fixedPort, port, reload = previewOptions()
     try:
-        address = startPreview(folder)
+        address, note = startPreview(folder, name or Path(path).name, pagesStyle, port, fixedPort, reload)
     except OSError as error:
         showError(parent, _("The preview could not start: {err}").format(err=error))
         return
-    ui.message(_("Preview opened in the browser."))
+    ui.message(" ".join(filter(None, (note, _("Preview opened in the browser: {address}").format(address=address)))))
     openInBrowser(address)
 
 
@@ -370,9 +643,15 @@ def menu(parent, slugOf, apiOf, localPathOf=None, needsItem=True):
 
     items = []
     if localPathOf:
-        items += [Action(_("Preview on this computer"), lambda item: previewFolder(parent, localPathOf(item)),
-                         needsItem=needsItem),
+        def preview(item):
+            try:
+                slug = slugOf(item)
+            except Exception:  # noqa: BLE001 - no origin or no git: the folder's name is used
+                slug = None
+            previewFolder(parent, localPathOf(item), slug[1] if slug else None)
+        items += [Action(_("Preview on this computer"), preview, needsItem=needsItem),
                   Action(_("Stop the previews"), lambda item: stopAllPreviews(parent), needsItem=False),
+                  Action(_("Preview settings..."), lambda item: previewSettings(parent), needsItem=False),
                   SEPARATOR]
     items += [
         Action(_("Publish with GitHub Pages..."), remote(setUp), needsItem=needsItem),

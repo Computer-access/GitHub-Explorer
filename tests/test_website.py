@@ -5,6 +5,8 @@ Run: python tests/test_website.py   (nothing is sent to GitHub; the preview serv
 import shutil
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -26,19 +28,21 @@ try:
     (base / "index.html").write_text("<h1>root</h1>", encoding="utf-8")
     check(website.siteFolders(base)[0] == base, "the repository folder comes first")
 
-    # ----- the preview server -----
-    address = website.startPreview(base / "_site")
-    check(address.startswith("http://127.0.0.1:"), "the preview listens on this computer only")
-    with urllib.request.urlopen(address, timeout=5) as response:
-        body = response.read().decode("utf-8")
-        cache = response.headers.get("Cache-Control")
+    # ----- the preview server: the site at /, a free port, no reload -----
+    def get(url):
+        with urllib.request.urlopen(url, timeout=5) as response:
+            return response.status, response.read().decode("utf-8"), response.headers
+
+    address, note = website.startPreview(base / "_site")
+    check(address.startswith("http://127.0.0.1:") and note == "", "the preview listens on this computer only")
+    status, body, headers = get(address)
     check("built" in body, "the preview serves the chosen folder")
-    check(cache == "no-store", "the browser always gets the newest build")
+    check(headers.get("Cache-Control") == "no-store", "the browser always gets the newest build")
+    check(website.RELOAD_PATH not in body, "no reload script when reload is off")
     (base / "_site" / "index.html").write_text("<h1>rebuilt</h1>", encoding="utf-8")
-    with urllib.request.urlopen(address, timeout=5) as response:
-        check("rebuilt" in response.read().decode("utf-8"), "a new build shows without restarting")
-    check(website.startPreview(base / "_site") == address, "the same folder keeps its server")
-    other = website.startPreview(base / "docs")
+    check("rebuilt" in get(address)[1], "a new build shows without restarting")
+    check(website.startPreview(base / "_site")[0] == address, "the same folder keeps its server")
+    other = website.startPreview(base / "docs")[0]
     check(other != address and len(website.runningPreviews()) == 2, "another folder gets its own server")
     try:
         with urllib.request.urlopen(address + "..%2Findex.html", timeout=5) as response:
@@ -46,6 +50,18 @@ try:
     except OSError:
         outside = False
     check(not outside, "files outside the folder are not served")
+    (base / "_site" / "app.js").write_text("let a = 1;", encoding="utf-8")
+    (base / "_site" / "about.html").write_text("<p>about</p>", encoding="utf-8")
+    check(get(address + "app.js")[2].get("Content-Type", "").startswith("text/javascript"),
+          "scripts are sent as JavaScript whatever Windows says")
+    check("about" in get(address + "about")[1], "/about finds about.html, as on GitHub Pages")
+    (base / "_site" / "404.html").write_text("<p>no such page</p>", encoding="utf-8")
+    try:
+        urllib.request.urlopen(address + "missing", timeout=5)
+        missing = None
+    except urllib.error.HTTPError as error:
+        missing = (error.code, error.read().decode("utf-8"))
+    check(missing == (404, "<p>no such page</p>"), "a missing page shows the site's 404.html")
     check(website.stopPreviews() == 2 and website.runningPreviews() == [], "Stop the previews stops them all")
     try:
         urllib.request.urlopen(address, timeout=2)
@@ -54,6 +70,34 @@ try:
         stopped = True
     check(stopped, "a stopped preview no longer answers")
     check(website.stopPreviews() == 0, "stopping again: nothing was running")
+
+    # ----- like GitHub Pages: /<repository>/, a fixed port, reload -----
+    import socket
+    probe = socket.socket()
+    probe.bind(("127.0.0.1", 0))
+    port = probe.getsockname()[1]           # a port another program holds
+    probe.listen()
+    try:
+        address, note = website.startPreview(base / "_site", "mysite", True, port, True, True)
+        check(address == f"http://127.0.0.1:{port + 1}/mysite/" and str(port) in note,
+              "a taken port: the next one is used and the user is told")
+    finally:
+        probe.close()
+    status, body, _headers = get(address)
+    check("rebuilt" in body and website.RELOAD_PATH in body and body.index(website.RELOAD_PATH) > body.index("rebuilt"),
+          "the page gets the reload script")
+    check(get(address[:-1])[0] == 200, "/mysite goes on to /mysite/")
+    second, _note = website.startPreview(base / "docs", "other", True, port, True, True)
+    check(second == f"http://127.0.0.1:{port + 1}/other/", "another repository shares the same server")
+    check("/mysite/" in get(f"http://127.0.0.1:{port + 1}/")[1], "the start page lists the previews")
+    root, _note = website.startPreview(base, "me.github.io", True, port, True, True)
+    check(root == f"http://127.0.0.1:{port}/", "a name.github.io site is at /, as on GitHub Pages")
+    stampUrl = f"http://127.0.0.1:{port + 1}{website.RELOAD_PATH}?site=/mysite/"
+    before = get(stampUrl)[1]
+    time.sleep(1.1)
+    (base / "_site" / "new.css").write_text("p {}", encoding="utf-8")
+    check(get(stampUrl)[1] != before, "a changed file changes what the reload script asks for")
+    check(website.stopPreviews() == 3, "Stop the previews stops every site")
 finally:
     shutil.rmtree(base, ignore_errors=True)
 
@@ -123,7 +167,8 @@ app = wx.App(False)
 title, items = website.menu(None, lambda r: ("me", "site"), lambda: api, localPathOf=lambda r: r["path"])
 labels = [getattr(a, "label", None) for a in items]
 check(title == "&Website", "the submenu is called Website")
-check(labels[:2] == ["Preview on this computer", "Stop the previews"], "a local repository can be previewed")
+check(labels[:3] == ["Preview on this computer", "Stop the previews", "Preview settings..."],
+      "a local repository can be previewed, with its settings")
 check("Publish with GitHub Pages..." in labels and "Open the website" in labels, "Pages commands in the menu")
 _title, remoteItems = website.menu(None, lambda r: ("me", "site"), lambda: api)
 check("Preview on this computer" not in [getattr(a, "label", None) for a in remoteItems],

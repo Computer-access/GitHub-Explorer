@@ -126,6 +126,10 @@ class AddonSettings:
         "notifySpeakTitles": True,
         "markReadOnOpen": True,
         "downloadFolder": "",
+        "previewPagesStyle": True,    # preview at /<repository>/ like GitHub Pages (2.13.0)
+        "previewFixedPort": True,     # the same port every time
+        "previewPort": 8000,
+        "previewReload": True,        # reload the page when a file of the site changes
     }
 
     def option(self, key):

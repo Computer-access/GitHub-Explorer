@@ -4450,3 +4450,45 @@ msgstr "build ವಿಫಲವಾಯಿತು"
 
 msgid "waiting to be built"
 msgstr "build ಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
+
+msgid "&Address of the preview"
+msgstr "preview ನ &ವಿಳಾಸ"
+
+msgid "&Port"
+msgstr "&Port"
+
+msgid "&Reload the page in the browser when a file of the website changes"
+msgstr "ವೆಬ್‌ಸೈಟ್‌ನ ಕಡತ ಬದಲಾದಾಗ browser ನಲ್ಲಿ ಪುಟವನ್ನು ತಾನೇ &reload ಮಾಡು"
+
+msgid "A free port each time"
+msgstr "ಪ್ರತಿ ಬಾರಿ ಖಾಲಿ ಇರುವ port"
+
+msgid "Like GitHub Pages: http://127.0.0.1:{port}/repository/ (recommended)"
+msgstr "GitHub Pages ನಂತೆ: http://127.0.0.1:{port}/repository/ (ಶಿಫಾರಸು)"
+
+msgid "Port &number (1024 to 65535)"
+msgstr "Port &ಸಂಖ್ಯೆ (1024 ರಿಂದ 65535)"
+
+msgid "Port {port} is used by another program; the preview uses port {used}."
+msgstr "Port {port} ಅನ್ನು ಬೇರೆ program ಬಳಸುತ್ತಿದೆ; preview port {used} ಬಳಸುತ್ತದೆ."
+
+msgid "Preview opened in the browser: {address}"
+msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು: {address}"
+
+msgid "Preview settings"
+msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Preview settings..."
+msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು..."
+
+msgid "Settings saved. The running previews were stopped; start the preview again to use them."
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ನಡೆಯುತ್ತಿದ್ದ preview ಗಳು ನಿಂತವು; ಹೊಸ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಲು preview ಅನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ."
+
+msgid "The port number must be from 1024 to 65535."
+msgstr "Port ಸಂಖ್ಯೆ 1024 ರಿಂದ 65535 ರ ಒಳಗೆ ಇರಬೇಕು."
+
+msgid "The same port every time, so bookmarks keep working (recommended)"
+msgstr "ಪ್ರತಿ ಬಾರಿ ಅದೇ port, bookmark ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತದೆ (ಶಿಫಾರಸು)"
+
+msgid "The website at the start: http://127.0.0.1:{port}/"
+msgstr "ವೆಬ್‌ಸೈಟ್ ಮೊದಲಲ್ಲೇ: http://127.0.0.1:{port}/"

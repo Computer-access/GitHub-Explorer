@@ -33,6 +33,9 @@ main.Show()
 
 def steps():
     yield 2.0
+    wx.TheClipboard.Open()
+    wx.TheClipboard.SetData(wx.TextDataObject("text to paste"))
+    wx.TheClipboard.Close()
     main.Raise()
     three = menuprobe.threeWays
     main._list.SetSelection(0)

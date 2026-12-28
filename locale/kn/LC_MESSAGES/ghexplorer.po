@@ -4190,9 +4190,6 @@ msgstr "Alt+Left: ನೀವು ಬಂದ ಪುಟಕ್ಕೆ ಹಿಂದಕ�
 msgid "Alt+Right: forward again"
 msgstr "Alt+Right: ಮತ್ತೆ ಮುಂದಕ್ಕೆ"
 
-msgid "Applications key or Shift+F10: the menu of the selected item"
-msgstr "Applications ಕೀ ಅಥವಾ Shift+F10: ಆಯ್ಕೆಮಾಡಿದ ಅಂಶದ ಮೆನು"
-
 msgid "Back to the previous page (Alt+Left)"
 msgstr "ಹಿಂದಿನ ಪುಟಕ್ಕೆ (Alt+Left)"
 
@@ -4492,3 +4489,39 @@ msgstr "ಪ್ರತಿ ಬಾರಿ ಅದೇ port, bookmark ಕೆಲಸ ಮ�
 
 msgid "The website at the start: http://127.0.0.1:{port}/"
 msgstr "ವೆಬ್‌ಸೈಟ್ ಮೊದಲಲ್ಲೇ: http://127.0.0.1:{port}/"
+
+msgid "&Choose this one"
+msgstr "ಇದನ್ನು ಆರಿಸು (&C)"
+
+msgid "Applications key, Shift+F10 or a right click: the menu of the selected item, of the details or of the text"
+msgstr "Applications ಕೀ, Shift+F10 ಅಥವಾ ರೈಟ್ ಕ್ಲಿಕ್: ಆಯ್ದ ಅಂಶದ, ವಿವರಗಳ ಅಥವಾ ಪಠ್ಯದ ಮೆನು"
+
+msgid "Close this window"
+msgstr "ಈ ಕಿಟಕಿ ಮುಚ್ಚು"
+
+msgid "Copy &all the lines"
+msgstr "ಎಲ್ಲಾ ಸಾಲುಗಳನ್ನು ನಕಲಿಸು (&A)"
+
+msgid "Copy the selected text"
+msgstr "ಆಯ್ದ ಪಠ್ಯವನ್ನು ನಕಲಿಸು"
+
+msgid "Copy this &line"
+msgstr "ಈ ಸಾಲನ್ನು ನಕಲಿಸು (&L)"
+
+msgid "Cut"
+msgstr "ಕತ್ತರಿಸು"
+
+msgid "Go to this window"
+msgstr "ಈ ಕಿಟಕಿಗೆ ಹೋಗು"
+
+msgid "Paste"
+msgstr "ಅಂಟಿಸು"
+
+msgid "Redo"
+msgstr "ಮತ್ತೆ ಮಾಡು"
+
+msgid "Select all"
+msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡು"
+
+msgid "Undo"
+msgstr "ರದ್ದುಮಾಡು"

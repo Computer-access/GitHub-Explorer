@@ -32,6 +32,7 @@ call :run test_website.py || exit /b 1
 call :run test_keys.py || exit /b 1
 call :run test_column_keys.py || exit /b 1
 call :run test_windows.py || exit /b 1
+call :run test_context_menus.py || exit /b 1
 set TEST_LANG=kn
 call :run test_windows.py "in Kannada" || exit /b 1
 set TEST_LANG=

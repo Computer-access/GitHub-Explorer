@@ -7,7 +7,7 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
 * The list shows the current view. Its name and the number of items are read with the list.
 * Details of the selected item are below the list. Press Tab to read them, or F4 to read them in a window.
 * Enter opens the selected item, in every list. Where there is nothing to open, Enter shows the details in a window.
-* The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details and refresh. The same items are in the view's menu in the menu bar.
+* The Applications key, Shift+F10 or a right-click opens the item's menu: Open, everything you can do with that item (settings, options, uploads, releases and so on), then copy, read details, filter and refresh, each with its shortcut key. The same items are in the view's menu in the menu bar. The details, the windows that show or edit a text and the list of open windows have such a menu too.
 * View menu: Ctrl+1 to Ctrl+0 switch views, F5 refreshes, Ctrl+Shift+M loads more.
 * Ctrl+Page Down moves to the next view of the window and Ctrl+Page Up to the previous one; the program says the view's name. A view loads from GitHub only when you first go to it.
 * Everything in one window, moved through like a web browser: a repository, an issue, a pull request, a commit, a workflow run, a person or an organization opens in the place of the page you were in, so the taskbar and Alt+Tab show one GitHub Explorer window.

@@ -10,7 +10,7 @@ when the input gets focus. Ctrl+Enter accepts a form from any field, Escape canc
 import ui
 import wx
 
-from . import winfocus
+from . import ctxmenu, winfocus
 
 _offering = [False]
 
@@ -73,12 +73,18 @@ def confirm(parent, message):
     return messageBox(message, wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION, parent) == wx.YES
 
 
+def _copy(text):
+    from .common import copyAndSay
+    copyAndSay(text)
+
+
 def pickOne(parent, prompt, choices, selection=0):
     """Let the user choose one entry. Returns its index, or None when cancelled."""
     if not choices:
         return None
     with wx.SingleChoiceDialog(owner(parent), prompt, _("GitHub Explorer"), list(choices)) as dlg:
         dlg.SetSelection(max(0, min(selection, len(choices) - 1)))
+        ctxmenu.forChoices(dlg, _copy)
         if dlg.ShowModal() != wx.ID_OK:
             return None
         return dlg.GetSelection()
@@ -157,16 +163,11 @@ class PathsDialog(wx.Dialog):
         event.Skip()
 
     def _onMenu(self, event):
-        menu = wx.Menu()
         entries = [(_("Add files...\tCtrl+O"), self.addFiles)]
         if self._folders:
             entries.append((_("Add folders...\tCtrl+Shift+O"), self.addFolders))
-        entries.append((_("Remove the selected entry\tDel"), self.removeSelected))
-        for label, handler in entries:
-            item = menu.Append(wx.ID_ANY, label)
-            self.Bind(wx.EVT_MENU, lambda e, h=handler: h(), item)
-        self._list.PopupMenu(menu)
-        menu.Destroy()
+        entries.append((_("Remove the selected entry\tDel"), self.removeSelected, self._list.GetSelection() >= 0))
+        ctxmenu.show(self._list, event, entries)
 
     def _add(self, paths):
         new = [p for p in paths if p not in self._paths]

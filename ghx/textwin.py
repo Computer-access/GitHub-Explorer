@@ -13,7 +13,7 @@ import tempfile
 import ui
 import wx
 
-from . import mdrender
+from . import ctxmenu, mdrender
 from .common import copyAndSay, runAsync
 from .forms import askText, messageBox, showError
 from .pages import PageMixin, currentPage as pagesCurrent, modalOpen
@@ -27,6 +27,7 @@ class _TextWindow(PageMixin, wx.Frame):
         owner = self._initPage(parent)
         super().__init__(owner, title=title, size=size)
         self._findText = ""
+        self._fileItems = []        # the File menu, also in the menu of the Applications key
         panel = wx.Panel(self)
         sizer = wx.BoxSizer(wx.VERTICAL)
         self._label = wx.StaticText(panel, label=title)
@@ -39,6 +40,7 @@ class _TextWindow(PageMixin, wx.Frame):
         panel.SetSizer(sizer)
         self.CreateStatusBar()
         self.Bind(wx.EVT_CHAR_HOOK, self._onKey)
+        ctxmenu.bind(self._text, self._textMenu)
         self._pageReady()
 
     def _windowMenu(self, bar):
@@ -69,6 +71,19 @@ class _TextWindow(PageMixin, wx.Frame):
             (_("Find next\tF3"), self.findNext),
             (_("Go to line...\tCtrl+G"), self.goToLine),
         ]
+
+    def _textMenu(self):
+        """The menu of the Applications key: the text, then the File menu of the window."""
+        box = self._text
+        selected = box.GetStringSelection()
+        entries = []
+        if box.IsEditable():
+            entries = [(_("Undo") + "\tCtrl+Z", box.Undo, box.CanUndo()), (_("Redo") + "\tCtrl+Y", box.Redo, box.CanRedo()),
+                       None, (_("Cut") + "\tCtrl+X", box.Cut, box.CanCut())]
+        entries.append((_("Copy the selected text") + "\tCtrl+C", lambda: copyAndSay(selected), bool(selected)))
+        if box.IsEditable():
+            entries.append((_("Paste") + "\tCtrl+V", box.Paste, box.CanPaste()))
+        return entries + [(_("Select all") + "\tCtrl+A", box.SelectAll)] + self._editItems() + [None] + self._fileItems
 
     def _onKey(self, event):
         if self.handlePageKey(event):  # Ctrl+Tab, Alt+Left, Alt+Right, Alt+Home
@@ -123,8 +138,8 @@ class TextFrame(_TextWindow):
         self._pager = pager
         self._page, self._count = 0, 1
         bar = wx.MenuBar()
-        self._menu(bar, _("&File"), [(_("Save as text file...\tCtrl+S"), self._saveAs), None,
-                                     (_("&Close\tCtrl+W"), self.Close)])
+        self._fileItems = [(_("Save as text file...\tCtrl+S"), self._saveAs), None, (_("&Close\tCtrl+W"), self.Close)]
+        self._menu(bar, _("&File"), self._fileItems)
         self._menu(bar, _("&Edit"), self._editItems())
         self._menu(bar, _("&View"), [(_("Next part\tCtrl+PageDown"), lambda: self._show(self._page + 1)),
                                      (_("Previous part\tCtrl+PageUp"), lambda: self._show(self._page - 1))])
@@ -197,6 +212,7 @@ class EditorFrame(_TextWindow):
             if commit:
                 fileItems.append((_("Save and commit...\tCtrl+Shift+S"), self._saveAndCommit))
         fileItems += [None, (_("&Close\tCtrl+W"), self.Close)]
+        self._fileItems = fileItems
         self._menu(bar, _("&File"), fileItems)
         self._menu(bar, _("&Edit"), self._editItems())
         self._windowMenu(bar)

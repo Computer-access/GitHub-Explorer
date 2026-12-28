@@ -13,6 +13,7 @@ from ghx import browser, forms, pages, textwin  # noqa: E402
 from ghx.itemframes import openIssueFrame  # noqa: E402
 from ghx.mainframe import MainFrame  # noqa: E402
 from ghx.repoframe import RepoFrame  # noqa: E402
+menuprobe.orLeaveOut()
 
 failures, copied = [], []
 browser.copyAndSay = textwin.copyAndSay = copied.append

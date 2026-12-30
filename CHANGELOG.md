@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.14.0 - unreleased
+* The Applications key, Shift+F10 and a right click open a menu in the details too: copy the selected text or all
+  the details, select all, read them in a window, and the menu of the selected item. The windows that show or
+  edit a text, the list of open windows (Ctrl+Tab) and the lists to choose from have such a menu as well; before,
+  they had only the plain Copy and Select all of Windows, or nothing.
+* The menu of the list opens under the selected line, not where the mouse happens to be, shows the shortcut key of
+  every command, and has Filter the list and Load more. A right click selects the line under the pointer first,
+  so the menu is about the line you clicked.
+
 ## 2.13.0 - 2026-12-21
 * Website, Preview settings (new; the recommended choice is first in each list):
   * Address like GitHub Pages: the preview is at http://127.0.0.1:8000/repository/, so links such as

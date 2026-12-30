@@ -20,6 +20,8 @@ page that would go with it first (an editor with changes asks to save), and stop
 import ui
 import wx
 
+from . import ctxmenu
+
 _pages = []        # open pages in the order they were opened; the first is the main window
 _history = []      # back and forward: the path the user took (no page twice)
 _pos = [-1]        # the current place in _history
@@ -335,7 +337,7 @@ def keysText(frame):
         _("Ctrl+Tab: the list of open windows (Enter goes there, Delete closes the chosen one)"),
         _("Alt+Home: the main window"),
         _("Ctrl+W: close this window and go back"),
-        _("Applications key or Shift+F10: the menu of the selected item"),
+        _("Applications key, Shift+F10 or a right click: the menu of the selected item, of the details or of the text"),
         _("Shift+F1: this list"),
     ]
     return "\n".join(lines)
@@ -372,6 +374,8 @@ class WindowList(wx.Dialog):
         self._fill(len(recentPages()) - 1 if backwards else 1)
         self.Bind(wx.EVT_CHAR_HOOK, self._onKey)
         self._list.Bind(wx.EVT_LISTBOX_DCLICK, lambda e: self._go())
+        ctxmenu.bind(self._list, lambda: [(_("Go to this window") + "\tEnter", self._go),
+                                          (_("Close this window") + "\tDel", self._closeChosen)])
         self.SetEscapeId(wx.ID_CANCEL)
         self._list.SetFocus()
         self.CentreOnParent()

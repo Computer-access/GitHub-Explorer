@@ -43,9 +43,14 @@ wx.LaunchDefaultBrowser = lambda url, *a, **k: browsers.append(url) or True
 
 from fake_github import RELEASE, REPO, pump, repoPath  # noqa: E402
 from ghx import addonStore as store, storeui  # noqa: E402
-from ghx import mergedbranches as mb  # noqa: E402
+from ghx import mergedbranches as mb, winfocus  # noqa: E402
 from ghx.mainframe import MainFrame  # noqa: E402
 from ghx.repoframe import RepoFrame  # noqa: E402
+
+# The windows here are never shown, so another program (the console of the test computer) can be in front at any moment,
+# and then a message rightly waits (test_windows.py checks that). Here the program counts as the one in front.
+reallyActive = winfocus.appActive
+winfocus.appActive = lambda: True
 
 REPO["private"] = False
 main = MainFrame()
@@ -166,6 +171,7 @@ check(opened == [79] and not browsers, "already sent: the open submission is ope
 opened.clear()
 outcome.update(result="unsure")
 submit(press(wx.ID_OK))
+print("    in front on this computer:", reallyActive())
 check(len(messages) == 1 and len(sent) == 1 and not browsers, f"not certain: told, nothing sent again: {messages}")
 outcome.update(result="sent", number=80)
 published[:] = ["1.2.0"]

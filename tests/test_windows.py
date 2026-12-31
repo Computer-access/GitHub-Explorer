@@ -35,6 +35,7 @@ from ghx.itemframes import (IssueFrame, LocalCommitFrame, ProfileFrame, PullFram
 from ghx.mainframe import MainFrame  # noqa: E402
 from ghx.orgframe import OrgFrame, TeamFrame  # noqa: E402
 from ghx.repoframe import RepoFrame  # noqa: E402
+from ghx.storeui import StoreFrame  # noqa: E402
 from ghx.textwin import EditorFrame, TextFrame  # noqa: E402
 from ghx import localwork  # noqa: E402
 
@@ -404,8 +405,10 @@ items = [
     ("organization window", OrgFrame(main, api, "org", DATA["/user/memberships/orgs"][0])),
     ("team window", TeamFrame(main, api, "org", DATA["/orgs/org/teams"][0])),
 ]
+storeWindow = StoreFrame(main, api)
 check(len(items[-2][1].views) == 6 and len(items[-1][1].views) == 2, "organization window 6 views, team window 2")
 from ghx.gitcli import commitLog  # noqa: E402
+items.append(("add-on store window", storeWindow))
 items.append(("local commit window", LocalCommitFrame(main, GIT, str(repoPath), commitLog(GIT, str(repoPath))[0])))
 pump(1.0)
 for name, frame in items:

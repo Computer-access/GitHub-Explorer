@@ -4,7 +4,7 @@
 """The main window.
 
 Views (View menu, Ctrl+1 to Ctrl+9): local repositories, my GitHub repositories, notifications,
-my work, bookmarks, gists, search results, add-on store submissions, organizations.
+my work, bookmarks, gists, search results, organizations.
 Menus: File, Edit, View, the current view's menu, Account, Add-on Store, Tools, Help.
 """
 
@@ -16,13 +16,14 @@ from pathlib import Path
 import ui
 import wx
 
-from . import addonStore as store
 from . import appstate
+from . import branchui
 from . import flows
 from . import gists as gistApi
 from . import githubData as data
 from . import orgs as orgApi
 from . import repos as repoApi
+from . import storeui
 from . import users
 from . import website
 from .auth import DEVICE_PAGE_URL, OAUTH_APP_SETUP_URL, AuthError
@@ -80,18 +81,6 @@ class MainFrame(BrowserFrame):
             Action(_("Open the OAuth app setup page"), lambda x: self._openSetup(), needsItem=False),
             Action(_("Open the device code page"), lambda x: openInBrowser(DEVICE_PAGE_URL), needsItem=False),
         ]
-        storeMenu = [
-            Action(_("Submit an add-on release to the store..."), lambda x: self._storeFlow(flows.submitToStore),
-                   needsItem=False),
-            Action(_("Install an add-on from a release..."), lambda x: self._storeFlow(flows.installAddon),
-                   needsItem=False),
-            Action(_("New release with an add-on file..."), lambda x: self._newReleaseFlow(), needsItem=False),
-            SEPARATOR,
-            Action(_("My store submissions"), lambda x: self.showViewByTitle(self.submissionsView), needsItem=False),
-            Action(_("Store rules and help"), lambda x: openInBrowser(
-                "https://github.com/nvaccess/addon-datastore/blob/master/docs/submitters/submissionGuide.md"),
-                needsItem=False),
-        ]
         toolsMenu = [
             Action(_("Settings..."), lambda x: self._settingsDialog(), "Ctrl+Shift+P", needsItem=False),
             Action(_("Set the git path..."), lambda x: self._gitPath(), needsItem=False),
@@ -105,7 +94,7 @@ class MainFrame(BrowserFrame):
             Action(_("About GitHub Explorer"), lambda x: self._about(), needsItem=False),
         ]
         super().__init__(None, _("GitHub Explorer"), views, fileMenu=fileMenu,
-                         extraMenus=[(_("&Account"), accountMenu), (_("Add-&on Store"), storeMenu),
+                         extraMenus=[(_("&Account"), accountMenu), (_("Add-&on Store"), storeui.mainMenu(self)),
                                      (_("&Tools"), toolsMenu)],
                          helpMenu=helpMenu, escapeCloses=False, exitLabel=_("E&xit\tAlt+F4"))
         ui.sink = lambda text: self.SetStatusText(text[:200])
@@ -140,15 +129,14 @@ class MainFrame(BrowserFrame):
                        lambda r: flows.updateFromOriginal(self, path=r["path"],
                                                           onDone=lambda: self.reloadView(self.localView, r))),
                 Action(_("Commit all changes (without sending)..."), self._commitAll, "Ctrl+K"),
+                Action(_("Delete merged branches..."), lambda r: branchui.deleteMerged(
+                    self, appstate.api(), self._localSlug(r), r["path"], lambda: self.reloadView(self.localView, r))),
                 (_("Open at"), self._openAtMenu(local=True)),
                 website.menu(self, self._localSlug, lambda: requireApi(self), localPathOf=lambda r: r["path"]),
                 SEPARATOR,
                 Action(_("New release..."), lambda r: self._onGitHub(r, lambda api, o, n: flows.newRelease(
                     self, api, o, n, lambda: None))),
                 Action(_("Upload files and folders to GitHub..."), lambda r: self._onGitHub(r, self._uploadTo)),
-                Action(_("Submit an add-on release to the store..."), lambda r: self._onGitHub(r, lambda api, o, n:
-                       flows.chooseRelease(self, api, o, n, lambda rl: flows.submitToStore(self, api, o, n, rl),
-                                           onlyAddons=True))),
                 Action(_("Repository settings on GitHub..."), lambda r: self._onGitHub(r, self._settingsFor)),
                 SEPARATOR,
                 Action(_("Open the folder in File Explorer"), lambda r: os.startfile(r["path"])),
@@ -171,7 +159,8 @@ class MainFrame(BrowserFrame):
                                                                         lambda: None)),
                 Action(_("Upload files and folders to GitHub..."),
                        lambda r: self._uploadTo(self._api(), *r["full_name"].split("/", 1))),
-                Action(_("Submit an add-on release to the store..."), lambda r: self._storeFor(r["full_name"])),
+                Action(_("Delete merged branches..."), lambda r: branchui.deleteMerged(
+                    self, self._api(), tuple(r["full_name"].split("/", 1)))),
                 Action(_("Repository settings..."), lambda r: self._settingsFor(self._api(), *r["full_name"].split("/", 1))),
                 Action(_("Topics..."), lambda r: flows.repoTopics(self, self._api(), *r["full_name"].split("/", 1), r,
                                                                   lambda: self.reloadView(self.myReposView))),
@@ -258,15 +247,6 @@ class MainFrame(BrowserFrame):
                                       if self._search["query"]
                                       else _("Use File, Search GitHub to find repositories, people, issues or code.")),
             emptyText=_("Use File, Search GitHub to find repositories, people, issues or code."))
-        self.submissionsView = View(
-            _("Add-on store submissions"), _("&Submission"), self._loadSubmissions,
-            lambda i: f"#{i['number']} {i.get('title', '')} ("
-                      + (_("closed") if i.get("state") == "closed" else _("open")) + f", {when(i.get('created_at'))})",
-            lambda i: (i.get("body") or "")[:5000],
-            onActivate=lambda i: openIssueOrPull(self, self._api(), store.DATASTORE_OWNER, store.DATASTORE_REPO,
-                                                 "issue", i["number"]),
-            actions=[Action(_("Open in browser"), lambda i: openInBrowser(i.get("html_url")), "Ctrl+Shift+B")],
-            emptyText=_("No submissions yet. Use the Add-on Store menu to submit a release."))
         self.orgsView = View(
             _("Organizations"), _("Or&ganization"), lambda: orgApi.myMemberships(self._api(required=True)),
             self._describeMembership,
@@ -297,9 +277,10 @@ class MainFrame(BrowserFrame):
                 Action(_("Leave an organization (opens GitHub)"), lambda m: openInBrowser(orgApi.MY_ORGS_URL),
                        needsItem=False),
             ],
-            emptyText=_("You are not in any organization. Account menu, Create an organization."))
+            emptyText=_("You are not in any organization. Account menu, Create an organization."),
+            key="Ctrl+9")   # as before 2.15.0, when Ctrl+8 was the store submissions (now in the Add-on Store menu)
         return [self.localView, self.myReposView, self.notificationsView, self.workView, self.bookmarksView,
-                self.gistsView, self.searchView, self.submissionsView, self.orgsView]
+                self.gistsView, self.searchView, self.orgsView]
 
     # organizations
 
@@ -445,12 +426,6 @@ class MainFrame(BrowserFrame):
             flows.repoSettings(self, api, owner, repo, info, branches, lambda: self.reloadView(self.myReposView))
         runAsync(self, lambda: (repoApi.getRepository(api, owner, repo), repoApi.listRemoteBranches(api, owner, repo)),
                  done)
-
-    def _storeFor(self, fullName):
-        api = self._api()
-        owner, repo = fullName.split("/", 1)
-        flows.chooseRelease(self, api, owner, repo, lambda rl: flows.submitToStore(self, api, owner, repo, rl),
-                            onlyAddons=True)
 
     def _localSlug(self, r):
         """(owner, repo) of a local repository's GitHub origin, or None."""
@@ -895,10 +870,6 @@ class MainFrame(BrowserFrame):
 
     # submissions
 
-    def _loadSubmissions(self):
-        api = self._api(required=True)
-        return store.mySubmissions(api, self._me(api))
-
     # ----------------------------------------------------------------
     # File menu: open link
     # ----------------------------------------------------------------
@@ -1117,22 +1088,6 @@ class MainFrame(BrowserFrame):
         def work():
             appstate.accounts.migrateLegacy(lambda t: appstate.apiFactory(t).currentUser())
         threading.Thread(target=lambda: _quiet(work), daemon=True).start()
-
-    # ----------------------------------------------------------------
-    # Add-on Store menu
-    # ----------------------------------------------------------------
-
-    def _storeFlow(self, then):
-        api = requireApi(self)
-        if api:
-            flows.chooseMyRepository(self, api, lambda owner, repo: flows.chooseRelease(
-                self, api, owner, repo, lambda release: then(self, api, owner, repo, release), onlyAddons=True))
-
-    def _newReleaseFlow(self):
-        api = requireApi(self)
-        if api:
-            flows.chooseMyRepository(self, api, lambda owner, repo: flows.newRelease(self, api, owner, repo,
-                                                                                    lambda: None))
 
     # ----------------------------------------------------------------
     # Tools and Help

@@ -1,7 +1,7 @@
 # GitHub Explorer, a portable GitHub program for screen reader users.
 # License: GNU General Public License v3 (GPL-3.0)
 
-"""Step-by-step tasks that menus start: releases, the NVDA Add-on Store, uploads, repository
+"""Step-by-step tasks that menus start: releases, uploads, repository
 settings, new and deleted repositories, merging, cloning. Each asks with forms and works in the background."""
 
 import os
@@ -276,115 +276,8 @@ def releaseText(release):
 
 
 # ----------------------------------------------------------------------
-# NVDA Add-on Store
+# choosing a repository and a release (the store's own steps are in storeui.py)
 # ----------------------------------------------------------------------
-
-def _downloadToTemp(api, owner, repo, asset):
-    folder = tempfile.mkdtemp(prefix="ghx-addon-")
-    target = os.path.join(folder, asset["name"])
-    data.downloadAsset(api, owner, repo, asset["id"], target)
-    return target
-
-
-def submitToStore(parent, api, owner, repo, release):
-    """Check the release, then open NV Access's submission form on GitHub with every field filled in.
-
-    NV Access's automation starts only when the form is sent from the web page, so the user presses
-    Submit new issue there.
-    """
-    asset = _pickAsset(parent, release, _("Choose the add-on file"), onlyAddons=True)
-    if asset is None:
-        return
-    ui.message(_("Reading the add-on file..."))
-
-    def work():
-        path = _downloadToTemp(api, owner, repo, asset)
-        try:
-            manifest = store.readManifest(path)
-        finally:
-            shutil.rmtree(os.path.dirname(path), ignore_errors=True)
-        return manifest, store.publishedVersions(api, manifest["name"]), repoApi.getRepository(api, owner, repo)
-
-    def done(result, error):
-        if error:
-            showError(parent, error)
-            return
-        _submitForm(parent, release, asset, *result)
-    runAsync(parent, work, done)
-
-
-def _submitForm(parent, release, asset, manifest, versions, info):
-    fields = store.defaultFields(release, asset, info, manifest)
-    lines = [store.describeManifest(manifest), ""]
-    if versions:
-        lines.append(_("Versions already in the store: {v}").format(v=", ".join(versions)))
-        if manifest["version"] in versions:
-            lines.append(_("Warning: version {v} is already in the store. Raise the version number first.").format(
-                v=manifest["version"]))
-    else:
-        lines.append(_("This add-on is not in the store yet. The first submission is checked by NV Access staff, "
-                       "which can take some days."))
-    lines += ["", _("When you press Open filled form, the GitHub page opens with these values. Check them there and "
-                    "press Submit new issue. NV Access's automation then checks the add-on and reports in that issue.")]
-    channels = list(store.CHANNELS)
-
-    def values(dlg):
-        v = dlg.values()
-        v.pop("info", None)
-        v["channel"] = channels[v["channel"]]
-        return v
-
-    def copyText(dlg):
-        copyAndSay(store.submissionTitle(manifest) + "\n\n" + store.submissionText(values(dlg)))
-
-    def check(v):
-        v = dict(v, channel=channels[v["channel"]])
-        problems = store.validate(v, release)
-        return "\n".join(problems) if problems else None
-
-    with FormDialog(parent, _("Submit to the NVDA Add-on Store"), [
-        ("info", "info", _("Add-on"), "\n".join(lines)),
-        ("downloadUrl", "text", _("&Download address of the add-on file"), fields["downloadUrl"]),
-        ("sourceUrl", "text", _("&Source code address"), fields["sourceUrl"]),
-        ("publisher", "text", _("&Publisher (your name or group)"), fields["publisher"]),
-        ("channel", "choice", _("&Channel"), channels.index(fields["channel"]), [_("stable"), _("beta"), _("dev")]),
-        ("licenseName", "text", _("&License name"), fields["licenseName"]),
-        ("licenseUrl", "text", _("License &address"), fields["licenseUrl"]),
-    ], okLabel=_("&Open filled form on GitHub"), extraButtons=[(_("Cop&y submission text"), copyText)],
-            validate=check) as dlg:
-        if dlg.ShowModal() != wx.ID_OK:
-            return
-        v = values(dlg)
-    wx.LaunchDefaultBrowser(store.submissionUrl(v, manifest))
-    ui.message(_("The submission form is open in your browser. Check it and press Submit new issue."))
-
-
-def installAddon(parent, api, owner, repo, release):
-    """Download the release's .nvda-addon file and open it, so NVDA asks whether to install it."""
-    asset = _pickAsset(parent, release, _("Choose the add-on file"), onlyAddons=True)
-    if asset is None or not confirm(parent, _("Download {name} and open it in NVDA? NVDA then asks whether to install "
-                                              "it.").format(name=asset["name"])):
-        return
-
-    def work():
-        path = _downloadToTemp(api, owner, repo, asset)
-        return path, store.readManifest(path)
-
-    def done(result, error):
-        if error:
-            showError(parent, error)
-            return
-        path, manifest = result
-        try:
-            os.startfile(path)
-        except OSError:
-            showInfo(parent, _("The file was saved here; open it to install: {p}").format(p=path))
-            return
-        ui.message(_("Opening {name} version {v} in NVDA.").format(name=manifest.get("summary", manifest["name"]),
-                                                                  v=manifest["version"]))
-    ui.message(_("Downloading {name}...").format(name=asset["name"]))
-    runAsync(parent, work, done)
-
 
 def chooseRelease(parent, api, owner, repo, then, onlyAddons=False):
     """Load the repository's releases, let the user choose one, then call then(release)."""

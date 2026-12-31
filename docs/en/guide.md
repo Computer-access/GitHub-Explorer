@@ -28,7 +28,7 @@ GitHub Explorer is a portable program for working with Git and GitHub with a scr
   * Repository: Ctrl+J clones it to this computer, Ctrl+D downloads a ZIP, Ctrl+Shift+K forks it, Ctrl+Shift+T opens its settings, Ctrl+F1 reads the README, Ctrl+Shift+B opens it on GitHub, Ctrl+Shift+L copies its link.
   * Work on this computer: F9 stashes changes and Shift+F9 lists stashes, F8 merges a branch and Shift+F8 updates from the main branch, Ctrl+F8 finishes and Ctrl+Shift+F8 cancels a merge, Ctrl+Shift+Z changes the last commit, F12 opens a command prompt there and Ctrl+Shift+E File Explorer.
   * Conflicts: F7 keeps your version, Shift+F7 keeps theirs, Ctrl+F7 marks the file as fixed.
-  * Commits and branches: Ctrl+Shift+H copies a commit ID, Ctrl+Shift+N makes a branch from a commit, Ctrl+Shift+S switches to a branch, Ctrl+M merges it into the current one.
+  * Commits and branches: Ctrl+Shift+H copies a commit ID, Ctrl+Shift+N makes a branch from a commit, Enter switches to a branch, Ctrl+M merges it into the current one.
   * Issues and pull requests: Ctrl+E edits, Ctrl+Shift+G edits labels, Ctrl+Shift+A assignees, Ctrl+Shift+O checks out a pull request.
   * Workflow runs: Ctrl+Shift+A runs all jobs again, Ctrl+Shift+X cancels a run.
 * In text windows: Ctrl+F finds, F3 finds the next match, Ctrl+G goes to a line. In editors Ctrl+S saves, or commits to GitHub.
@@ -65,7 +65,8 @@ Everything GitHub Desktop does with a repository on your computer is in the repo
 * Repository menu: undo the last commit (Ctrl+Z; its changes stay in the files), change the last commit (amend: message and the current changes), leave changes aside, changes left aside (put back or delete), merge a branch into the current branch, update from the main branch (gets main from GitHub, or from the original repository in a fork, and merges it), open a command prompt here. Undo and change are refused for a commit that is already on GitHub.
 * Conflicts: when a merge, revert or copied commit finds lines changed on both sides, the files show as conflict in the Changes view. For each file choose use my version, use their version, or edit it and mark it as fixed (the program refuses while the <<<<<<< and >>>>>>> lines are still in it). Then Repository, Finish the merge. Repository, Cancel the merge puts everything back as before.
 * Commits view: revert a commit (a new commit that takes it back; the safe way for commits already on GitHub), copy a commit to the current branch (cherry-pick), create a tag on a commit (Ctrl+T, optionally sent to GitHub).
-* Branches and tags view: merge into the current branch, rename a branch (F2), delete a branch or tag (Del; asks again when commits would be lost, and offers to delete it on GitHub too), send a tag to GitHub.
+* Branches and tags view: merge into the current branch, rename a branch (F2), delete a branch or tag (Del; asks again when commits would be lost, and offers to delete it on GitHub too; on a remote branch it deletes the branch on GitHub), delete merged branches, send a tag to GitHub.
+* Delete merged branches (Ctrl+F9 in the repository window; also in the Repository menu of both repository lists): looks at every branch on GitHub and on this computer and shows in one list those whose work is already in the main branch, also when the pull request was merged with Squash or Rebase. Each line says where the branch is and which pull request merged it. The checked ones are deleted, in both places at once, after one question. A second box says which branches stay and why: not merged, commits made after the merge, a pull request still open, protected, or the branch you are on. The main branch is never offered. The report gives the last commit ID of each deleted branch; a new branch from that ID brings it back.
 * Pull requests view: check out on this computer, to try someone's pull request; it becomes the branch pr/<number>.
 
 ## Suggesting changes to someone else's repository (fork and pull request)
@@ -87,14 +88,14 @@ You may not change another person's repository directly. On GitHub you suggest c
 
 Repositories side by side: the first page shows the repositories as lists in columns, three to a row. Tab goes through them in this order: Local repositories, My GitHub repositories (your account's own), one list for each organization you belong to ("Organization" and its name, in alphabetical order), Shared with me (other people's repositories where you are a collaborator; only when there are some), and last the details. Shift+Tab goes back. The menu, the details and the status bar belong to the list that has the focus, and each list keeps its own selection and filter. F5 in any of the GitHub lists downloads them all again. The organization lists are not in the View menu; Tab reaches them.
 
-Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notifications (Ctrl+3), My work (Ctrl+4), Bookmarks (Ctrl+5), Gists (Ctrl+6), Search results (Ctrl+7), Add-on store submissions (Ctrl+8), Organizations (Ctrl+9).
+Views: Local repositories (Ctrl+1), My GitHub repositories (Ctrl+2), Notifications (Ctrl+3), My work (Ctrl+4), Bookmarks (Ctrl+5), Gists (Ctrl+6), Search results (Ctrl+7), Organizations (Ctrl+9).
 
 * File: add a local repository (Ctrl+O), scan a folder, clone (Ctrl+Shift+O), new repository on GitHub (Ctrl+Shift+N), open a link or repository (Ctrl+L), search GitHub (Ctrl+E).
 * Repository (local repositories): open, update from GitHub (Ctrl+U: fetch and fast-forward pull; never merges, refuses with local changes), commit all changes (Ctrl+K), open the folder, open on GitHub, remove from the list (Del, files stay).
 * Repository (my GitHub repositories): open, clone, star, fork, bookmark, copy links, delete on GitHub (Del, you type the name), sort.
 * Notification: open the issue or pull request in the program, mark as read or done, mute, mark all as read, show unread, all or involving me.
 * Account: sign in, other accounts, switch account, sign out, my profile (Ctrl+P), find a person, GitHub settings, sign-in status.
-* Add-on Store: submit an add-on release to the NVDA Add-on Store, install an add-on from a release, new release with an add-on file, my store submissions, store rules.
+* Add-on Store: everything for the NVDA Add-on Store, see below. Nothing of the store is in another menu.
 * Tools: settings (language, background notification check, sounds, folders), git path, check notifications now, open the data folder.
 
 ## Repository window
@@ -107,12 +108,12 @@ Local views: Changes, Commits, Branches and tags, Files. GitHub views: About, Fi
 * Changes: read the changes, edit, commit one file (Ctrl+Shift+K).
 * Commits: open a commit (files and their diffs), new branch from a commit, filter by author or path.
 * Files (on the computer): open, Backspace goes up, edit (Ctrl+E) and commit, new file (Ctrl+N), new folder, rename or move (F2), copy, Recycle Bin (Del), add from the computer.
-* Files on GitHub: the same without cloning; each change is one commit. Switch branch on GitHub (Ctrl+Shift+H), history (Ctrl+H), download, copy links, create or delete a branch.
+* Files on GitHub: the same without cloning; each change is one commit. Switch branch on GitHub (Ctrl+Shift+H), history (Ctrl+H), download, copy links, create a branch, delete the branch whose files are shown, delete merged branches.
 * Issues: open (the whole conversation with menus for comments), new issue (Ctrl+N, with the repository's templates and forms), comment (Ctrl+R), close as completed or not planned, filter.
 * Pull requests: open (conversation, changed files, reviews, code comments, checks), new (Ctrl+N), merge (Ctrl+M, checked first), submit review, close or reopen.
-* Releases: new (Ctrl+N, with files), edit (Ctrl+E), delete (Del), attach files, download, copy a download link, submit to the NVDA Add-on Store (Ctrl+Shift+S), install the add-on in NVDA.
+* Releases: new (Ctrl+N, with files), edit (Ctrl+E), delete (Del), attach files, download, copy a download link.
 * Actions: open a run (jobs, steps, logs), re-run failed jobs (Ctrl+Shift+R), cancel, run a workflow (Ctrl+N), filter.
-* Add-on Store menu: submit or install from one of this repository's releases.
+* Add-on Store menu: submit or update this repository's add-on (Ctrl+Shift+S; the selected release in the Releases list, elsewhere the newest one), my submissions, install the add-on in NVDA.
 
 ## Websites: preview and GitHub Pages
 
@@ -146,7 +147,16 @@ Main window, Organizations (Ctrl+9, also Account, My organizations) lists your o
 
 ## The NVDA Add-on Store
 
-NV Access accepts add-ons through a form on GitHub. GitHub Explorer reads the add-on file of the release, shows which versions are already in the store, checks the values and opens the form already filled in. Check it in the browser and press Submit new issue. NV Access's automation then checks the add-on and answers in that issue; read the answers in Add-on store submissions (Ctrl+8).
+Everything is in the Add-on Store menu:
+
+* Update my add-on in the store: a window with your add-ons in the store. Each line says the version in the store and whether your newest release can be sent. Enter shows what will be sent; Submit sends it. Publisher, source, license and the rest are taken from the version before, so nothing has to be typed.
+* Submit a new add-on: choose among your repositories that have a release with an .nvda-addon file, read what will be sent, press Submit.
+* My submissions and the store's answers (Ctrl+8): Enter opens a submission with the answers of NV Access as comments; you can answer there.
+* New release with an add-on file, Install an add-on from a release, Store rules and help.
+
+No browser is needed: the submission goes from the GitHub account you are signed in with, as the store's own form, and the store's automatic checks start by themselves. Before sending, GitHub Explorer checks what the store would refuse: a version that is already there, a version number in another form, a private repository, an NVDA version that is not final on the stable channel, and a file that is already waiting in an open submission. Change the values, in the window that shows what will be sent, changes the publisher, the channel and so on.
+
+Only when GitHub does not let the program send, or NV Access has changed its form, the program says why and offers the filled form in the browser; there you press Create.
 
 ## Portable use and safety
 

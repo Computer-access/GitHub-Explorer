@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.15.0 - unreleased
+* Everything of the NVDA Add-on Store is in the Add-on Store menu, and nowhere else: not in the Repository and
+  Release menus, not in the right-click menus, not among the views of the main window. Ctrl+8 opens my submissions
+  from that menu; Organizations keeps Ctrl+9.
+* Submitting needs no browser. The submission is sent as the store's own form from the account you are signed in
+  with, so the store's automatic checks start by themselves. The browser is offered only when GitHub or a changed
+  form does not allow it, with the reason.
+* Update my add-on in the store (new): your add-ons in the store, with the version there and the release that can be
+  sent. Publisher, source and license come from the version before; Enter, then Submit.
+* Submit a new add-on lists only repositories that have a release with an .nvda-addon file, and takes the newest one.
+* What the store would refuse is said before anything is sent: a version that is already there (1.2 and 1.2.0 are the
+  same for the store), another form of version number, a private repository, an NVDA version that is not final, a file
+  that is already in an open submission.
+* Delete merged branches (new, Ctrl+F9; Repository menu, the branches lists and both repository lists): one list of
+  the branches whose work is in the main branch, on GitHub and on this computer, also after Squash and Rebase; one
+  question; and the reason for every branch that stays. Before, there was only Delete for one branch at a time.
+* Fixed: deleting a branch whose pull request was merged with Squash warned that its commits would be lost. Delete
+  did nothing on a remote branch in Branches and tags; it now deletes it on GitHub. A branch deleted from Files on
+  GitHub stayed in the list to choose from.
+* In Branches and tags, Enter switches to a branch; Ctrl+Shift+S is now the store's key in the whole repository window.
+
 ## 2.14.0 - unreleased
 * The Applications key, Shift+F10 and a right click open a menu in the details too: copy the selected text or all
   the details, select all, read them in a window, and the menu of the selected item. The windows that show or

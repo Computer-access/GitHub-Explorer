@@ -8,12 +8,13 @@ import threading
 import ui
 import wx
 
+from .addonStore import StoreError
 from .fileops import FileOpError
 from .forms import showError
 from .gitcli import GitError
 from .githubApi import ApiError
 
-KNOWN_ERRORS = (GitError, ApiError, FileOpError)
+KNOWN_ERRORS = (GitError, ApiError, FileOpError, StoreError)
 
 
 def logError(text, withTrace=False):

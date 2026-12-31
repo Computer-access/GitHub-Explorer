@@ -26,6 +26,7 @@ DEFAULTS = {
     "Update from the main branch": "Shift+F8",
     "Finish the merge (after fixing conflicts)": "Ctrl+F8",
     "Cancel the merge": "Ctrl+Shift+F8",
+    "Delete merged branches...": "Ctrl+F9",
     "Open a command prompt here": "F12",
     "Open the folder in File Explorer": "Ctrl+Shift+E",
     "Read the README": "Ctrl+F1",
@@ -45,7 +46,6 @@ DEFAULTS = {
     "New branch from this commit...": "Ctrl+Shift+N",
     "Copy commit ID": "Ctrl+Shift+H",
     "Copy this commit to the current branch (cherry-pick)...": "Ctrl+Shift+P",
-    "Switch to this branch": "Ctrl+Shift+S",
     "Merge into the current branch": "Ctrl+M",
     # files
     "Show the changes of this file": "Ctrl+H",

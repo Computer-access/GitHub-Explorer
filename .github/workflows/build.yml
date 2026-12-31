@@ -46,8 +46,8 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --disable-pip-version-check -q wxPython accessible-output2
-          foreach ($test in "check_imports_and_names", "test_keys", "test_column_keys", "test_windows", "test_context_menus", "test_addon_store",
-                              "test_merged_branches", "test_localwork", "test_store_window") {
+          foreach ($test in "check_imports_and_names", "test_addon_store", "test_merged_branches", "test_localwork",
+                              "test_store_window", "test_keys", "test_column_keys", "test_windows", "test_context_menus") {
             python "tests\$test.py"
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }

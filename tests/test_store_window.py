@@ -10,6 +10,7 @@ Run: python tests/test_store_window.py      (TEST_LANG=kn runs it in Kannada)
 import re
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -120,6 +121,14 @@ def press(code, change=None):
     return step
 
 
+def until(done, seconds=8):
+    """Wait for background work, longer on a slow computer, then a moment more for anything that should not come."""
+    end = time.time() + seconds
+    while not done() and time.time() < end:
+        pump(0.1)
+    pump(0.4)
+
+
 def submit(*steps, yes=()):
     for box in (messages, dialogs, browsers, sent, script, answers):
         box.clear()
@@ -127,7 +136,7 @@ def submit(*steps, yes=()):
     answers.extend(yes)
     action = next(a for a in dict(repoFrame._extraMenus)[STORE_MENU] if a and a.key == "Ctrl+Shift+S")
     repoFrame.runAction(action)
-    pump(1.2)
+    until(lambda: messages or opened or (dialogs and not sent and not script))
 
 
 seen = []
@@ -154,9 +163,10 @@ check(("closed", 78) in sent and len(browsers) == 1, "without the store's label:
 outcome.update(result="waiting", number=79)
 submit(press(wx.ID_OK), yes=[wx.YES])
 check(opened == [79] and not browsers, "already sent: the open submission is opened")
+opened.clear()
 outcome.update(result="unsure")
 submit(press(wx.ID_OK))
-check(len(messages) == 1 and not browsers, "not certain: told, nothing sent again")
+check(len(messages) == 1 and len(sent) == 1 and not browsers, f"not certain: told, nothing sent again: {messages}")
 outcome.update(result="sent", number=80)
 published[:] = ["1.2.0"]
 submit(press(wx.ID_OK))
@@ -191,13 +201,14 @@ published[:] = ["1.1.0"]
 storeui._downloadToTemp = package()
 script.append(press(wx.ID_OK))
 window.activate()
-pump(1.2)
+until(lambda: messages)
 check(len(sent) == 1 and not browsers, "Enter on an add-on, then Submit: the update is sent")
 store.addonRepositories = lambda api: [("o/r", "v1")]
 sent.clear()
 script.extend([press(wx.ID_OK), press(wx.ID_OK)])
+messages.clear()
 storeui.submitNew(main)
-pump(1.5)
+until(lambda: messages)
 check(len(sent) == 1, "Submit a new add-on: choose it, then Submit")
 
 # ----- merged branches -----
@@ -219,19 +230,20 @@ messages.clear()
 answers[:] = [wx.NO]
 script[:] = [press(wx.ID_OK, lambda d: seen.append((d.getValue("rows"), d.getValue("kept"))))]
 repoFrame._deleteMerged()
-pump(1.0)
+until(lambda: messages)
 check(len(seen[0][0]) == 1 and seen[0][0][0].startswith("done"), f"checked at first: only what is surely merged: {seen}")
 check(seen[0][1].count("work") == 1, "a branch that stays has one line with the reason")
 check("done" in messages[0] and not gone, "the question names the branches, and No deletes nothing")
 answers[:] = [wx.YES]
 script[:] = [press(wx.ID_OK)]
+messages.clear()
 repoFrame._deleteMerged()
-pump(1.0)
+until(lambda: len(messages) > 1)
 check(gone == [["done"]] and any("aaaaaaaaaa" in m for m in messages), "Yes deletes the checked ones and reports them")
 state["rows"] = []
 messages.clear()
 repoFrame._deleteMerged()
-pump(1.0)
+until(lambda: messages)
 check(len(messages) == 1 and "work" in messages[0], "nothing merged: said so, with the reasons")
 check(not [m for m in messages if "Unexpected" in m], "no unexpected error")
 print("ALL STORE WINDOW TESTS RAN")

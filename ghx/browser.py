@@ -123,7 +123,8 @@ class View:
     """One list of things: what to load, how to say each item, its details and its menu."""
 
     def __init__(self, title, menuTitle, loader, describe, detail=None, actions=(), onActivate=None,
-                 emptyText="", asyncDetail=False, moreLoader=None, statusText=None, autoLoad=True, group=None):
+                 emptyText="", asyncDetail=False, moreLoader=None, statusText=None, autoLoad=True, group=None,
+                 key=None):
         self.title = title
         self.menuTitle = menuTitle
         self.loader = loader
@@ -140,6 +141,7 @@ class View:
         self.loaded = False
         self.selection = 0
         self.group = group      # views of one group are shown together, each in its own list (a column)
+        self.key = key          # its key in the View menu, when it is not simply the next one of Ctrl+1 to Ctrl+0
         self.shown = []         # the items in the list (after the filter)
         self.filter = ""
         self.loadSeq = 0
@@ -465,7 +467,8 @@ class BrowserFrame(PageMixin, wx.Frame):
         self._viewMenuIds = []
         viewKeys = ["Ctrl+1", "Ctrl+2", "Ctrl+3", "Ctrl+4", "Ctrl+5", "Ctrl+6", "Ctrl+7", "Ctrl+8", "Ctrl+9", "Ctrl+0"]
         for index, view in enumerate(self.views):
-            label = view.title + (f"\t{viewKeys[index]}" if index < len(viewKeys) else "")
+            viewKey = view.key or (viewKeys[index] if index < len(viewKeys) else "")
+            label = view.title + (f"\t{viewKey}" if viewKey else "")
             item = viewMenu.AppendRadioItem(wx.ID_ANY, label)
             self._viewMenuIds.append(item.GetId())
             self.Bind(wx.EVT_MENU, lambda e, i=index: self.showView(i, focus=True), item)

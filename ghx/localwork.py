@@ -15,11 +15,13 @@ import wx
 
 from . import appstate
 from . import localgit as lg
+from . import mergedbranches as mb
 from .browser import SEPARATOR, Action, BrowserFrame, View
 from .common import runAsync
 from .forms import FormDialog, askText, confirm, pickOne, showError
 from .gitcli import (GitError, addAndCommit, currentBranch, getStatus, hasCommits, listBranches,
                      listRemoteBranches, localChanges, remotes, switchBranch)
+from .githubApi import ApiError
 
 
 def operationText(op):
@@ -82,7 +84,8 @@ class LocalWorkMixin:
         return [
             Action(_("Merge into the current branch"), self._mergeRef, enabled=kind("branch", "remote")),
             Action(_("Rename the branch..."), self._renameRef, "F2", enabled=kind("branch")),
-            Action(_("Delete..."), self._deleteRef, "Del", enabled=kind("branch", "tag")),
+            Action(_("Delete..."), self._deleteRef, "Del"),
+            Action(_("Delete merged branches..."), lambda r: self._deleteMerged(), needsItem=False),
             Action(_("Send the tag to GitHub"), self._pushTag, enabled=kind("tag")),
         ]
 
@@ -418,6 +421,9 @@ class LocalWorkMixin:
                 self._asyncStep(lambda: lg.deleteRemoteTag(self.git, self.path, name, token=token),
                                 _("Tag deleted on GitHub too."))
             return True
+        if kind == "remote":
+            self._deleteOnGitHub(name)
+            return
         if not confirm(self, _("Delete the branch {b} on this computer?").format(b=name)):
             return
         try:
@@ -425,17 +431,54 @@ class LocalWorkMixin:
         except GitError as error:
             if not getattr(error, "notMerged", False):
                 raise
-            if not confirm(self, _("The branch {b} has commits that are on no other branch; they would be lost. "
+            # a pull request merged with Squash or Rebase: git does not see that the work is in the main branch
+            number = self._mergedBy(name, f"refs/heads/{name}")
+            if number:
+                self.say(_("Pull request #{n} merged this branch, so nothing is lost.").format(n=number))
+            elif not confirm(self, _("The branch {b} has commits that are on no other branch; they would be lost. "
                                    "Delete it anyway?").format(b=name)):
                 return
             lg.deleteBranch(self.git, self.path, name, force=True)
         self.say(_("Branch deleted."))
         remote = self._trackedRemote(name)
-        if remote and confirm(self, _("Delete the branch {b} on GitHub too ({r})?").format(b=name, r=remote)):
+        if remote and confirm(self, _("Delete the branch {b} on GitHub too ({r})?").format(b=name, r=remote) + "\n" +
+                              self._whatIsLost(remote, name)):
             token = appstate.token()
             self._asyncStep(lambda: lg.deleteRemoteBranch(self.git, self.path, remote, name, token),
                             _("Branch deleted on GitHub too."))
         return True
+
+    def _mergedBy(self, branch, ref):
+        """The merged pull request that holds this branch as it is now, or None (also when GitHub cannot say)."""
+        if not self.api:
+            return None
+        try:
+            return mb.mergedPull(self.api, (self.owner, self.repo), getattr(self, "info", None), branch,
+                                 lg.runGit(self.git, ["rev-parse", ref], self.path).strip())
+        except (GitError, ApiError):
+            return None
+
+    def _whatIsLost(self, remote, branch):
+        """For the question before a branch on GitHub goes: is its work in the main branch?"""
+        main, ref = self._mainBranch(), f"refs/remotes/{remote}/{branch}"
+        if mb.contains(self.git, self.path, f"refs/remotes/{remote}/{main}", ref):
+            return _("All its commits are in {main}, so nothing is lost.").format(main=main)
+        number = self._mergedBy(branch, ref) if remote == "origin" else None
+        if number:
+            return _("Pull request #{n} merged it, so nothing is lost.").format(n=number)
+        return _("No merged pull request holds all its commits. Commits that are only on this branch would be lost.")
+
+    def _deleteOnGitHub(self, ref):
+        """Delete on a line "Remote branch: origin/name"."""
+        remote, _sep, branch = ref.partition("/")
+        if branch == self._mainBranch():
+            showError(self, _("{b} is the main branch, so it cannot be deleted.").format(b=branch))
+            return
+        if confirm(self, _("Delete the branch {b} on GitHub ({r})?").format(b=branch, r=remote) + "\n" +
+                   self._whatIsLost(remote, branch)):
+            token = appstate.token()
+            self._asyncStep(lambda: lg.deleteRemoteBranch(self.git, self.path, remote, branch, token),
+                            _("Branch deleted on GitHub."))
 
     def _trackedRemote(self, name):
         """The remote that has a branch of this name (as of the last update), or ""."""

@@ -16,14 +16,15 @@ import ui
 import wx
 
 from . import actions as act
-from . import addonStore as store
 from . import appstate
+from . import branchui
 from . import fileops
 from . import flows
 from . import githubData as data
 from . import releases as rel
 from . import remoteFiles as rf
 from . import repos as repoApi
+from . import storeui
 from . import website
 from .browser import SEPARATOR, Action, BrowserFrame, View, findOpen, openOnce, windowKey
 from .common import afterWork, copyAndSay, openInBrowser, requireApi, runAsync, when
@@ -59,17 +60,8 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
             view.group = "repository"
         title =Path(path).name if path else f"{self.owner}/{self.repo}"
         repoMenu = self._repositoryMenu()
-        storeMenu = [
-            Action(_("Submit an add-on release to the store..."), lambda x: self._storeRelease(flows.submitToStore),
-                   needsItem=False, enabled=lambda: bool(self.api)),
-            Action(_("Install an add-on from a release..."), lambda x: self._storeRelease(flows.installAddon),
-                   needsItem=False, enabled=lambda: bool(self.api)),
-            Action(_("Store rules and help"), lambda x: openInBrowser(
-                "https://github.com/nvaccess/addon-datastore/blob/master/docs/submitters/submissionGuide.md"),
-                needsItem=False),
-        ]
         super().__init__(parent, _("Repository: {name}").format(name=title), views,
-                         extraMenus=[(_("&Repository"), repoMenu), (_("Add-&on Store"), storeMenu)])
+                         extraMenus=[(_("&Repository"), repoMenu), (_("Add-&on Store"), storeui.repositoryMenu(self))])
         if slug and not self.api:
             self.say(_("Sign in to GitHub to see issues, pull requests, releases and actions."))
         elif path and not slug:
@@ -109,6 +101,8 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                    needsItem=False, enabled=local),
             Action(_("Switch branch..."), lambda x: self._switchBranchDialog(), "Ctrl+B", needsItem=False, enabled=local),
             Action(_("New branch..."), lambda x: self._newBranch(), needsItem=False, enabled=local),
+            Action(_("Delete merged branches..."), lambda x: self._deleteMerged(), needsItem=False,
+                   enabled=lambda: bool(self.api or (self.path and self.git))),
             SEPARATOR,
             website.menu(self, lambda x: (self.owner, self.repo) if self.owner else None,
                          lambda: self.api or requireApi(self), needsItem=False,
@@ -184,6 +178,24 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
     def _afterPublish(self):
         self.say(_("Close and open this repository again to see its GitHub views."))
         self._refreshLocal()
+
+    def _deleteMerged(self):
+        slug = (self.owner, self.repo) if self.owner else None
+        branchui.deleteMerged(self, self.api, slug, self.path, self._afterBranches)
+
+    def _afterBranches(self):
+        """The lists of branches again, after some were deleted."""
+        if self.path:
+            self.reloadView(self.refsView)
+        if self.api:
+            def done(branches, error):
+                if error:
+                    return
+                self.branches = branches
+                if self._remoteBranch and self._remoteBranch not in branches:   # its files were shown
+                    self._remoteBranch, self._remoteDir = self._defaultBranch(), ""
+                    self.reloadView(self.remoteFilesView)
+            runAsync(self, lambda: repoApi.listRemoteBranches(self.api, self.owner, self.repo), done)
 
     def _switchBranchDialog(self):
         refs = [name for name, current in listBranches(self.git, self.path) if not current]
@@ -285,10 +297,6 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                 appstate.repoStore.save(repos + [str(Path(path).resolve())])
                 ui.message(_("Added to the list."))
         flows.clone(self, f"{self.owner}/{self.repo}", cloned)
-
-    def _storeRelease(self, then):
-        flows.chooseRelease(self, self.api, self.owner, self.repo,
-                            lambda release: then(self, self.api, self.owner, self.repo, release), onlyAddons=True)
 
     # ----------------------------------------------------------------
     # local views
@@ -580,7 +588,9 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                        "Ctrl+Shift+B"),
                 SEPARATOR,
                 Action(_("Create a branch from this branch..."), lambda e: self._createRemoteBranch(), needsItem=False),
-                Action(_("Delete this branch..."), lambda e: self._deleteRemoteBranch(), needsItem=False),
+                Action(_("Delete the branch whose files are shown..."), lambda e: self._deleteRemoteBranch(),
+                       needsItem=False, enabled=lambda: self._remoteBranch not in ("", self._defaultBranch())),
+                Action(_("Delete merged branches..."), lambda e: self._deleteMerged(), needsItem=False),
             ],
             statusText=lambda items: _("Branch {b}, folder /{p}, {n} item(s)").format(
                 b=self._remoteBranch, p=self._remoteDir, n=len(items)),
@@ -650,11 +660,6 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                 Action(_("Download a file..."), lambda r: flows.downloadAsset(self, api, owner, repo, r), "Ctrl+D"),
                 Action(_("Delete a file..."), lambda r: flows.deleteAsset(self, api, owner, repo, r, reloadReleases)),
                 Action(_("Copy a download link"), lambda r: flows.copyDownloadLink(self, r), "Ctrl+Shift+L"),
-                SEPARATOR,
-                Action(_("Submit to the NVDA Add-on Store..."), lambda r: flows.submitToStore(self, api, owner, repo, r),
-                       "Ctrl+Shift+S", enabled=lambda: bool(store.addonAssets(self.selectedItem() or {}))),
-                Action(_("Install the add-on in NVDA..."), lambda r: flows.installAddon(self, api, owner, repo, r),
-                       enabled=lambda: bool(store.addonAssets(self.selectedItem() or {}))),
                 SEPARATOR,
                 Action(_("Read the notes as a web page"), lambda r: showMarkdown(self, rel.describeRelease(r),
                                                                                  r.get("body") or "")),
@@ -1009,6 +1014,8 @@ class RepoFrame(LocalWorkMixin, BrowserFrame):
                 if error:
                     showError(self, error)
                     return
+                if branch in self.branches:
+                    self.branches.remove(branch)
                 self._remoteBranch, self._remoteDir = self._defaultBranch(), ""
                 self.say(_("Branch deleted. Now on {b}.").format(b=self._remoteBranch))
                 self.reloadView(self.remoteFilesView)

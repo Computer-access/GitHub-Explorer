@@ -17,6 +17,15 @@ msgstr "ಖಾತೆ (&A)"
 msgid "&Add"
 msgstr "ಸೇರಿಸಿ (&A)"
 
+msgid "&Add the current changes to this commit"
+msgstr "ಈಗಿನ ಬದಲಾವಣೆಗಳನ್ನೂ ಈ commit ಗೆ ಸೇರಿಸಿ (&A)"
+
+msgid "&Add-on"
+msgstr "ಆಡ್‌ಆನ್ (&A)"
+
+msgid "&Address of the preview"
+msgstr "preview ನ &ವಿಳಾಸ"
+
 msgid "&Announce"
 msgstr "ಘೋಷಿಸಿ (&A)"
 
@@ -59,14 +68,26 @@ msgstr "Branch (&B)"
 msgid "&Branch (empty for all branches)"
 msgstr "Branch (ಎಲ್ಲಾ branch ಗಳಿಗೆ ಖಾಲಿ ಬಿಡಿ) (&B)"
 
+msgid "&Branch name (empty: made from the title)"
+msgstr "Branch ಹೆಸರು, ಖಾಲಿ ಬಿಟ್ಟರೆ ಶೀರ್ಷಿಕೆಯಿಂದ ಮಾಡಲಾಗುತ್ತದೆ (&B)"
+
+msgid "&Branch of your fork with the changes"
+msgstr "ಬದಲಾವಣೆಗಳಿರುವ ನಿಮ್ಮ fork ನ branch (&B)"
+
 msgid "&Busy (limited availability)"
 msgstr "ಕಾರ್ಯನಿರತ (ಸೀಮಿತ ಲಭ್ಯತೆ) (&B)"
 
 msgid "&Change"
 msgstr "ಬದಲಾವಣೆ (&C)"
 
+msgid "&Change the values..."
+msgstr "ಮೌಲ್ಯಗಳನ್ನು ಬದಲಿಸಿ... (&C)"
+
 msgid "&Channel"
 msgstr "ಚಾನಲ್ (&C)"
+
+msgid "&Choose this one"
+msgstr "ಇದನ್ನು ಆರಿಸು (&C)"
 
 msgid "&Chosen files and folders: none yet"
 msgstr "ಆಯ್ದ ಕಡತ ಮತ್ತು ಫೋಲ್ಡರ್‌ಗಳು: ಇನ್ನೂ ಇಲ್ಲ (&C)"
@@ -83,11 +104,17 @@ msgstr "Clone ಫೋಲ್ಡರ್ (Documents\\GitHub ಗೆ ಖಾಲಿ ಬ�
 msgid "&Close	Ctrl+W"
 msgstr "ಮುಚ್ಚಿ (&C)	Ctrl+W"
 
+msgid "&Collaborator"
+msgstr "ಸಹಯೋಗಿ (&C)"
+
 msgid "&Comment"
 msgstr "ಕಾಮೆಂಟ್ (&C)"
 
 msgid "&Commit"
 msgstr "Commit (&C)"
+
+msgid "&Commit message"
+msgstr "Commit ಸಂದೇಶ (&C)"
 
 msgid "&Company"
 msgstr "ಕಂಪನಿ (&C)"
@@ -110,14 +137,29 @@ msgstr "Release ತಯಾರಿಸಿ (&C)"
 msgid "&Delete for ever"
 msgstr "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ (&D)"
 
+msgid "&Delete the checked branches..."
+msgstr "ಗುರುತು ಹಾಕಿದ branch ಗಳನ್ನು ಅಳಿಸಿ... (&D)"
+
 msgid "&Description"
 msgstr "ವಿವರಣೆ (&D)"
 
 msgid "&Description (optional)"
 msgstr "ವಿವರಣೆ (ಐಚ್ಛಿಕ) (&D)"
 
+msgid "&Description for the owner (optional)"
+msgstr "ಮಾಲೀಕರಿಗೆ ವಿವರಣೆ, ಬೇಕಿದ್ದರೆ (&D)"
+
+msgid "&Description for the owner: what and why (optional)"
+msgstr "ಮಾಲೀಕರಿಗೆ ವಿವರಣೆ: ಏನು ಮತ್ತು ಏಕೆ, ಬೇಕಿದ್ದರೆ (&D)"
+
+msgid "&Display name"
+msgstr "ತೋರುವ ಹೆಸರು (&D)"
+
 msgid "&Download address of the add-on file"
 msgstr "ಆಡ್‌ಆನ್ ಕಡತದ ಡೌನ್‌ಲೋಡ್ ವಿಳಾಸ (&D)"
+
+msgid "&Download and install"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (&D)"
 
 msgid "&Download folder (empty to ask each time)"
 msgstr "ಡೌನ್‌ಲೋಡ್ ಫೋಲ್ಡರ್ (ಪ್ರತಿ ಬಾರಿ ಕೇಳಲು ಖಾಲಿ ಬಿಡಿ) (&D)"
@@ -143,6 +185,12 @@ msgstr "ಕಡತದ ಹೆಸರು (&F)"
 msgid "&File name, for example notes.md"
 msgstr "ಕಡತದ ಹೆಸರು, ಉದಾ. notes.md (&F)"
 
+msgid "&Files to commit (Space to check or uncheck)"
+msgstr "Commit ಮಾಡುವ ಫೈಲ್‌ಗಳು (&F) (ಗುರುತು ಹಾಕಲು ಅಥವಾ ತೆಗೆಯಲು Space)"
+
+msgid "&Folder"
+msgstr "ಫೋಲ್ಡರ್ (&F)"
+
 msgid "&Folder in the repository (empty for the top folder)"
 msgstr "Repository ಯಲ್ಲಿನ ಫೋಲ್ಡರ್ (ಮೇಲಿನ ಫೋಲ್ಡರ್‌ಗೆ ಖಾಲಿ ಬಿಡಿ) (&F)"
 
@@ -163,6 +211,9 @@ msgstr "ಮುಖಪುಟದ ವಿಳಾಸ (&H)"
 
 msgid "&Invitation"
 msgstr "ಆಹ್ವಾನ (&I)"
+
+msgid "&Invite"
+msgstr "ಆಹ್ವಾನಿಸಿ (&I)"
 
 msgid "&Issue"
 msgstr "Issue (&I)"
@@ -200,11 +251,23 @@ msgstr "ಲಿಂಕ್ (&L)"
 msgid "&Mark a notification as read when I open it"
 msgstr "ಅಧಿಸೂಚನೆಯನ್ನು ತೆರೆದಾಗ ಓದಿದಂತೆ ಗುರುತಿಸಿ (&M)"
 
+msgid "&Member"
+msgstr "ಸದಸ್ಯ (&M)"
+
+msgid "&Members can create repositories"
+msgstr "ಸದಸ್ಯರು ರೆಪೊಸಿಟರಿಗಳನ್ನು ರಚಿಸಬಹುದು (&M)"
+
 msgid "&Membership"
 msgstr "ಸದಸ್ಯತ್ವ (&M)"
 
+msgid "&Merged branches: {n}. The checked ones are deleted (Space checks or unchecks)"
+msgstr "Merge ಆದ branch ಗಳು: {n}. ಗುರುತು ಹಾಕಿದವು ಅಳಿಸಲ್ಪಡುತ್ತವೆ (Space ಒತ್ತಿದರೆ ಗುರುತು ಹಾಕುತ್ತದೆ ಅಥವಾ ತೆಗೆಯುತ್ತದೆ) (&M)"
+
 msgid "&Message (empty to clear the status)"
 msgstr "ಸಂದೇಶ (ಸ್ಥಿತಿ ತೆರವುಗೊಳಿಸಲು ಖಾಲಿ ಬಿಡಿ) (&M)"
+
+msgid "&Message (optional)"
+msgstr "ಸಂದೇಶ (&M) (ಐಚ್ಛಿಕ)"
 
 msgid "&Name"
 msgstr "ಹೆಸರು (&N)"
@@ -221,14 +284,17 @@ msgstr "GitHub ನಲ್ಲಿ ಹೆಸರು (&N)"
 msgid "&Next"
 msgstr "ಮುಂದೆ (&N)"
 
+msgid "&Not now"
+msgstr "ಈಗ ಬೇಡ (&N)"
+
 msgid "&Notes"
 msgstr "ಟಿಪ್ಪಣಿಗಳು (&N)"
 
 msgid "&Notification"
 msgstr "ಅಧಿಸೂಚನೆ (&N)"
 
-msgid "&Open filled form on GitHub"
-msgstr "ತುಂಬಿದ ಫಾರ್ಮ್ ಅನ್ನು GitHub ನಲ್ಲಿ ತೆರೆಯಿರಿ (&O)"
+msgid "&Open windows (Enter goes there, Delete closes it)"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು (&O) (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಅದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
 
 msgid "&Or paste the Client ID here"
 msgstr "ಅಥವಾ Client ID ಯನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ (&O)"
@@ -239,6 +305,9 @@ msgstr "ಅಥವಾ token ಅನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ (&
 msgid "&Order"
 msgstr "ಕ್ರಮ (&O)"
 
+msgid "&Organization"
+msgstr "ಸಂಸ್ಥೆ (&O)"
+
 msgid "&Owner"
 msgstr "ಮಾಲೀಕರು (&O)"
 
@@ -247,6 +316,9 @@ msgstr "ವ್ಯಕ್ತಿ (&P)"
 
 msgid "&Play a sound for new notifications"
 msgstr "ಹೊಸ ಅಧಿಸೂಚನೆಗಳಿಗೆ ಶಬ್ದ ಮಾಡಿ (&P)"
+
+msgid "&Port"
+msgstr "&Port"
 
 msgid "&Pre-release"
 msgstr "ಪೂರ್ವ-release (Pre-release) (&P)"
@@ -269,11 +341,17 @@ msgstr "ಸಾರ್ವಜನಿಕ ಕೀ (ಅಂಟಿಸಿ) (&P)"
 msgid "&Publish"
 msgstr "ಪ್ರಕಟಿಸಿ (&P)"
 
+msgid "&Publish from"
+msgstr "ಎಲ್ಲಿಂದ ಪ್ರಕಟಿಸಬೇಕು (&P)"
+
 msgid "&Publisher (your name or group)"
 msgstr "ಪ್ರಕಾಶಕರು (ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಗುಂಪು) (&P)"
 
 msgid "&Pull request"
 msgstr "Pull request (&P)"
+
+msgid "&Reload the page in the browser when a file of the website changes"
+msgstr "ವೆಬ್‌ಸೈಟ್‌ನ ಕಡತ ಬದಲಾದಾಗ browser ನಲ್ಲಿ ಪುಟವನ್ನು ತಾನೇ &reload ಮಾಡು"
 
 msgid "&Repository"
 msgstr "Repository (&R)"
@@ -283,6 +361,12 @@ msgstr "ಫಲಿತಾಂಶ (&R)"
 
 msgid "&Review"
 msgstr "Review (&R)"
+
+msgid "&Role"
+msgstr "ಪಾತ್ರ (&R)"
+
+msgid "&Role in the team"
+msgstr "ತಂಡದಲ್ಲಿ ಪಾತ್ರ (&R)"
 
 msgid "&Run"
 msgstr "ನಡೆಸಿ (&R)"
@@ -295,6 +379,15 @@ msgstr "ಹೊಸ ಅಧಿಸೂಚನೆಗಳು ಯಾವುದರ ಬಗ್
 
 msgid "&Search"
 msgstr "ಹುಡುಕಿ (&S)"
+
+msgid "&Secret (only its members and owners see it)"
+msgstr "ರಹಸ್ಯ, ಅದರ ಸದಸ್ಯರು ಮತ್ತು ಮಾಲೀಕರು ಮಾತ್ರ ನೋಡುತ್ತಾರೆ (&S)"
+
+msgid "&Send"
+msgstr "ಕಳುಹಿಸಿ (&S)"
+
+msgid "&Send the tag to GitHub now"
+msgstr "Tag ಅನ್ನು ಈಗಲೇ GitHub ಗೆ ಕಳುಹಿಸಿ (&S)"
 
 msgid "&Send to GitHub"
 msgstr "GitHub ಗೆ ಕಳುಹಿಸಿ (&S)"
@@ -314,6 +407,9 @@ msgstr "ಮೂಲ ಕೋಡ್ ವಿಳಾಸ (&S)"
 msgid "&Start from (empty for the current commit; a branch, tag or commit ID)"
 msgstr "ಇಲ್ಲಿಂದ ಆರಂಭಿಸಿ (ಈಗಿನ commit ಗೆ ಖಾಲಿ ಬಿಡಿ; branch, tag ಅಥವಾ commit ID) (&S)"
 
+msgid "&Stash"
+msgstr "ಬದಿಗಿಟ್ಟದ್ದು (&S)"
+
 msgid "&Submission"
 msgstr "ಸಲ್ಲಿಕೆ (&S)"
 
@@ -323,6 +419,12 @@ msgstr "ಸಲ್ಲಿಸಿ (&S)"
 msgid "&Tag name (choose an existing tag or type a new one)"
 msgstr "Tag ಹೆಸರು (ಇರುವ tag ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಹೊಸದನ್ನು ಟೈಪ್ ಮಾಡಿ) (&T)"
 
+msgid "&Tag name, for example v1.2.0"
+msgstr "Tag ಹೆಸರು (&T), ಉದಾ. v1.2.0"
+
+msgid "&Team"
+msgstr "ತಂಡ (&T)"
+
 msgid "&Text (needed for comment and request changes)"
 msgstr "ಪಠ್ಯ (ಕಾಮೆಂಟ್ ಮತ್ತು ಬದಲಾವಣೆ ಕೇಳುವುದಕ್ಕೆ ಅಗತ್ಯ) (&T)"
 
@@ -331,6 +433,9 @@ msgstr "ಶೀರ್ಷಿಕೆ (&T)"
 
 msgid "&Title or name"
 msgstr "ಶೀರ್ಷಿಕೆ ಅಥವಾ ಹೆಸರು (&T)"
+
+msgid "&Title: what did you change? (also the commit message)"
+msgstr "ಶೀರ್ಷಿಕೆ: ನೀವು ಏನು ಬದಲಾಯಿಸಿದಿರಿ? (ಇದೇ commit ಸಂದೇಶವೂ ಆಗುತ್ತದೆ) (&T)"
 
 msgid "&Tools"
 msgstr "ಉಪಕರಣಗಳು (&T)"
@@ -351,7 +456,7 @@ msgid "&Watched repository"
 msgstr "ವೀಕ್ಷಿಸುತ್ತಿರುವ repository (&W)"
 
 msgid "&Website"
-msgstr "ವೆಬ್‌ಸೈಟ್ (&W)"
+msgstr "Website (&W)"
 
 msgid "&What did you change? (the commit message)"
 msgstr "ನೀವು ಏನು ಬದಲಾಯಿಸಿದಿರಿ? (commit ಸಂದೇಶ) (&W)"
@@ -361,6 +466,9 @@ msgstr "ನಿಮ್ಮ ಸಾರ್ವಜನಿಕ repository ಗಳಲ್ಲ�
 
 msgid "&Wiki enabled"
 msgstr "ವಿಕಿ ಸಕ್ರಿಯ (&W)"
+
+msgid "&Window"
+msgstr "ವಿಂಡೋ (&W)"
 
 msgid "&Words to search for (empty for none)"
 msgstr "ಹುಡುಕಬೇಕಾದ ಪದಗಳು (ಇಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ) (&W)"
@@ -404,6 +512,12 @@ msgstr ".gitignore ಮಾದರಿ (ಐಚ್ಛಿಕ) (&G)"
 msgid "... and {n} more"
 msgstr "... ಮತ್ತು ಇನ್ನೂ {n}"
 
+msgid "/ (the whole repository)"
+msgstr "/ (ಇಡೀ repository)"
+
+msgid "/docs"
+msgstr "/docs"
+
 msgid "1 month"
 msgstr "1 ತಿಂಗಳು"
 
@@ -425,11 +539,32 @@ msgstr "3 ದಿನಗಳು"
 msgid "6 months"
 msgstr "6 ತಿಂಗಳು"
 
+msgid "A GitHub Actions workflow (the site is built)"
+msgstr "GitHub Actions workflow (ಸೈಟ್ build ಆಗುತ್ತದೆ)"
+
+msgid "A branch and folder (the files as they are)"
+msgstr "ಒಂದು branch ಮತ್ತು ಫೋಲ್ಡರ್ (ಫೈಲ್‌ಗಳು ಇದ್ದ ಹಾಗೆಯೇ)"
+
 msgid "A folder"
 msgstr "ಒಂದು ಫೋಲ್ಡರ್"
 
+msgid "A free port each time"
+msgstr "ಪ್ರತಿ ಬಾರಿ ಖಾಲಿ ಇರುವ port"
+
 msgid "A merged pull request cannot be reopened."
 msgstr "Merge ಆದ pull request ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಲಾಗದು."
+
+msgid "A new build was asked for. The website changes in a minute or two."
+msgstr "ಹೊಸ build ಕೇಳಲಾಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
+
+msgid "A short note to find these changes again (optional)"
+msgstr "ಈ ಬದಲಾವಣೆಗಳನ್ನು ಮತ್ತೆ ಗುರುತಿಸಲು ಒಂದು ಚಿಕ್ಕ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)"
+
+msgid "A value must be one line, without ###."
+msgstr "ಪ್ರತಿ ಮೌಲ್ಯ ಒಂದೇ ಸಾಲಿನಲ್ಲಿರಬೇಕು, ಅದರಲ್ಲಿ ### ಇರಬಾರದು."
+
+msgid "A window with changes is still open, so the account was not changed."
+msgstr "ಬದಲಾವಣೆಗಳಿರುವ ಒಂದು ವಿಂಡೋ ಇನ್ನೂ ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ ಖಾತೆಯನ್ನು ಬದಲಾಯಿಸಲಿಲ್ಲ."
 
 msgid "API limits"
 msgstr "API ಮಿತಿಗಳು"
@@ -445,6 +580,12 @@ msgstr "ಸ್ವೀಕರಿಸಿ"
 
 msgid "Accept the invitation"
 msgstr "ಆಹ್ವಾನ ಸ್ವೀಕರಿಸಿ"
+
+msgid "Access given."
+msgstr "ಪ್ರವೇಶ ನೀಡಲಾಗಿದೆ."
+
+msgid "Access removed."
+msgstr "ಪ್ರವೇಶ ತೆಗೆಯಲಾಗಿದೆ."
 
 msgid "Account overview and plan"
 msgstr "ಖಾತೆಯ ಸಾರಾಂಶ ಮತ್ತು ಯೋಜನೆ"
@@ -466,6 +607,12 @@ msgstr "ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ..."
 
 msgid "Add a local repository..."
 msgstr "ಸ್ಥಳೀಯ repository ಸೇರಿಸಿ..."
+
+msgid "Add a member to {team}"
+msgstr "{team} ತಂಡಕ್ಕೆ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ"
+
+msgid "Add a member..."
+msgstr "ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ..."
 
 msgid "Add an email address..."
 msgstr "ಇಮೇಲ್ ವಿಳಾಸ ಸೇರಿಸಿ..."
@@ -506,14 +653,23 @@ msgstr "ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ ಅಥವಾ ತೆ
 msgid "Add the cloned repository to the list?"
 msgstr "Clone ಮಾಡಿದ repository ಯನ್ನು ಪಟ್ಟಿಗೆ ಸೇರಿಸಬೇಕೇ?"
 
+msgid "Add to &teams (optional)"
+msgstr "ತಂಡಗಳಿಗೆ ಸೇರಿಸಿ, ಬೇಕಿದ್ದರೆ (&T)"
+
+msgid "Add to a team..."
+msgstr "ತಂಡಕ್ಕೆ ಸೇರಿಸಿ..."
+
+msgid "Add {who} to which team?"
+msgstr "{who} ಅವರನ್ನು ಯಾವ ತಂಡಕ್ಕೆ ಸೇರಿಸಬೇಕು?"
+
 msgid "Add-&on Store"
 msgstr "ಆಡ್‌ಆನ್ ಸ್ಟೋರ್ (&O)"
 
 msgid "Add-on"
 msgstr "ಆಡ್‌ಆನ್"
 
-msgid "Add-on store submissions"
-msgstr "ಆಡ್‌ಆನ್ ಸ್ಟೋರ್ ಸಲ್ಲಿಕೆಗಳು"
+msgid "Added to Local repositories in the main window."
+msgstr "ಮುಖ್ಯ ವಿಂಡೋದ ಸ್ಥಳೀಯ repository ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ."
 
 msgid "Added to the list."
 msgstr "ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ."
@@ -521,8 +677,20 @@ msgstr "ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ."
 msgid "Added. GitHub sends a message to confirm it."
 msgstr "ಸೇರಿಸಲಾಗಿದೆ. ದೃಢೀಕರಿಸಲು GitHub ಒಂದು ಸಂದೇಶ ಕಳುಹಿಸುತ್ತದೆ."
 
+msgid "Address: {url}"
+msgstr "ವಿಳಾಸ: {url}"
+
+msgid "Admin"
+msgstr "Admin (ಪೂರ್ಣ ನಿರ್ವಹಣೆ)"
+
 msgid "All"
 msgstr "ಎಲ್ಲವೂ"
+
+msgid "All changes discarded. The changed files are in the Recycle Bin."
+msgstr "ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ. ಬದಲಾದ ಫೈಲ್‌ಗಳು Recycle Bin ನಲ್ಲಿವೆ."
+
+msgid "All its commits are in {main}, so nothing is lost."
+msgstr "ಇದರ ಎಲ್ಲಾ commit ಗಳು {main} ನಲ್ಲಿವೆ, ಆದ್ದರಿಂದ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ."
 
 msgid "All marked as read."
 msgstr "ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಲಾಗಿದೆ."
@@ -536,14 +704,29 @@ msgstr "ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳು"
 msgid "All releases"
 msgstr "ಎಲ್ಲಾ release ಗಳು"
 
+msgid "All {ext} files"
+msgstr "ಎಲ್ಲಾ {ext} ಫೈಲ್‌ಗಳು"
+
 msgid "Already at the top folder."
 msgstr "ಈಗಾಗಲೇ ಮೇಲಿನ ಫೋಲ್ಡರ್‌ನಲ್ಲಿದ್ದೀರಿ."
+
+msgid "Alt+Home: the main window"
+msgstr "Alt+Home: ಮುಖ್ಯ ವಿಂಡೋ"
+
+msgid "Alt+Left: back to the page you came from"
+msgstr "Alt+Left: ನೀವು ಬಂದ ಪುಟಕ್ಕೆ ಹಿಂದಕ್ಕೆ"
+
+msgid "Alt+Right: forward again"
+msgstr "Alt+Right: ಮತ್ತೆ ಮುಂದಕ್ಕೆ"
 
 msgid "Another account"
 msgstr "ಇನ್ನೊಂದು ಖಾತೆ"
 
 msgid "Any result"
 msgstr "ಯಾವುದೇ ಫಲಿತಾಂಶ"
+
+msgid "Applications key, Shift+F10 or a right click: the menu of the selected item, of the details or of the text"
+msgstr "Applications ಕೀ, Shift+F10 ಅಥವಾ ರೈಟ್ ಕ್ಲಿಕ್: ಆಯ್ದ ಅಂಶದ, ವಿವರಗಳ ಅಥವಾ ಪಠ್ಯದ ಮೆನು"
 
 msgid "Approve"
 msgstr "ಅನುಮೋದಿಸಿ"
@@ -578,8 +761,14 @@ msgstr "ಕಡತಗಳನ್ನು ಲಗತ್ತಿಸಿ..."
 msgid "Author: {a}"
 msgstr "ಲೇಖಕರು: {a}"
 
+msgid "Back to the previous page (Alt+Left)"
+msgstr "ಹಿಂದಿನ ಪುಟಕ್ಕೆ (Alt+Left)"
+
 msgid "Best match"
 msgstr "ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ"
+
+msgid "Billing and plans"
+msgstr "ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಪ್ಲಾನ್‌ಗಳು"
 
 msgid "Block a person"
 msgstr "ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ತಡೆಯಿರಿ"
@@ -611,11 +800,26 @@ msgstr "ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು"
 msgid "Both are needed."
 msgstr "ಎರಡೂ ಅಗತ್ಯ."
 
+msgid "Both sides changed the same lines in {n} file(s): {files}.\n\nIn the Changes view, choose for each file: use my version, use their version, or edit it and mark it as fixed. Then use Repository, Finish the merge. Or use Repository, Cancel the merge to go back."
+msgstr "{n} ಫೈಲ್‌(ಗಳ)ಲ್ಲಿ ಎರಡೂ ಕಡೆ ಅದೇ ಸಾಲುಗಳು ಬದಲಾಗಿವೆ: {files}.\n\nಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಪ್ರತಿ ಫೈಲ್‌ಗೆ ಆಯ್ಕೆ ಮಾಡಿ: ನನ್ನ ಆವೃತ್ತಿ, ಅವರ ಆವೃತ್ತಿ, ಅಥವಾ ಸಂಪಾದಿಸಿ ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ. ನಂತರ Repository, Merge ಮುಗಿಸಿ. ಹಿಂದಿನಂತೆ ಮಾಡಲು Repository, Merge ರದ್ದುಮಾಡಿ."
+
+msgid "Both sides changed the same lines in {n} file(s): {files}. Fix them in the Changes view, then use Repository, Finish the merge."
+msgstr "{n} ಫೈಲ್‌(ಗಳ)ಲ್ಲಿ ಎರಡೂ ಕಡೆ ಅದೇ ಸಾಲುಗಳು ಬದಲಾಗಿವೆ: {files}. ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಸರಿಪಡಿಸಿ, ನಂತರ Repository, Merge ಮುಗಿಸಿ."
+
 msgid "Branch"
 msgstr "Branch"
 
 msgid "Branch and commit message are required."
 msgstr "Branch ಮತ್ತು commit ಸಂದೇಶ ಅಗತ್ಯ."
+
+msgid "Branch deleted on GitHub too."
+msgstr "GitHub ನಲ್ಲೂ branch ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Branch deleted on GitHub."
+msgstr "GitHub ನಲ್ಲಿ branch ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Branch deleted."
+msgstr "Branch ಅಳಿಸಲಾಗಿದೆ."
 
 msgid "Branch deleted. Now on {b}."
 msgstr "Branch ಅಳಿಸಲಾಗಿದೆ. ಈಗ {b} ನಲ್ಲಿ."
@@ -625,6 +829,9 @@ msgstr "GitHub ನಲ್ಲಿರುವ branch, ಕೊನೆಯ ಅಪ್‌ಡ�
 
 msgid "Branch on GitHub: {b}"
 msgstr "GitHub ನಲ್ಲಿರುವ branch: {b}"
+
+msgid "Branch {b}"
+msgstr "Branch {b}"
 
 msgid "Branch {b} created and switched to."
 msgstr "Branch {b} ತಯಾರಿಸಿ ಅದಕ್ಕೆ ಬದಲಾಯಿಸಲಾಗಿದೆ."
@@ -641,6 +848,21 @@ msgstr "Branch: {b}"
 msgid "Branches and tags"
 msgstr "Branch ಮತ್ತು tag ಗಳು"
 
+msgid "Branches that &stay, and why: {n}"
+msgstr "ಉಳಿಯುವ branch ಗಳು ಮತ್ತು ಕಾರಣ: {n} (&S)"
+
+msgid "Bring them to {name}"
+msgstr "ಅವನ್ನು {name} ಗೆ ಜೊತೆಗೆ ಒಯ್ಯಿರಿ"
+
+msgid "Build error: {message}"
+msgstr "Build ದೋಷ: {message}"
+
+msgid "Build the website again"
+msgstr "Website ಅನ್ನು ಮತ್ತೆ build ಮಾಡು"
+
+msgid "Built by a GitHub Actions workflow (see the Actions view of the repository)."
+msgstr "GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ (repository ಯ Actions ವಿಭಾಗ ನೋಡಿ)."
+
 msgid "C&heck"
 msgstr "Check (&H)"
 
@@ -653,14 +875,44 @@ msgstr "ರದ್ದುಮಾಡಿ"
 msgid "Cancel requested."
 msgstr "ರದ್ದುಮಾಡಲು ಕೇಳಲಾಗಿದೆ."
 
+msgid "Cancel the invitation of {who}?"
+msgstr "{who} ಅವರ ಆಹ್ವಾನವನ್ನು ರದ್ದುಮಾಡಬೇಕೆ?"
+
+msgid "Cancel the invitation..."
+msgstr "ಆಹ್ವಾನವನ್ನು ರದ್ದುಮಾಡಿ..."
+
+msgid "Cancel the merge"
+msgstr "Merge ರದ್ದುಮಾಡಿ"
+
 msgid "Cancel the run"
 msgstr "Run ರದ್ದುಮಾಡಿ"
 
 msgid "Cancel this run?"
 msgstr "ಈ run ಅನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?"
 
+msgid "Cancel {what}? Everything goes back to how it was before it started."
+msgstr "{what} ರದ್ದುಮಾಡಬೇಕೇ? ಎಲ್ಲವೂ ಅದು ಆರಂಭವಾಗುವ ಮೊದಲಿನಂತೆ ಆಗುತ್ತದೆ."
+
 msgid "Cancelled"
 msgstr "ರದ್ದಾದವು"
+
+msgid "Cancelled."
+msgstr "ರದ್ದುಮಾಡಲಾಗಿದೆ."
+
+msgid "Change the last commit"
+msgstr "ಕೊನೆಯ commit ಬದಲಾಯಿಸಿ"
+
+msgid "Change the last commit (amend)..."
+msgstr "ಕೊನೆಯ commit ಬದಲಾಯಿಸಿ (amend)..."
+
+msgid "Change the permission..."
+msgstr "ಅನುಮತಿಯನ್ನು ಬದಲಾಯಿಸಿ..."
+
+msgid "Change the role (maintainer or member)..."
+msgstr "ಪಾತ್ರ ಬದಲಾಯಿಸಿ (maintainer ಅಥವಾ ಸದಸ್ಯ)..."
+
+msgid "Change the role (owner or member)..."
+msgstr "ಪಾತ್ರ ಬದಲಾಯಿಸಿ (ಮಾಲೀಕ ಅಥವಾ ಸದಸ್ಯ)..."
 
 msgid "Change username (opens GitHub settings)"
 msgstr "ಬಳಕೆದಾರ ಹೆಸರು ಬದಲಿಸಿ (GitHub ಸೆಟ್ಟಿಂಗ್ ತೆರೆಯುತ್ತದೆ)"
@@ -677,14 +929,47 @@ msgstr "ಬದಲಾದ ಕಡತಗಳು ({n})"
 msgid "Changes"
 msgstr "ಬದಲಾವಣೆಗಳು"
 
+msgid "Changes discarded. The changed file is in the Recycle Bin."
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ. ಬದಲಾದ ಫೈಲ್ Recycle Bin ನಲ್ಲಿದೆ."
+
+msgid "Changes left aside"
+msgstr "ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು"
+
+msgid "Changes left aside (stashes)..."
+msgstr "ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು (stash)..."
+
+msgid "Changes left aside {when}: {m}. Press Enter to put them back."
+msgstr "{when} ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು: {m}. ಮರಳಿ ತರಲು Enter ಒತ್ತಿ."
+
+msgid "Changes left aside. Bring them back with Repository, Changes left aside."
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಲಾಗಿದೆ. Repository, ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು ಇದರಿಂದ ಮರಳಿ ತನ್ನಿ."
+
+msgid "Channel"
+msgstr "ಚಾನೆಲ್"
+
+msgid "Channel: {c}"
+msgstr "ಚಾನೆಲ್: {c}"
+
+msgid "Check at least one branch."
+msgstr "ಕನಿಷ್ಠ ಒಂದು branch ಗೆ ಗುರುತು ಹಾಕಿ."
+
+msgid "Check at least one file."
+msgstr "ಕನಿಷ್ಠ ಒಂದು ಫೈಲ್‌ಗೆ ಗುರುತು ಹಾಕಿ."
+
 msgid "Check for new notifications now"
 msgstr "ಹೊಸ ಅಧಿಸೂಚನೆಗಳನ್ನು ಈಗ ಪರಿಶೀಲಿಸಿ"
+
+msgid "Check out on this computer (to try it)"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ ತನ್ನಿ (ಪ್ರಯತ್ನಿಸಿ ನೋಡಲು)"
 
 msgid "Checking GitHub..."
 msgstr "GitHub ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
 
 msgid "Checking the token with GitHub..."
 msgstr "Token ಅನ್ನು GitHub ನೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
+
+msgid "Checking where your changes can go..."
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಎಲ್ಲಿಗೆ ಹೋಗಬಹುದು ಎಂದು ಪರಿಶೀಲಿಸುತ್ತಿದೆ..."
 
 msgid "Checking whether it can be merged..."
 msgstr "Merge ಮಾಡಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
@@ -694,6 +979,12 @@ msgstr "Check ಗಳು"
 
 msgid "Choose a branch"
 msgstr "ಒಂದು branch ಆಯ್ಕೆಮಾಡಿ"
+
+msgid "Choose a branch."
+msgstr "ಒಂದು branch ಆರಿಸಿ."
+
+msgid "Choose a channel: stable, beta or dev."
+msgstr "ಚಾನೆಲ್ ಆರಿಸಿ: stable, beta ಅಥವಾ dev."
 
 msgid "Choose a file"
 msgstr "ಒಂದು ಕಡತ ಆಯ್ಕೆಮಾಡಿ"
@@ -758,6 +1049,9 @@ msgstr "Clone ಮಾಡಬೇಕಾದ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮ�
 msgid "Choose the folder to save into"
 msgstr "ಉಳಿಸಬೇಕಾದ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ"
 
+msgid "Choose the permission"
+msgstr "ಅನುಮತಿಯನ್ನು ಆರಿಸಿ"
+
 msgid "Clear the filter"
 msgstr "ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ"
 
@@ -800,6 +1094,12 @@ msgstr "Pull request ಮುಚ್ಚಿ ಅಥವಾ ಮತ್ತೆ ತೆರ�
 msgid "Close or reopen..."
 msgstr "ಮುಚ್ಚಿ ಅಥವಾ ಮತ್ತೆ ತೆರೆಯಿರಿ..."
 
+msgid "Close this window"
+msgstr "ಈ ಕಿಟಕಿ ಮುಚ್ಚು"
+
+msgid "Close this window (Ctrl+W)"
+msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ (Ctrl+W)"
+
 msgid "Closed and merged"
 msgstr "ಮುಚ್ಚಿದ ಮತ್ತು merge ಆದವು"
 
@@ -823,6 +1123,9 @@ msgstr "{code} ಕೋಡ್ ನಕಲಿಸಲಾಗಿದೆ. ಅದನ್ನ�
 
 msgid "Collaborators limit: {n}"
 msgstr "ಸಹಯೋಗಿಗಳ ಮಿತಿ: {n}"
+
+msgid "Combine them with a merge instead? You then choose, file by file, which lines to keep, in the Changes view."
+msgstr "ಬದಲಿಗೆ merge ಮೂಲಕ ಒಟ್ಟುಗೂಡಿಸಬೇಕೇ? ಆಗ ಯಾವ ಸಾಲುಗಳು ಉಳಿಯಬೇಕು ಎಂದು ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಫೈಲ್‌ವಾರು ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ."
 
 msgid "Comment"
 msgstr "ಕಾಮೆಂಟ್"
@@ -856,6 +1159,12 @@ msgstr "ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ commit ಮಾಡ�
 
 msgid "Commit message"
 msgstr "Commit ಸಂದೇಶ"
+
+msgid "Commit some files"
+msgstr "ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು commit ಮಾಡಿ"
+
+msgid "Commit some files..."
+msgstr "ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು commit ಮಾಡಿ..."
 
 msgid "Commit the changes before closing?"
 msgstr "ಮುಚ್ಚುವ ಮೊದಲು ಬದಲಾವಣೆಗಳನ್ನು commit ಮಾಡಬೇಕೇ?"
@@ -893,14 +1202,20 @@ msgstr "Commit ಆಯಿತು. ಅದನ್ನು GitHub ಗೆ ಕಳುಹಿ
 msgid "Completed"
 msgstr "ಪೂರ್ಣಗೊಂಡಿದೆ"
 
+msgid "Conflict: mark as fixed (after editing)"
+msgstr "Conflict: ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ (ಸಂಪಾದಿಸಿದ ನಂತರ)"
+
+msgid "Conflict: use my version"
+msgstr "Conflict: ನನ್ನ ಆವೃತ್ತಿ ಬಳಸಿ"
+
+msgid "Conflict: use their version"
+msgstr "Conflict: ಅವರ ಆವೃತ್ತಿ ಬಳಸಿ"
+
 msgid "Contribution graph"
 msgstr "ಕೊಡುಗೆಗಳ ನಕ್ಷೆ"
 
 msgid "Conversation"
 msgstr "ಸಂಭಾಷಣೆ"
-
-msgid "Cop&y submission text"
-msgstr "ಸಲ್ಲಿಕೆಯ ಪಠ್ಯ ನಕಲಿಸಿ (&Y)"
 
 msgid "Copied to {path}."
 msgstr "{path} ಗೆ ನಕಲಿಸಲಾಗಿದೆ."
@@ -910,6 +1225,9 @@ msgstr "ನಕಲಿಸಲಾಗಿದೆ."
 
 msgid "Copy"
 msgstr "ನಕಲು"
+
+msgid "Copy &all the lines"
+msgstr "ಎಲ್ಲಾ ಸಾಲುಗಳನ್ನು ನಕಲಿಸು (&A)"
 
 msgid "Copy GitHub link"
 msgstr "GitHub ಲಿಂಕ್ ನಕಲಿಸಿ"
@@ -944,6 +1262,9 @@ msgstr "ಲಿಂಕ್ ನಕಲಿಸಿ"
 msgid "Copy raw address"
 msgstr "Raw ವಿಳಾಸ ನಕಲಿಸಿ"
 
+msgid "Copy the commit \"{s}\" to the branch {b}?"
+msgstr "\"{s}\" commit ಅನ್ನು {b} branch ಗೆ ನಕಲಿಸಬೇಕೇ?"
+
 msgid "Copy the details"
 msgstr "ವಿವರಗಳನ್ನು ನಕಲಿಸಿ"
 
@@ -953,11 +1274,26 @@ msgstr "ಫೋಲ್ಡರ್ ಪಥ ನಕಲಿಸಿ"
 msgid "Copy the line"
 msgstr "ಸಾಲನ್ನು ನಕಲಿಸಿ"
 
+msgid "Copy the link of the organization"
+msgstr "ಸಂಸ್ಥೆಯ ಲಿಂಕ್ ನಕಲಿಸಿ"
+
 msgid "Copy the path"
 msgstr "ಪಥ ನಕಲಿಸಿ"
 
 msgid "Copy the selected line"
 msgstr "ಆಯ್ದ ಸಾಲನ್ನು ನಕಲಿಸಿ"
+
+msgid "Copy the selected text"
+msgstr "ಆಯ್ದ ಪಠ್ಯವನ್ನು ನಕಲಿಸು"
+
+msgid "Copy the website address"
+msgstr "Website ವಿಳಾಸವನ್ನು copy ಮಾಡು"
+
+msgid "Copy this &line"
+msgstr "ಈ ಸಾಲನ್ನು ನಕಲಿಸು (&L)"
+
+msgid "Copy this commit to the current branch (cherry-pick)..."
+msgstr "ಈ commit ಅನ್ನು ಈಗಿನ branch ಗೆ ನಕಲಿಸಿ (cherry-pick)..."
 
 msgid "Copy to another name..."
 msgstr "ಬೇರೆ ಹೆಸರಿಗೆ ನಕಲಿಸಿ..."
@@ -970,6 +1306,15 @@ msgstr "GitHub OAuth app ತಯಾರಿಸಿ"
 
 msgid "Create a branch from this branch..."
 msgstr "ಈ branch ನಿಂದ ಹೊಸ branch ತಯಾರಿಸಿ..."
+
+msgid "Create a tag"
+msgstr "Tag ರಚಿಸಿ"
+
+msgid "Create a tag on this commit..."
+msgstr "ಈ commit ಮೇಲೆ tag ರಚಿಸಿ..."
+
+msgid "Create an organization (opens GitHub)"
+msgstr "ಹೊಸ ಸಂಸ್ಥೆ ರಚಿಸಿ (GitHub ತೆರೆಯುತ್ತದೆ)"
 
 msgid "Create as dra&ft"
 msgstr "ಕರಡು (draft) ಆಗಿ ತಯಾರಿಸಿ (&F)"
@@ -992,17 +1337,35 @@ msgstr "Ctrl+O ಕಡತಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ, Ct
 msgid "Ctrl+O adds files, Delete removes the selected one, Enter starts."
 msgstr "Ctrl+O ಕಡತಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ, Delete ಆಯ್ದದ್ದನ್ನು ತೆಗೆಯುತ್ತದೆ, Enter ಆರಂಭಿಸುತ್ತದೆ."
 
+msgid "Ctrl+Tab: the list of open windows (Enter goes there, Delete closes the chosen one)"
+msgstr "Ctrl+Tab: ತೆರೆದ ವಿಂಡೋಗಳ ಪಟ್ಟಿ (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
+
+msgid "Ctrl+W: close this window and go back"
+msgstr "Ctrl+W: ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ ಹಿಂದಕ್ಕೆ ಹೋಗಿ"
+
 msgid "Current branch."
 msgstr "ಈಗಿನ branch."
 
 msgid "Current limit"
 msgstr "ಈಗಿನ ಮಿತಿ"
 
+msgid "Cut"
+msgstr "ಕತ್ತರಿಸು"
+
+msgid "D&escription"
+msgstr "ವಿವರಣೆ (&E)"
+
 msgid "Decline"
 msgstr "ನಿರಾಕರಿಸಿ"
 
+msgid "Decline the invitation to {repo}? It cannot be accepted later."
+msgstr "{repo} ಗೆ ಬಂದ ಆಹ್ವಾನವನ್ನು ನಿರಾಕರಿಸಬೇಕೆ? ನಂತರ ಅದನ್ನು ಒಪ್ಪಲು ಆಗುವುದಿಲ್ಲ."
+
 msgid "Default &branch"
 msgstr "ಡೀಫಾಲ್ಟ್ branch (&B)"
+
+msgid "Default &permission of members on repositories"
+msgstr "ರೆಪೊಸಿಟರಿಗಳಲ್ಲಿ ಸದಸ್ಯರ ಮೂಲ ಅನುಮತಿ (&P)"
 
 msgid "Default branch: {b}"
 msgstr "ಡೀಫಾಲ್ಟ್ branch: {b}"
@@ -1016,8 +1379,17 @@ msgstr "ಒಂದು ಕಡತ ಅಳಿಸಿ..."
 msgid "Delete branch {b} on GitHub? Commits that are only on this branch may be lost."
 msgstr "GitHub ನಲ್ಲಿ {b} branch ಅಳಿಸಬೇಕೇ? ಈ branch ನಲ್ಲಿ ಮಾತ್ರ ಇರುವ commit ಗಳು ಕಳೆದುಹೋಗಬಹುದು."
 
+msgid "Delete for good..."
+msgstr "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ..."
+
 msgid "Delete key..."
 msgstr "ಕೀ ಅಳಿಸಿ..."
+
+msgid "Delete merged branches"
+msgstr "Merge ಆದ branch ಗಳನ್ನು ಅಳಿಸಿ"
+
+msgid "Delete merged branches..."
+msgstr "Merge ಆದ branch ಗಳನ್ನು ಅಳಿಸಿ..."
 
 msgid "Delete my comment..."
 msgstr "ನನ್ನ ಕಾಮೆಂಟ್ ಅಳಿಸಿ..."
@@ -1031,17 +1403,41 @@ msgstr "Repository ಅಳಿಸಿ"
 msgid "Delete the address..."
 msgstr "ವಿಳಾಸ ಅಳಿಸಿ..."
 
+msgid "Delete the branch whose files are shown..."
+msgstr "ಯಾವ branch ನ ಕಡತಗಳು ಕಾಣುತ್ತಿವೆಯೋ ಅದನ್ನು ಅಳಿಸಿ..."
+
+msgid "Delete the branch {b} on GitHub ({r})?"
+msgstr "GitHub ನಲ್ಲಿ ({r}) {b} branch ಅಳಿಸಬೇಕೇ?"
+
+msgid "Delete the branch {b} on GitHub too ({r})?"
+msgstr "GitHub ನಲ್ಲೂ ({r}) {b} branch ಅಳಿಸಬೇಕೇ?"
+
+msgid "Delete the branch {b} on this computer?"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {b} branch ಅಳಿಸಬೇಕೇ?"
+
 msgid "Delete the release..."
 msgstr "Release ಅಳಿಸಿ..."
 
 msgid "Delete the repository on GitHub..."
 msgstr "GitHub ನಲ್ಲಿ repository ಅಳಿಸಿ..."
 
+msgid "Delete the tag {t} on GitHub too?"
+msgstr "GitHub ನಲ್ಲೂ {t} tag ಅಳಿಸಬೇಕೇ?"
+
+msgid "Delete the tag {t} on this computer?"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {t} tag ಅಳಿಸಬೇಕೇ?"
+
+msgid "Delete the team {name}? Its members stay in the organization."
+msgstr "{name} ತಂಡವನ್ನು ಅಳಿಸಬೇಕೆ? ಅದರ ಸದಸ್ಯರು ಸಂಸ್ಥೆಯಲ್ಲೇ ಉಳಿಯುತ್ತಾರೆ."
+
+msgid "Delete the team..."
+msgstr "ತಂಡವನ್ನು ಅಳಿಸಿ..."
+
 msgid "Delete the {what} on GitHub, on branch {b}? It stays in the history."
 msgstr "GitHub ನಲ್ಲಿ, {b} branch ನಲ್ಲಿರುವ {what} ಅನ್ನು ಅಳಿಸಬೇಕೇ? ಅದು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
 
-msgid "Delete this branch..."
-msgstr "ಈ branch ಅಳಿಸಿ..."
+msgid "Delete these changes for good? {m}"
+msgstr "ಈ ಬದಲಾವಣೆಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? {m}"
 
 msgid "Delete this comment? This cannot be undone."
 msgstr "ಈ ಕಾಮೆಂಟ್ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ಹಿಂಪಡೆಯಲಾಗದು."
@@ -1061,11 +1457,17 @@ msgstr "{name} ಅಳಿಸಿ"
 msgid "Delete {name} from the release?"
 msgstr "Release ನಿಂದ {name} ಅಳಿಸಬೇಕೇ?"
 
+msgid "Delete {n} branch(es) {where}? {names}\n\nTheir work is in {main} and stays there."
+msgstr "{where} {n} branch(ಗಳನ್ನು) ಅಳಿಸಬೇಕೇ? {names}\n\nಅವುಗಳ ಕೆಲಸ {main} ನಲ್ಲಿದೆ, ಅದು ಅಲ್ಲಿಯೇ ಉಳಿಯುತ್ತದೆ."
+
 msgid "Delete..."
 msgstr "ಅಳಿಸಿ..."
 
 msgid "Deleted."
 msgstr "ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Deleting..."
+msgstr "ಅಳಿಸುತ್ತಿದೆ..."
 
 msgid "Description by {user}, {when} ({state})"
 msgstr "{user} ಅವರ ವಿವರಣೆ, {when} ({state})"
@@ -1076,8 +1478,26 @@ msgstr "ವಿವರಗಳು"
 msgid "Device code with your own OAuth app (nothing to copy after the first time)"
 msgstr "ನಿಮ್ಮದೇ OAuth app ನೊಂದಿಗೆ ಸಾಧನ ಕೋಡ್ (ಮೊದಲ ಬಾರಿಯ ನಂತರ ಏನನ್ನೂ ನಕಲಿಸಬೇಕಿಲ್ಲ)"
 
+msgid "Device code: enter a short code on GitHub's page (recommended; nothing to set up, works for organizations that allow GitHub Explorer)"
+msgstr "Device code: GitHub ಪುಟದಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ code ನಮೂದಿಸಿ (ಶಿಫಾರಸು; ಏನೂ ಸಿದ್ಧಪಡಿಸಬೇಕಿಲ್ಲ, GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಟ್ಟ ಸಂಸ್ಥೆಗಳಿಗೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ)"
+
+msgid "Discard all changes in {n} file(s)? The changed files go to the Recycle Bin, and the files are put back as in the last commit."
+msgstr "{n} ಫೈಲ್‌(ಗಳ) ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಬೇಕೇ? ಬದಲಾದ ಫೈಲ್‌ಗಳು Recycle Bin ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಫೈಲ್‌ಗಳು ಕೊನೆಯ commit ನಲ್ಲಿದ್ದಂತೆ ಆಗುತ್ತವೆ."
+
+msgid "Discard all changes..."
+msgstr "ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಿ..."
+
+msgid "Discard the changes of this file..."
+msgstr "ಈ ಫೈಲ್‌ನ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಿ..."
+
+msgid "Discard the changes of {path}? The changed file goes to the Recycle Bin, and the file is put back as in the last commit."
+msgstr "{path} ನ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಬೇಕೇ? ಬದಲಾದ ಫೈಲ್ Recycle Bin ಗೆ ಹೋಗುತ್ತದೆ, ಮತ್ತು ಫೈಲ್ ಕೊನೆಯ commit ನಲ್ಲಿದ್ದಂತೆ ಆಗುತ್ತದೆ."
+
 msgid "Disk space used: {n} KB"
 msgstr "ಬಳಸಿದ ಡಿಸ್ಕ್ ಸ್ಥಳ: {n} KB"
+
+msgid "Don't &ask again"
+msgstr "ಮತ್ತೆ ಕೇಳಬೇಡ (&A)"
 
 msgid "Done in one commit."
 msgstr "ಒಂದೇ commit ನಲ್ಲಿ ಮುಗಿದಿದೆ."
@@ -1087,6 +1507,9 @@ msgstr "ಮುಗಿದಿದೆ."
 
 msgid "Download a file..."
 msgstr "ಒಂದು ಕಡತ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ..."
+
+msgid "Download and install Git for Windows..."
+msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ..."
 
 msgid "Download as ZIP..."
 msgstr "ZIP ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ..."
@@ -1102,6 +1525,9 @@ msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
 
 msgid "Downloaded to {p}."
 msgstr "{p} ಗೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ."
+
+msgid "Downloading Git for Windows, about 70 MB. GitHub Explorer keeps working meanwhile; Windows may ask for permission when the installation starts."
+msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, ಸುಮಾರು 70 MB. ಅಷ್ಟರಲ್ಲಿ GitHub Explorer ಕೆಲಸ ಮಾಡುತ್ತಿರುತ್ತದೆ; ಇನ್‌ಸ್ಟಾಲೇಶನ್ ಶುರುವಾದಾಗ Windows ಅನುಮತಿ ಕೇಳಬಹುದು."
 
 msgid "Downloading {name}..."
 msgstr "{name} ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
@@ -1160,14 +1586,23 @@ msgstr "ಸ್ಥಿತಿ ಸಂಪಾದಿಸಿ"
 msgid "Edit status..."
 msgstr "ಸ್ಥಿತಿ ಸಂಪಾದಿಸಿ..."
 
+msgid "Edit team {name}"
+msgstr "{name} ತಂಡವನ್ನು ಬದಲಾಯಿಸಿ"
+
 msgid "Edit the README..."
 msgstr "README ಸಂಪಾದಿಸಿ..."
 
 msgid "Edit the file..."
 msgstr "ಕಡತ ಸಂಪಾದಿಸಿ..."
 
+msgid "Edit the organization settings..."
+msgstr "ಸಂಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ..."
+
 msgid "Edit the release..."
 msgstr "Release ಸಂಪಾದಿಸಿ..."
+
+msgid "Edit the team..."
+msgstr "ತಂಡವನ್ನು ಬದಲಾಯಿಸಿ..."
 
 msgid "Edit title and description"
 msgstr "ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರಣೆ ಸಂಪಾದಿಸಿ"
@@ -1220,11 +1655,17 @@ msgstr "ಕಡತ ತಯಾರಾಗಿದೆ."
 msgid "File deleted."
 msgstr "ಕಡತ ಅಳಿಸಲಾಗಿದೆ."
 
+msgid "File in the store"
+msgstr "ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ಕಡತ"
+
 msgid "File or folder &path (empty for all)"
 msgstr "ಕಡತ ಅಥವಾ ಫೋಲ್ಡರ್ ಪಥ (ಎಲ್ಲಕ್ಕೂ ಖಾಲಿ ಬಿಡಿ) (&P)"
 
 msgid "File: {path}"
 msgstr "ಕಡತ: {path}"
+
+msgid "File: {u}"
+msgstr "ಕಡತ: {u}"
 
 msgid "Files"
 msgstr "ಕಡತಗಳು"
@@ -1286,14 +1727,26 @@ msgstr "ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಹುಡುಕಿ..."
 msgid "Find git automatically"
 msgstr "Git ಅನ್ನು ಸ್ವಯಂ ಆಗಿ ಹುಡುಕಿ"
 
+msgid "Find git automatically (GitHub Explorer's own git first)"
+msgstr "git ಅನ್ನು ಸ್ವಯಂ ಹುಡುಕಿ (ಮೊದಲು GitHub Explorer ನ ಸ್ವಂತ git)"
+
 msgid "Find next	F3"
 msgstr "ಮುಂದಿನದನ್ನು ಹುಡುಕಿ	F3"
 
 msgid "Find...	Ctrl+F"
 msgstr "ಹುಡುಕಿ...	Ctrl+F"
 
+msgid "Finish the merge (after fixing conflicts)"
+msgstr "Merge ಮುಗಿಸಿ (conflict ಗಳನ್ನು ಸರಿಪಡಿಸಿದ ನಂತರ)"
+
+msgid "Finished {what}. Send it to GitHub with Send changes to GitHub."
+msgstr "{what} ಮುಗಿದಿದೆ. ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಇದರಿಂದ GitHub ಗೆ ಕಳುಹಿಸಿ."
+
 msgid "First create your own GitHub OAuth app and set its client ID: Account menu, Open the OAuth app setup page, then Set the OAuth app client ID."
 msgstr "ಮೊದಲು ನಿಮ್ಮದೇ GitHub OAuth app ತಯಾರಿಸಿ ಅದರ client ID ಹೊಂದಿಸಿ: ಖಾತೆ ಮೆನು, OAuth app ಸಿದ್ಧತೆ ಪುಟ ತೆರೆಯಿರಿ, ನಂತರ OAuth app client ID ಹೊಂದಿಸಿ."
+
+msgid "Fol&der"
+msgstr "ಫೋಲ್ಡರ್ (&D)"
 
 msgid "Folder /{p}, {n} item(s)"
 msgstr "ಫೋಲ್ಡರ್ /{p}, {n} ಅಂಶ(ಗಳು)"
@@ -1322,6 +1775,9 @@ msgstr "ಅನುಸರಿಸುತ್ತಿರುವವರು"
 msgid "Following {u}."
 msgstr "{u} ಅವರನ್ನು ಅನುಸರಿಸಲಾಗುತ್ತಿದೆ."
 
+msgid "Fork and clone to this computer (to suggest changes)..."
+msgstr "Fork ಮಾಡಿ ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ clone ಮಾಡಿ (ಬದಲಾವಣೆ ಸೂಚಿಸಲು)..."
+
 msgid "Fork is being made. Refresh in a moment."
 msgstr "Fork ತಯಾರಾಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ."
 
@@ -1333,6 +1789,9 @@ msgstr "ಇದರಿಂದ fork ಮಾಡಲಾಗಿದೆ: {p}"
 
 msgid "Forks first"
 msgstr "Fork ಗಳು ಮೊದಲು"
+
+msgid "Forward (Alt+Right)"
+msgstr "ಮುಂದಕ್ಕೆ (Alt+Right)"
 
 msgid "Found {count} repositories."
 msgstr "{count} repository ಗಳು ಸಿಕ್ಕವು."
@@ -1346,6 +1805,15 @@ msgstr "GPG ಕೀ ಗಳು"
 msgid "Get changes from GitHub"
 msgstr "GitHub ನಿಂದ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ"
 
+msgid "Get the original repository's new changes (update my fork)"
+msgstr "ಮೂಲ repository ಯ ಹೊಸ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ (ನನ್ನ fork ಅಪ್‌ಡೇಟ್)"
+
+msgid "Getting pull request #{n}..."
+msgstr "Pull request #{n} ತರಲಾಗುತ್ತಿದೆ..."
+
+msgid "Getting {remote}/{branch} and merging it into the current branch..."
+msgstr "{remote}/{branch} ತಂದು ಈಗಿನ branch ಗೆ merge ಮಾಡಲಾಗುತ್ತಿದೆ..."
+
 msgid "Gist created. Its link is copied."
 msgstr "Gist ತಯಾರಾಗಿದೆ. ಅದರ ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ."
 
@@ -1358,6 +1826,21 @@ msgstr "Gist ಉಳಿಸಲಾಗಿದೆ."
 msgid "Gists"
 msgstr "Gist ಗಳು"
 
+msgid "Git for Windows downloaded"
+msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
+
+msgid "Git for Windows is not installed. GitHub Explorer needs it for repositories on this computer: cloning, committing and sending changes. Everything on GitHub itself works without it.\n\nDownload and install Git for Windows now? (about 70 MB, free)"
+msgstr "Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ. ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ repository ಗಳಿಗೆ (clone, commit, ಬದಲಾವಣೆ ಕಳುಹಿಸುವುದು) GitHub Explorer ಗೆ ಅದು ಬೇಕು. GitHub ನಲ್ಲೇ ಮಾಡುವ ಎಲ್ಲಾ ಕೆಲಸಗಳು ಅದಿಲ್ಲದೆಯೂ ನಡೆಯುತ್ತವೆ.\n\nGit for Windows ಅನ್ನು ಈಗ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ? (ಸುಮಾರು 70 MB, ಉಚಿತ)"
+
+msgid "Git for Windows was installed, but GitHub Explorer cannot find it yet. Close and start GitHub Explorer again."
+msgstr "Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ, ಆದರೆ GitHub Explorer ಗೆ ಅದು ಇನ್ನೂ ಸಿಗುತ್ತಿಲ್ಲ. GitHub Explorer ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ."
+
+msgid "Git for Windows {version} is installed. Local repositories, cloning and sending changes now work."
+msgstr "Git for Windows {version} ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಸ್ಥಳೀಯ repository ಗಳು, clone ಮತ್ತು ಬದಲಾವಣೆ ಕಳುಹಿಸುವುದು ಈಗ ಕೆಲಸ ಮಾಡುತ್ತವೆ."
+
+msgid "Git is already here: {path}. Install Git for Windows anyway?"
+msgstr "Git ಈಗಾಗಲೇ ಇದೆ: {path}. ಆದರೂ Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ?"
+
 msgid "Git is not available."
 msgstr "Git ಲಭ್ಯವಿಲ್ಲ."
 
@@ -1367,8 +1850,17 @@ msgstr "ಈಗಿನ git: {path}"
 msgid "Git object: {sha}"
 msgstr "Git ವಸ್ತು: {sha}"
 
+msgid "GitHub &user name"
+msgstr "GitHub ಬಳಕೆದಾರ ಹೆಸರು (&U)"
+
+msgid "GitHub &user name or email address"
+msgstr "GitHub ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ವಿಳಾಸ (&U)"
+
 msgid "GitHub Explorer"
 msgstr "GitHub Explorer"
+
+msgid "GitHub Explorer is signed in as {name}, with a sign-in saved earlier on this computer in Windows Credential Manager, by this or another copy of the program. The program itself contains no sign-in. To use another account, choose Account, Sign out, then sign in."
+msgstr "GitHub Explorer {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ. ಈ ಸೈನ್ ಇನ್ ಅನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನ Windows Credential Manager ನಲ್ಲಿ ಮೊದಲೇ ಉಳಿಸಲಾಗಿತ್ತು, ಈ ಪ್ರೋಗ್ರಾಂನ ಇದೇ ಅಥವಾ ಬೇರೆ ಪ್ರತಿಯಿಂದ. ಪ್ರೋಗ್ರಾಂನ ಒಳಗೆ ಯಾವ ಸೈನ್ ಇನ್ ಕೂಡ ಇಲ್ಲ. ಬೇರೆ ಖಾತೆ ಬಳಸಲು ಖಾತೆ, ಸೈನ್ ಔಟ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಸೈನ್ ಇನ್ ಮಾಡಿ."
 
 msgid "GitHub Explorer user guide"
 msgstr "GitHub Explorer ಬಳಕೆದಾರ ಕೈಪಿಡಿ"
@@ -1376,11 +1868,23 @@ msgstr "GitHub Explorer ಬಳಕೆದಾರ ಕೈಪಿಡಿ"
 msgid "GitHub Explorer {version}\nA portable GitHub program for screen reader users.\nData folder: {folder}\nLicense: GNU General Public License version 3."
 msgstr "GitHub Explorer {version}\nಸ್ಕ್ರೀನ್ ರೀಡರ್ ಬಳಕೆದಾರರಿಗಾಗಿ ಒಂದು ಪೋರ್ಟೇಬಲ್ GitHub ಪ್ರೋಗ್ರಾಂ.\nದತ್ತಾಂಶ ಫೋಲ್ಡರ್: {folder}\nಲೈಸೆನ್ಸ್: GNU General Public License ಆವೃತ್ತಿ 3."
 
+msgid "GitHub Pages is off for this repository."
+msgstr "ಈ repository ಗೆ GitHub Pages ಆಫ್ ಆಗಿದೆ."
+
+msgid "GitHub Pages is on. Add a workflow that builds and deploys the site; then it will be at {url}"
+msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಸೈಟ್ ಅನ್ನು build ಮತ್ತು deploy ಮಾಡುವ workflow ಸೇರಿಸಿ; ಆಮೇಲೆ ಅದು ಇಲ್ಲಿರುತ್ತದೆ: {url}"
+
+msgid "GitHub Pages is on. In a minute or two the website will be at {url}"
+msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಇಲ್ಲಿರುತ್ತದೆ: {url}"
+
 msgid "GitHub client ID"
 msgstr "GitHub client ID"
 
 msgid "GitHub did not accept this token: {err}"
 msgstr "GitHub ಈ token ಅನ್ನು ಒಪ್ಪಲಿಲ್ಲ: {err}"
+
+msgid "GitHub did not answer, so it is not certain whether the submission arrived. Look in Add-on Store, My submissions and the store's answers, before you send it again."
+msgstr "GitHub ಉತ್ತರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಲ್ಲಿಕೆ ತಲುಪಿತೇ ಎಂದು ಖಚಿತವಿಲ್ಲ. ಮತ್ತೆ ಕಳುಹಿಸುವ ಮೊದಲು ಆಡ್‌ಆನ್ ಸ್ಟೋರ್, ನನ್ನ ಸಲ್ಲಿಕೆಗಳು ಮತ್ತು ಸ್ಟೋರ್‌ನ ಉತ್ತರಗಳು ಎಂಬಲ್ಲಿ ನೋಡಿ."
 
 msgid "GitHub did not send this item."
 msgstr "GitHub ಈ ಅಂಶವನ್ನು ಕಳುಹಿಸಲಿಲ್ಲ."
@@ -1394,14 +1898,32 @@ msgstr "GitHub ಇನ್ನು ನಿಮ್ಮ ಸೈನ್-ಇನ್ ಒಪ್�
 msgid "GitHub settings"
 msgstr "GitHub ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
+msgid "Give a team access..."
+msgstr "ತಂಡಕ್ಕೆ ಪ್ರವೇಶ ನೀಡಿ..."
+
+msgid "Give access to a repository..."
+msgstr "ರೆಪೊಸಿಟರಿಗೆ ಪ್ರವೇಶ ನೀಡಿ..."
+
 msgid "Go to line"
 msgstr "ಸಾಲಿಗೆ ಹೋಗಿ"
 
 msgid "Go to line...	Ctrl+G"
 msgstr "ಸಾಲಿಗೆ ಹೋಗಿ...	Ctrl+G"
 
+msgid "Go to this window"
+msgstr "ಈ ಕಿಟಕಿಗೆ ಹೋಗು"
+
 msgid "Go up one folder"
 msgstr "ಒಂದು ಫೋಲ್ಡರ್ ಮೇಲೆ ಹೋಗಿ"
+
+msgid "HTTPS: not enforced"
+msgstr "HTTPS: ಕಡ್ಡಾಯವಿಲ್ಲ"
+
+msgid "HTTPS: on"
+msgstr "HTTPS: ಆನ್"
+
+msgid "Hide it"
+msgstr "ಮರೆಮಾಡಿ"
 
 msgid "Highest first"
 msgstr "ಹೆಚ್ಚಿನದು ಮೊದಲು"
@@ -1418,6 +1940,12 @@ msgstr "ಮುಖಪುಟ: {h}"
 msgid "How do you want to sign in?"
 msgstr "ಹೇಗೆ ಸೈನ್ ಇನ್ ಮಾಡಬೇಕು?"
 
+msgid "How do you want to sign in? You sign in once: every copy of the program on this computer uses it, also after an update."
+msgstr "ಹೇಗೆ sign in ಮಾಡುತ್ತೀರಿ? ಒಮ್ಮೆ sign in ಮಾಡಿದರೆ ಸಾಕು: ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಪ್ರೋಗ್ರಾಂನ ಪ್ರತಿ ಪ್ರತಿಯೂ, update ನಂತರವೂ, ಅದನ್ನೇ ಬಳಸುತ್ತದೆ."
+
+msgid "Ignore this file (add to .gitignore)..."
+msgstr "ಈ ಫೈಲ್ ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ (.gitignore ಗೆ ಸೇರಿಸಿ)..."
+
 msgid "In 1 hour"
 msgstr "1 ಗಂಟೆಯಲ್ಲಿ"
 
@@ -1427,11 +1955,11 @@ msgstr "30 ನಿಮಿಷಗಳಲ್ಲಿ"
 msgid "In 4 hours"
 msgstr "4 ಗಂಟೆಗಳಲ್ಲಿ"
 
+msgid "In every window:"
+msgstr "ಪ್ರತಿಯೊಂದು ವಿಂಡೋದಲ್ಲಿ:"
+
 msgid "Install an add-on from a release..."
 msgstr "Release ನಿಂದ ಆಡ್‌ಆನ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ..."
-
-msgid "Install the add-on in NVDA..."
-msgstr "ಆಡ್‌ಆನ್ ಅನ್ನು NVDA ಯಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ..."
 
 msgid "Instructions"
 msgstr "ಸೂಚನೆಗಳು"
@@ -1439,8 +1967,26 @@ msgstr "ಸೂಚನೆಗಳು"
 msgid "Invitation accepted."
 msgstr "ಆಹ್ವಾನ ಸ್ವೀಕರಿಸಲಾಗಿದೆ."
 
+msgid "Invitation cancelled."
+msgstr "ಆಹ್ವಾನ ರದ್ದಾಗಿದೆ."
+
 msgid "Invitation declined."
 msgstr "ಆಹ್ವಾನ ನಿರಾಕರಿಸಲಾಗಿದೆ."
+
+msgid "Invitation sent to {who}."
+msgstr "{who} ಅವರಿಗೆ ಆಹ್ವಾನ ಕಳುಹಿಸಲಾಗಿದೆ."
+
+msgid "Invite someone..."
+msgstr "ಯಾರನ್ನಾದರೂ ಆಹ್ವಾನಿಸಿ..."
+
+msgid "Invite to become a member..."
+msgstr "ಸದಸ್ಯರಾಗಲು ಆಹ್ವಾನಿಸಿ..."
+
+msgid "Invite to {org}"
+msgstr "{org} ಸಂಸ್ಥೆಗೆ ಆಹ್ವಾನಿಸಿ"
+
+msgid "Invited by {who} on {date}"
+msgstr "{date} ರಂದು {who} ಆಹ್ವಾನಿಸಿದ್ದಾರೆ"
 
 msgid "Issue"
 msgstr "Issue"
@@ -1469,6 +2015,9 @@ msgstr "Merge ಮಾಡಬಹುದು, ಆದರೆ ಕೆಲವು check ಗ�
 msgid "It can be merged."
 msgstr "Merge ಮಾಡಬಹುದು."
 
+msgid "It is already in the repository. Remove it from the repository but keep it on this computer?"
+msgstr "ಇದು ಈಗಾಗಲೇ repository ಯಲ್ಲಿದೆ. Repository ಯಿಂದ ತೆಗೆದು, ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಬೇಕೇ?"
+
 msgid "Jobs"
 msgstr "Job ಗಳು"
 
@@ -1477,6 +2026,12 @@ msgstr "ಕೀ ಸೇರಿಸಲಾಗಿದೆ."
 
 msgid "Key deleted."
 msgstr "ಕೀ ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Keys of this window (Shift+F1)"
+msgstr "ಈ ವಿಂಡೋದ ಕೀಗಳು (Shift+F1)"
+
+msgid "Keys: {title}"
+msgstr "ಕೀಗಳು: {title}"
 
 msgid "Kind: {k}"
 msgstr "ಬಗೆ: {k}"
@@ -1490,11 +2045,38 @@ msgstr "Label ಗಳು: {l}"
 msgid "Large file. Use Download."
 msgstr "ದೊಡ್ಡ ಕಡತ. ಡೌನ್‌ಲೋಡ್ ಬಳಸಿ."
 
+msgid "Last build: {status}, {when}"
+msgstr "ಕೊನೆಯ build: {status}, {when}"
+
+msgid "Leave an organization (opens GitHub)"
+msgstr "ಸಂಸ್ಥೆಯಿಂದ ಹೊರಬನ್ನಿ (GitHub ತೆರೆಯುತ್ತದೆ)"
+
+msgid "Leave changes aside (stash)"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಿ (stash)"
+
+msgid "Leave changes aside (stash)..."
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಿ (stash)..."
+
+msgid "Leave or manage your organizations"
+msgstr "ನಿಮ್ಮ ಸಂಸ್ಥೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಅಥವಾ ಹೊರಬನ್ನಿ"
+
+msgid "Leave them on {current} (they come back when you switch back)"
+msgstr "ಅವನ್ನು {current} ನಲ್ಲೇ ಬಿಡಿ (ಮರಳಿ ಬಂದಾಗ ಅವು ಮರಳಿ ಬರುತ್ತವೆ)"
+
+msgid "License"
+msgstr "ಪರವಾನಗಿ"
+
 msgid "License &address"
 msgstr "ಲೈಸೆನ್ಸ್ ವಿಳಾಸ (&A)"
 
 msgid "License: {l}"
 msgstr "ಲೈಸೆನ್ಸ್: {l}"
+
+msgid "License: {name} {u}"
+msgstr "ಪರವಾನಗಿ: {name} {u}"
+
+msgid "Like GitHub Pages: http://127.0.0.1:{port}/repository/ (recommended)"
+msgstr "GitHub Pages ನಂತೆ: http://127.0.0.1:{port}/repository/ (ಶಿಫಾರಸು)"
 
 msgid "Line number (1 to {n})"
 msgstr "ಸಾಲು ಸಂಖ್ಯೆ (1 ರಿಂದ {n})"
@@ -1520,17 +2102,35 @@ msgstr "ಸಂಭಾಷಣೆಯನ್ನು ಲಾಕ್ ಮಾಡಿ ಅಥವ
 msgid "Log of {job}"
 msgstr "{job} ನ log"
 
+msgid "Looking for merged branches..."
+msgstr "Merge ಆದ branch ಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ..."
+
+msgid "Looking for the newest release..."
+msgstr "ಹೊಸ release ಹುಡುಕುತ್ತಿದೆ..."
+
+msgid "Looking for your repositories with an add-on file..."
+msgstr "ಆಡ್‌ಆನ್ ಕಡತವಿರುವ ನಿಮ್ಮ repository ಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ..."
+
 msgid "Lowest first"
 msgstr "ಕಡಿಮೆಯದು ಮೊದಲು"
 
 msgid "Main language: {l}"
 msgstr "ಮುಖ್ಯ ಭಾಷೆ: {l}"
 
+msgid "Maintain"
+msgstr "Maintain (ನಿರ್ವಹಣೆ)"
+
+msgid "Maintainer"
+msgstr "Maintainer (ನಿರ್ವಾಹಕ)"
+
 msgid "Make a copy (fork) of {name} in your account?"
 msgstr "{name} ನ ಪ್ರತಿಯನ್ನು (fork) ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಮಾಡಬೇಕೇ?"
 
 msgid "Make a folder a repository..."
 msgstr "ಒಂದು ಫೋಲ್ಡರ್ ಅನ್ನು repository ಮಾಡಿ..."
+
+msgid "Make a new commit that takes back \"{s}\"? The old commit stays in the history."
+msgstr "\"{s}\" ಅನ್ನು ಹಿಂಪಡೆಯುವ ಹೊಸ commit ಮಾಡಬೇಕೇ? ಹಳೆಯ commit ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
 
 msgid "Make it private"
 msgstr "ಖಾಸಗಿ ಮಾಡಿ"
@@ -1544,11 +2144,20 @@ msgstr "ಮುಖ್ಯ ವಿಳಾಸವನ್ನು ಸಾರ್ವಜನಿ�
 msgid "Make this repository public? Everyone will be able to see its code."
 msgstr "ಈ repository ಯನ್ನು ಸಾರ್ವಜನಿಕ ಮಾಡಬೇಕೇ? ಎಲ್ಲರೂ ಅದರ ಕೋಡ್ ನೋಡಬಹುದು."
 
+msgid "Make your own copy (fork) of {name} and clone it to this computer? This is the way to suggest changes to a repository that belongs to someone else."
+msgstr "{name} ನ ನಿಮ್ಮದೇ ಪ್ರತಿ (fork) ಮಾಡಿ ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ clone ಮಾಡಬೇಕೆ? ಬೇರೊಬ್ಬರ repository ಗೆ ಬದಲಾವಣೆ ಸೂಚಿಸುವ ವಿಧಾನ ಇದು."
+
+msgid "Making your fork..."
+msgstr "ನಿಮ್ಮ fork ಮಾಡುತ್ತಿದೆ..."
+
 msgid "Mark all as read..."
 msgstr "ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಿ..."
 
 msgid "Mark all notifications as read?"
 msgstr "ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಿದಂತೆ ಗುರುತಿಸಬೇಕೇ?"
+
+msgid "Mark all of this repository as read"
+msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲವನ್ನೂ ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಿ"
 
 msgid "Mark as done"
 msgstr "ಮುಗಿದಂತೆ ಗುರುತಿಸಿ"
@@ -1556,20 +2165,53 @@ msgstr "ಮುಗಿದಂತೆ ಗುರುತಿಸಿ"
 msgid "Mark as read"
 msgstr "ಓದಿದಂತೆ ಗುರುತಿಸಿ"
 
+msgid "Mark every notification of this repository as read?"
+msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಬೇಕೇ?"
+
 msgid "Marked as done."
 msgstr "ಮುಗಿದಂತೆ ಗುರುತಿಸಲಾಗಿದೆ."
+
+msgid "Marked as fixed."
+msgstr "ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ."
 
 msgid "Marked as read."
 msgstr "ಓದಿದಂತೆ ಗುರುತಿಸಲಾಗಿದೆ."
 
+msgid "Member"
+msgstr "ಸದಸ್ಯ"
+
+msgid "Member privileges"
+msgstr "ಸದಸ್ಯರ ಹಕ್ಕುಗಳು"
+
+msgid "Members"
+msgstr "ಸದಸ್ಯರು"
+
+msgid "Members on GitHub.com"
+msgstr "GitHub.com ನಲ್ಲಿ ಸದಸ್ಯರು"
+
+msgid "Membership hidden."
+msgstr "ಸದಸ್ಯತ್ವ ಮರೆಮಾಡಲಾಗಿದೆ."
+
+msgid "Membership shown publicly."
+msgstr "ಸದಸ್ಯತ್ವ ಸಾರ್ವಜನಿಕವಾಗಿ ತೋರಿಸಲಾಗಿದೆ."
+
 msgid "Mentioning you"
 msgstr "ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದವು"
+
+msgid "Merge a branch into the current branch..."
+msgstr "ಒಂದು branch ಅನ್ನು ಈಗಿನ branch ಗೆ merge ಮಾಡಿ..."
 
 msgid "Merge commit"
 msgstr "Merge commit"
 
+msgid "Merge into the current branch"
+msgstr "ಈಗಿನ branch ಗೆ merge ಮಾಡಿ"
+
 msgid "Merge pull request #{n}?"
 msgstr "Pull request #{n} ಅನ್ನು merge ಮಾಡಬೇಕೇ?"
+
+msgid "Merge which branch into {current}?"
+msgstr "{current} ಗೆ ಯಾವ branch merge ಮಾಡಬೇಕು?"
 
 msgid "Merge..."
 msgstr "Merge ಮಾಡಿ..."
@@ -1622,14 +2264,32 @@ msgstr "ಈ thread ಮೌನಗೊಳಿಸಿ..."
 msgid "My GitHub repositories"
 msgstr "ನನ್ನ GitHub repository ಗಳು"
 
+msgid "My add-ons in the store"
+msgstr "ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ನನ್ನ ಆಡ್‌ಆನ್‌ಗಳು"
+
+msgid "My organizations"
+msgstr "ನನ್ನ ಸಂಸ್ಥೆಗಳು"
+
 msgid "My profile"
 msgstr "ನನ್ನ ಪ್ರೊಫೈಲ್"
 
-msgid "My store submissions"
-msgstr "ನನ್ನ ಸ್ಟೋರ್ ಸಲ್ಲಿಕೆಗಳು"
+msgid "My submissions"
+msgstr "ನನ್ನ ಸಲ್ಲಿಕೆಗಳು"
+
+msgid "My submissions and the store's answers"
+msgstr "ನನ್ನ ಸಲ್ಲಿಕೆಗಳು ಮತ್ತು ಸ್ಟೋರ್‌ನ ಉತ್ತರಗಳು"
+
+msgid "My version kept."
+msgstr "ನನ್ನ ಆವೃತ್ತಿ ಉಳಿಸಲಾಗಿದೆ."
 
 msgid "My work"
 msgstr "ನನ್ನ ಕೆಲಸ"
+
+msgid "NV Access has changed the submission form."
+msgstr "NV Access ತನ್ನ ಸಲ್ಲಿಕೆ ಫಾರ್ಮ್ ಅನ್ನು ಬದಲಿಸಿದೆ."
+
+msgid "NVDA Add-on Store"
+msgstr "NVDA ಆಡ್‌ಆನ್ ಸ್ಟೋರ್"
 
 msgid "Name"
 msgstr "ಹೆಸರು"
@@ -1682,6 +2342,9 @@ msgstr "ಹೊಸ issue"
 msgid "New issue..."
 msgstr "ಹೊಸ issue..."
 
+msgid "New name of the branch {b}"
+msgstr "{b} branch ನ ಹೊಸ ಹೆಸರು"
+
 msgid "New name, or a path from the top folder to move it, for example docs/{name}"
 msgstr "ಹೊಸ ಹೆಸರು, ಅಥವಾ ಸರಿಸಲು ಮೇಲಿನ ಫೋಲ್ಡರ್‌ನಿಂದ ಪಥ, ಉದಾ. docs/{name}"
 
@@ -1690,6 +2353,12 @@ msgstr "ಮೇಲಿನ ಫೋಲ್ಡರ್‌ನಿಂದ ಹೊಸ ಪಥ, �
 
 msgid "New pull request"
 msgstr "ಹೊಸ pull request"
+
+msgid "New pull request to the original repository..."
+msgstr "ಮೂಲ repository ಗೆ ಹೊಸ pull request..."
+
+msgid "New pull request to {repo}"
+msgstr "{repo} ಗೆ ಹೊಸ pull request"
 
 msgid "New pull request..."
 msgstr "ಹೊಸ pull request..."
@@ -1706,17 +2375,41 @@ msgstr "ಹೊಸ release..."
 msgid "New repository"
 msgstr "ಹೊಸ repository"
 
+msgid "New repository in this organization..."
+msgstr "ಈ ಸಂಸ್ಥೆಯಲ್ಲಿ ಹೊಸ ರೆಪೊಸಿಟರಿ..."
+
 msgid "New repository on GitHub..."
 msgstr "GitHub ನಲ್ಲಿ ಹೊಸ repository..."
 
 msgid "New search..."
 msgstr "ಹೊಸ ಹುಡುಕಾಟ..."
 
+msgid "New team"
+msgstr "ಹೊಸ ತಂಡ"
+
+msgid "New team..."
+msgstr "ಹೊಸ ತಂಡ..."
+
 msgid "Next part	Ctrl+PageDown"
 msgstr "ಮುಂದಿನ ಭಾಗ	Ctrl+PageDown"
 
+msgid "Next part (Ctrl+Page Down)"
+msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Page Down)"
+
+msgid "Next part (Ctrl+Tab)"
+msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Tab)"
+
+msgid "Next view (Ctrl+Page Down)"
+msgstr "ಮುಂದಿನ ನೋಟ (Ctrl+Page Down)"
+
+msgid "Next window (Ctrl+Tab)"
+msgstr "ಮುಂದಿನ ವಿಂಡೋ (Ctrl+Tab)"
+
 msgid "No accounts. Sign in first."
 msgstr "ಖಾತೆಗಳಿಲ್ಲ. ಮೊದಲು ಸೈನ್ ಇನ್ ಮಾಡಿ."
+
+msgid "No add-on of yours is approved in the store yet. Submit a new add-on with Ctrl+N."
+msgstr "ನಿಮ್ಮ ಯಾವ ಆಡ್‌ಆನ್ ಕೂಡ ಇನ್ನೂ ಸ್ಟೋರ್‌ನಲ್ಲಿ ಅನುಮೋದನೆಯಾಗಿಲ್ಲ. ಹೊಸ ಆಡ್‌ಆನ್ ಸಲ್ಲಿಸಲು Ctrl+N ಒತ್ತಿ."
 
 msgid "No addresses."
 msgstr "ವಿಳಾಸಗಳಿಲ್ಲ."
@@ -1727,8 +2420,14 @@ msgstr "ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳಿಲ್ಲ. ಇಲ್ಲಿ 
 msgid "No branches."
 msgstr "Branch ಗಳಿಲ್ಲ."
 
+msgid "No built website (index.html) was found in the repository folder or in {folders}. Build the website first, or choose its folder."
+msgstr "Repository ಫೋಲ್ಡರ್‌ನಲ್ಲಾಗಲಿ {folders} ಗಳಲ್ಲಾಗಲಿ build ಮಾಡಿದ website (index.html) ಸಿಗಲಿಲ್ಲ. ಮೊದಲು website ಅನ್ನು build ಮಾಡಿ, ಅಥವಾ ಅದರ ಫೋಲ್ಡರ್ ಆರಿಸಿ."
+
 msgid "No changed files."
 msgstr "ಬದಲಾದ ಕಡತಗಳಿಲ್ಲ."
+
+msgid "No changes are left aside."
+msgstr "ಯಾವ ಬದಲಾವಣೆಗಳೂ ಬದಿಗಿಟ್ಟಿಲ್ಲ."
 
 msgid "No checks for this pull request."
 msgstr "ಈ pull request ಗೆ check ಗಳಿಲ್ಲ."
@@ -1741,6 +2440,9 @@ msgstr "ಇನ್ನೂ ಕಾಮೆಂಟ್‌ಗಳಿಲ್ಲ."
 
 msgid "No commits."
 msgstr "Commit ಗಳಿಲ್ಲ."
+
+msgid "No conflicts left. Use Repository, Finish the merge."
+msgstr "ಯಾವ conflict ಗಳೂ ಉಳಿದಿಲ್ಲ. Repository, Merge ಮುಗಿಸಿ ಬಳಸಿ."
 
 msgid "No errors were recorded."
 msgstr "ಯಾವುದೇ ದೋಷ ದಾಖಲಾಗಿಲ್ಲ."
@@ -1769,6 +2471,15 @@ msgstr "ಸ್ಥಳೀಯ ಬದಲಾವಣೆಗಳಿಲ್ಲ."
 msgid "No longer following {u}."
 msgstr "ಇನ್ನು {u} ಅವರನ್ನು ಅನುಸರಿಸುತ್ತಿಲ್ಲ."
 
+msgid "No members can be seen."
+msgstr "ಯಾವ ಸದಸ್ಯರೂ ಕಾಣುತ್ತಿಲ್ಲ."
+
+msgid "No members in this team."
+msgstr "ಈ ತಂಡದಲ್ಲಿ ಸದಸ್ಯರಿಲ್ಲ."
+
+msgid "No merged pull request holds all its commits. Commits that are only on this branch would be lost."
+msgstr "ಇದರ ಎಲ್ಲಾ commit ಗಳು merge ಆದ ಯಾವ pull request ನಲ್ಲೂ ಇಲ್ಲ. ಈ branch ನಲ್ಲಿ ಮಾತ್ರ ಇರುವ commit ಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ."
+
 msgid "No more items."
 msgstr "ಇನ್ನಷ್ಟು ಅಂಶಗಳಿಲ್ಲ."
 
@@ -1777,6 +2488,15 @@ msgstr "ಇನ್ನು ಭಾಗಗಳಿಲ್ಲ."
 
 msgid "No organization memberships."
 msgstr "ಸಂಸ್ಥೆಯ ಸದಸ್ಯತ್ವಗಳಿಲ್ಲ."
+
+msgid "No outside collaborators."
+msgstr "ಹೊರಗಿನ ಸಹಯೋಗಿಗಳಿಲ್ಲ."
+
+msgid "No pending invitations."
+msgstr "ಬಾಕಿ ಆಹ್ವಾನಗಳಿಲ್ಲ."
+
+msgid "No preview is running."
+msgstr "ಯಾವ preview ಕೂಡ ನಡೆಯುತ್ತಿಲ್ಲ."
 
 msgid "No program is set to open this kind of file."
 msgstr "ಈ ರೀತಿಯ ಕಡತ ತೆರೆಯಲು ಯಾವುದೇ ಪ್ರೋಗ್ರಾಂ ಹೊಂದಿಸಿಲ್ಲ."
@@ -1805,14 +2525,20 @@ msgstr "ಇನ್ನೂ review ಗಳಿಲ್ಲ."
 msgid "No social media links."
 msgstr "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಲಿಂಕ್‌ಗಳಿಲ್ಲ."
 
-msgid "No submissions yet. Use the Add-on Store menu to submit a release."
-msgstr "ಇನ್ನೂ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ. Release ಸಲ್ಲಿಸಲು ಆಡ್‌ಆನ್ ಸ್ಟೋರ್ ಮೆನು ಬಳಸಿ."
+msgid "No submissions yet."
+msgstr "ಇನ್ನೂ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ."
+
+msgid "No teams. Use New team in the Organization menu."
+msgstr "ತಂಡಗಳಿಲ್ಲ. ಸಂಸ್ಥೆ ಮೆನುವಿನಲ್ಲಿ ಹೊಸ ತಂಡ ಬಳಸಿ."
 
 msgid "No text diff (binary or very large file)."
 msgstr "ಪಠ್ಯ diff ಇಲ್ಲ (binary ಅಥವಾ ತುಂಬಾ ದೊಡ್ಡ ಕಡತ)."
 
 msgid "No unread GitHub notifications."
 msgstr "ಓದದ GitHub ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
+
+msgid "No unread notifications for this repository."
+msgstr "ಈ ರೆಪೊಸಿಟರಿಗೆ ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
 
 msgid "No unread notifications."
 msgstr "ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
@@ -1829,11 +2555,20 @@ msgstr "ಇಲ್ಲಿ ಯಾರೂ ಇಲ್ಲ."
 msgid "Nobody is blocked."
 msgstr "ಯಾರನ್ನೂ ತಡೆದಿಲ್ಲ."
 
+msgid "None"
+msgstr "ಯಾವುದೂ ಇಲ್ಲ"
+
+msgid "None of your repositories has a release with an .nvda-addon file. Make one first: Add-on Store, New release with an add-on file."
+msgstr "ನಿಮ್ಮ ಯಾವ repository ಯಲ್ಲೂ .nvda-addon ಕಡತವಿರುವ release ಇಲ್ಲ. ಮೊದಲು ಒಂದನ್ನು ಮಾಡಿ: ಆಡ್‌ಆನ್ ಸ್ಟೋರ್, ಆಡ್‌ಆನ್ ಕಡತದೊಂದಿಗೆ ಹೊಸ release."
+
 msgid "Not attached: {list}"
 msgstr "ಲಗತ್ತಿಸಲಾಗಲಿಲ್ಲ: {list}"
 
 msgid "Not available here."
 msgstr "ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Not deleted: {n}."
+msgstr "ಅಳಿಸದವು: {n}."
 
 msgid "Not planned"
 msgstr "ಯೋಜಿಸಿಲ್ಲ"
@@ -1855,6 +2590,12 @@ msgstr "ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ."
 
 msgid "Nothing to show."
 msgstr "ತೋರಿಸಲು ಏನೂ ಇಲ್ಲ."
+
+msgid "Nothing was deleted."
+msgstr "ಏನನ್ನೂ ಅಳಿಸಿಲ್ಲ."
+
+msgid "Nothing was sent, because GitHub does not let this program send it: {reason}\n\nOpen the filled form in the browser instead? There you only press Create."
+msgstr "ಈ ಪ್ರೋಗ್ರಾಂನಿಂದ ಕಳುಹಿಸಲು GitHub ಬಿಡಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನೂ ಹೋಗಿಲ್ಲ: {reason}\n\nಬದಲಿಗೆ ತುಂಬಿದ ಫಾರ್ಮ್ ಅನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ Create ಒತ್ತಿದರೆ ಸಾಕು."
 
 msgid "Notifications"
 msgstr "ಅಧಿಸೂಚನೆಗಳು"
@@ -1901,6 +2642,12 @@ msgstr "ಒಂದು ಕಡತವಿರುವ gist ಗಳನ್ನು ಮಾತ�
 msgid "Only notifications that involve me (assigned, mentioned, review requested and so on)"
 msgstr "ನನಗೆ ಸಂಬಂಧಿಸಿದ ಅಧಿಸೂಚನೆಗಳು ಮಾತ್ರ (ವಹಿಸಿದ, ಉಲ್ಲೇಖಿಸಿದ, review ಕೇಳಿದ ಇತ್ಯಾದಿ)"
 
+msgid "Only people with access to the repository can see it."
+msgstr "Repository ಗೆ ಪ್ರವೇಶ ಇರುವವರು ಮಾತ್ರ ಇದನ್ನು ನೋಡಬಹುದು."
+
+msgid "Only this window is open."
+msgstr "ಈ ಒಂದೇ ವಿಂಡೋ ತೆರೆದಿದೆ."
+
 msgid "Open"
 msgstr "ತೆರೆದವು"
 
@@ -1909,6 +2656,9 @@ msgstr "ತೆರೆಯಿರಿ (Enter)"
 
 msgid "Open a blank issue"
 msgstr "ಖಾಲಿ issue ತೆರೆಯಿರಿ"
+
+msgid "Open a command prompt here"
+msgstr "ಇಲ್ಲಿ command prompt ತೆರೆಯಿರಿ"
 
 msgid "Open a link or repository"
 msgstr "ಲಿಂಕ್ ಅಥವಾ repository ತೆರೆಯಿರಿ"
@@ -1973,6 +2723,9 @@ msgstr "ಹೊಸ ಕಡತವನ್ನು ಸಂಪಾದಕದಲ್ಲಿ ತ
 msgid "Open the pull request"
 msgstr "Pull request ತೆರೆಯಿರಿ"
 
+msgid "Open the pull request now?"
+msgstr "Pull request ಅನ್ನು ಈಗ ತೆರೆಯಬೇಕೆ?"
+
 msgid "Open the repository"
 msgstr "Repository ತೆರೆಯಿರಿ"
 
@@ -1982,14 +2735,50 @@ msgstr "Run ತೆರೆಯಿರಿ"
 msgid "Open the submission and the store's replies"
 msgstr "ಸಲ್ಲಿಕೆ ಮತ್ತು ಸ್ಟೋರ್‌ನ ಉತ್ತರಗಳನ್ನು ತೆರೆಯಿರಿ"
 
+msgid "Open the website"
+msgstr "Website ತೆರೆ"
+
+msgid "Open windows"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು"
+
+msgid "Open windows... (Ctrl+Tab)"
+msgstr "ತೆರೆದ ವಿಂಡೋಗಳು... (Ctrl+Tab)"
+
 msgid "Opening {name} version {v} in NVDA."
 msgstr "{name} ಆವೃತ್ತಿ {v} ಅನ್ನು NVDA ಯಲ್ಲಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ."
+
+msgid "Or&ganization"
+msgstr "ಸಂಸ್ಥೆ (&G)"
 
 msgid "Organization memberships"
 msgstr "ಸಂಸ್ಥೆಯ ಸದಸ್ಯತ್ವಗಳು"
 
+msgid "Organization settings saved."
+msgstr "ಸಂಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Organization {name}"
+msgstr "ಸಂಸ್ಥೆ {name}"
+
+msgid "Organization {org}"
+msgstr "ಸಂಸ್ಥೆ {org}"
+
 msgid "Organizations"
 msgstr "ಸಂಸ್ಥೆಗಳು"
+
+msgid "Other accounts saved on this computer: {names}. Account, Switch account uses one of them."
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಬೇರೆ ಖಾತೆಗಳು: {names}. ಅವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಬಳಸಲು ಖಾತೆ, ಖಾತೆ ಬದಲಾಯಿಸಿ ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "Outside collaborators"
+msgstr "ಹೊರಗಿನ ಸಹಯೋಗಿಗಳು"
+
+msgid "Own domain: {name}"
+msgstr "ಸ್ವಂತ domain: {name}"
+
+msgid "Owner"
+msgstr "ಮಾಲೀಕ"
+
+msgid "Owner (full control of the organization)"
+msgstr "ಮಾಲೀಕ (ಸಂಸ್ಥೆಯ ಪೂರ್ಣ ನಿಯಂತ್ರಣ)"
 
 msgid "P&ublic (otherwise secret)"
 msgstr "ಸಾರ್ವಜನಿಕ (ಇಲ್ಲದಿದ್ದರೆ ರಹಸ್ಯ) (&U)"
@@ -2003,11 +2792,20 @@ msgstr "{count} ರಲ್ಲಿ ಭಾಗ {n}"
 msgid "Passed"
 msgstr "ಯಶಸ್ವಿಯಾದವು"
 
+msgid "Paste"
+msgstr "ಅಂಟಿಸು"
+
 msgid "Paste the Client ID of your GitHub OAuth app. It is not a secret, but it must be your own app's ID."
 msgstr "ನಿಮ್ಮ GitHub OAuth app ನ Client ID ಅಂಟಿಸಿ. ಅದು ರಹಸ್ಯವಲ್ಲ, ಆದರೆ ಅದು ನಿಮ್ಮದೇ app ನ ID ಆಗಿರಬೇಕು."
 
 msgid "Path of the copy, from the top folder"
 msgstr "ನಕಲಿನ ಪಥ, ಮೇಲಿನ ಫೋಲ್ಡರ್‌ನಿಂದ"
+
+msgid "Pending invitations"
+msgstr "ಬಾಕಿ ಆಹ್ವಾನಗಳು"
+
+msgid "Permission changed."
+msgstr "ಅನುಮತಿ ಬದಲಾಗಿದೆ."
 
 msgid "Pinned repositories"
 msgstr "Pin ಮಾಡಿದ repository ಗಳು"
@@ -2021,11 +2819,47 @@ msgstr "ದಯವಿಟ್ಟು ಉತ್ತರಿಸಿ: {questions}"
 msgid "Please wait until the current operation finishes."
 msgstr "ಈಗಿನ ಕೆಲಸ ಮುಗಿಯುವವರೆಗೆ ದಯವಿಟ್ಟು ಕಾಯಿರಿ."
 
+msgid "Port &number (1024 to 65535)"
+msgstr "Port &ಸಂಖ್ಯೆ (1024 ರಿಂದ 65535)"
+
+msgid "Port {port} is used by another program; the preview uses port {used}."
+msgstr "Port {port} ಅನ್ನು ಬೇರೆ program ಬಳಸುತ್ತಿದೆ; preview port {used} ಬಳಸುತ್ತದೆ."
+
 msgid "Pre-releases only"
 msgstr "ಪೂರ್ವ-release ಗಳು ಮಾತ್ರ"
 
+msgid "Preview on this computer"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ preview"
+
+msgid "Preview opened in the browser."
+msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು."
+
+msgid "Preview opened in the browser: {address}"
+msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು: {address}"
+
+msgid "Preview settings"
+msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Preview settings..."
+msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು..."
+
+msgid "Previews stopped."
+msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು."
+
 msgid "Previous part	Ctrl+PageUp"
 msgstr "ಹಿಂದಿನ ಭಾಗ	Ctrl+PageUp"
+
+msgid "Previous part (Ctrl+Page Up)"
+msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Page Up)"
+
+msgid "Previous part (Ctrl+Shift+Tab)"
+msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Shift+Tab)"
+
+msgid "Previous view (Ctrl+Page Up)"
+msgstr "ಹಿಂದಿನ ನೋಟ (Ctrl+Page Up)"
+
+msgid "Previous window (Ctrl+Shift+Tab)"
+msgstr "ಹಿಂದಿನ ವಿಂಡೋ (Ctrl+Shift+Tab)"
 
 msgid "Private"
 msgstr "ಖಾಸಗಿ"
@@ -2060,11 +2894,17 @@ msgstr "ಗುಣಲಕ್ಷಣಗಳು"
 msgid "Public"
 msgstr "ಸಾರ್ವಜನಿಕ"
 
+msgid "Public &email"
+msgstr "ಸಾರ್ವಜನಿಕ ಇಮೇಲ್ (&E)"
+
 msgid "Public first"
 msgstr "ಸಾರ್ವಜನಿಕವು ಮೊದಲು"
 
 msgid "Public profile..."
 msgstr "ಸಾರ್ವಜನಿಕ ಪ್ರೊಫೈಲ್..."
+
+msgid "Publish as a website (GitHub Pages)"
+msgstr "Website ಆಗಿ ಪ್ರಕಟಿಸು (GitHub Pages)"
 
 msgid "Publish it to GitHub now?"
 msgstr "ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"
@@ -2075,11 +2915,23 @@ msgstr "GitHub ಗೆ ಪ್ರಕಟಿಸಿ"
 msgid "Publish to GitHub..."
 msgstr "GitHub ಗೆ ಪ್ರಕಟಿಸಿ..."
 
+msgid "Publish with GitHub Pages..."
+msgstr "GitHub Pages ಮೂಲಕ ಪ್ರಕಟಿಸು..."
+
 msgid "Published as {name}."
 msgstr "{name} ಆಗಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ."
 
+msgid "Published from branch {branch}, folder {folder}"
+msgstr "{branch} branch ನ {folder} ಫೋಲ್ಡರ್‌ನಿಂದ ಪ್ರಕಟವಾಗಿದೆ"
+
 msgid "Published only"
 msgstr "ಪ್ರಕಟಿತವು ಮಾತ್ರ"
+
+msgid "Publisher"
+msgstr "ಪ್ರಕಾಶಕರು"
+
+msgid "Publisher: {p}"
+msgstr "ಪ್ರಕಾಶಕರು: {p}"
 
 msgid "Publishing..."
 msgstr "ಪ್ರಕಟಿಸಲಾಗುತ್ತಿದೆ..."
@@ -2090,6 +2942,21 @@ msgstr "Pull request"
 msgid "Pull request #{n} created."
 msgstr "Pull request #{n} ತಯಾರಾಗಿದೆ."
 
+msgid "Pull request #{n} is on this computer as the branch {b}; you are on it now. Switch back to your branch when you are done."
+msgstr "Pull request #{n} ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {b} branch ಆಗಿ ಇದೆ; ನೀವು ಈಗ ಅದರಲ್ಲಿದ್ದೀರಿ. ಮುಗಿದ ಮೇಲೆ ನಿಮ್ಮ branch ಗೆ ಮರಳಿ ಬದಲಾಯಿಸಿ."
+
+msgid "Pull request #{n} merged it, so nothing is lost."
+msgstr "ಇದು pull request #{n} ಮೂಲಕ merge ಆಗಿದೆ, ಆದ್ದರಿಂದ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ."
+
+msgid "Pull request #{n} merged this branch, so nothing is lost."
+msgstr "ಈ branch pull request #{n} ಮೂಲಕ merge ಆಗಿದೆ, ಆದ್ದರಿಂದ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ."
+
+msgid "Pull request #{n} sent to {repo}."
+msgstr "Pull request #{n} ಅನ್ನು {repo} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
+
+msgid "Pull request #{n} sent to {repo}. The owner is told about it."
+msgstr "Pull request #{n} ಅನ್ನು {repo} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಮಾಲೀಕರಿಗೆ ಅದರ ಸೂಚನೆ ಹೋಗುತ್ತದೆ."
+
 msgid "Pull request closed."
 msgstr "Pull request ಮುಚ್ಚಲಾಗಿದೆ."
 
@@ -2099,8 +2966,14 @@ msgstr "Pull request ಮತ್ತೆ ತೆರೆಯಲಾಗಿದೆ."
 msgid "Pull requests"
 msgstr "Pull request ಗಳು"
 
+msgid "Put back (restore)"
+msgstr "ಮರಳಿ ತನ್ನಿ (restore)"
+
 msgid "Quick sign-in"
 msgstr "ತ್ವರಿತ ಸೈನ್-ಇನ್"
+
+msgid "Quick: GitHub makes a sign-in key that this program picks up"
+msgstr "ತ್ವರಿತ: GitHub ಒಂದು sign-in key ಮಾಡುತ್ತದೆ, ಈ ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ತಾನೇ ಪಡೆಯುತ್ತದೆ"
 
 msgid "Quick: GitHub makes a sign-in key that this program picks up (recommended)"
 msgstr "ತ್ವರಿತ: GitHub ಒಂದು ಸೈನ್-ಇನ್ ಕೀ ತಯಾರಿಸುತ್ತದೆ, ಈ ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ತಾನಾಗಿಯೇ ಪಡೆಯುತ್ತದೆ (ಶಿಫಾರಸು)"
@@ -2113,6 +2986,12 @@ msgstr "ಎಲ್ಲಾ job ಗಳನ್ನು ಮತ್ತೆ ನಡೆಸಿ"
 
 msgid "Re-run failed jobs"
 msgstr "ವಿಫಲವಾದ job ಗಳನ್ನು ಮತ್ತೆ ನಡೆಸಿ"
+
+msgid "Read"
+msgstr "ಓದಲು ಮಾತ್ರ"
+
+msgid "Read (pull)"
+msgstr "ಓದಲು ಮಾತ್ರ (pull)"
 
 msgid "Read only."
 msgstr "ಓದಲು ಮಾತ್ರ."
@@ -2159,6 +3038,9 @@ msgstr "ಇತ್ತೀಚೆಗೆ ಸೇರಿದವರು"
 msgid "Recently updated"
 msgstr "ಇತ್ತೀಚೆಗೆ ಅಪ್‌ಡೇಟ್ ಆದವು"
 
+msgid "Redo"
+msgstr "ಮತ್ತೆ ಮಾಡು"
+
 msgid "Refresh"
 msgstr "ರಿಫ್ರೆಶ್"
 
@@ -2171,14 +3053,26 @@ msgstr "Release ಅಳಿಸಲಾಗಿದೆ."
 msgid "Release updated."
 msgstr "Release ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ."
 
+msgid "Release: {r}"
+msgstr "Release: {r}"
+
 msgid "Releases"
 msgstr "Release ಗಳು"
 
 msgid "Remote branch"
 msgstr "Remote branch"
 
+msgid "Remove from all repositories of the organization..."
+msgstr "ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ರೆಪೊಸಿಟರಿಗಳಿಂದ ತೆಗೆಯಿರಿ..."
+
 msgid "Remove from the list..."
 msgstr "ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಿ..."
+
+msgid "Remove from the organization..."
+msgstr "ಸಂಸ್ಥೆಯಿಂದ ತೆಗೆಯಿರಿ..."
+
+msgid "Remove from the team..."
+msgstr "ತಂಡದಿಂದ ತೆಗೆಯಿರಿ..."
 
 msgid "Remove the bookmark"
 msgstr "ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆಯಿರಿ"
@@ -2189,8 +3083,23 @@ msgstr "ಮಿತಿ ತೆಗೆಯಿರಿ"
 msgid "Remove the selected entry	Del"
 msgstr "ಆಯ್ದದ್ದನ್ನು ತೆಗೆಯಿರಿ	Del"
 
+msgid "Remove the team's access to {repo}?"
+msgstr "{repo} ಗೆ ತಂಡದ ಪ್ರವೇಶವನ್ನು ತೆಗೆಯಬೇಕೆ?"
+
+msgid "Remove the team's access..."
+msgstr "ತಂಡದ ಪ್ರವೇಶವನ್ನು ತೆಗೆಯಿರಿ..."
+
 msgid "Remove this repository from the list? Its files on disk are not deleted."
 msgstr "ಈ repository ಯನ್ನು ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ? ಡಿಸ್ಕ್‌ನಲ್ಲಿರುವ ಅದರ ಕಡತಗಳನ್ನು ಅಳಿಸುವುದಿಲ್ಲ."
+
+msgid "Remove {who} from all repositories of {org}?"
+msgstr "{org} ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ರೆಪೊಸಿಟರಿಗಳಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ?"
+
+msgid "Remove {who} from the team {team}? They stay in the organization."
+msgstr "{team} ತಂಡದಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ? ಅವರು ಸಂಸ್ಥೆಯಲ್ಲೇ ಉಳಿಯುತ್ತಾರೆ."
+
+msgid "Remove {who} from {org}? They lose access to its repositories and teams."
+msgstr "{org} ಸಂಸ್ಥೆಯಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ? ಅವರು ಅದರ ರೆಪೊಸಿಟರಿಗಳು ಮತ್ತು ತಂಡಗಳ ಪ್ರವೇಶ ಕಳೆದುಕೊಳ್ಳುತ್ತಾರೆ."
 
 msgid "Removed."
 msgstr "ತೆಗೆಯಲಾಗಿದೆ."
@@ -2201,8 +3110,17 @@ msgstr "ಮರುಹೆಸರಿಸಿ ಅಥವಾ ಸರಿಸಿ"
 msgid "Rename or move..."
 msgstr "ಮರುಹೆಸರಿಸಿ ಅಥವಾ ಸರಿಸಿ..."
 
+msgid "Rename the branch"
+msgstr "Branch ಹೆಸರು ಬದಲಿಸಿ"
+
+msgid "Rename the branch..."
+msgstr "Branch ಹೆಸರು ಬದಲಿಸಿ..."
+
 msgid "Renamed or moved to {path}."
 msgstr "{path} ಗೆ ಮರುಹೆಸರಿಸಲಾಗಿದೆ ಅಥವಾ ಸರಿಸಲಾಗಿದೆ."
+
+msgid "Renamed to {b}. On GitHub the old name stays until you delete it there."
+msgstr "{b} ಎಂದು ಹೆಸರು ಬದಲಾಗಿದೆ. GitHub ನಲ್ಲಿ ಅಳಿಸುವವರೆಗೆ ಹಳೆಯ ಹೆಸರು ಅಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
 
 msgid "Repositories"
 msgstr "Repository ಗಳು"
@@ -2237,11 +3155,35 @@ msgstr "GitHub ನಿಂದ ಸೈನ್-ಇನ್ ಕೋಡ್ ಕೇಳಲಾ�
 msgid "Resolved"
 msgstr "ಬಗೆಹರಿದಿದೆ"
 
+msgid "Revert this commit (a new commit that takes it back)..."
+msgstr "ಈ commit ಹಿಂಪಡೆಯಿರಿ (revert: ಹಿಂಪಡೆಯುವ ಹೊಸ commit)..."
+
+msgid "Reverted. Send it to GitHub with Send changes to GitHub."
+msgstr "ಹಿಂಪಡೆಯಲಾಗಿದೆ. ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಇದರಿಂದ GitHub ಗೆ ಕಳುಹಿಸಿ."
+
 msgid "Review submitted."
 msgstr "Review ಸಲ್ಲಿಸಲಾಗಿದೆ."
 
 msgid "Reviews"
 msgstr "Review ಗಳು"
+
+msgid "Role changed."
+msgstr "ಪಾತ್ರ ಬದಲಾಗಿದೆ."
+
+msgid "Role in the team"
+msgstr "ತಂಡದಲ್ಲಿ ಪಾತ್ರ"
+
+msgid "Role of {who} in the team"
+msgstr "ತಂಡದಲ್ಲಿ {who} ಅವರ ಪಾತ್ರ"
+
+msgid "Role of {who} in {org}"
+msgstr "{org} ಸಂಸ್ಥೆಯಲ್ಲಿ {who} ಅವರ ಪಾತ್ರ"
+
+msgid "Role: member"
+msgstr "ಪಾತ್ರ: ಸದಸ್ಯ"
+
+msgid "Role: owner"
+msgstr "ಪಾತ್ರ: ಮಾಲೀಕ"
 
 msgid "Run a workflow..."
 msgstr "ಒಂದು workflow ನಡೆಸಿ..."
@@ -2306,8 +3248,20 @@ msgstr "ಮೇಲಿನಿಂದ ಮತ್ತೆ ಹುಡುಕಲಾಗುತ�
 msgid "Search {what}"
 msgstr "{what} ಹುಡುಕಿ"
 
+msgid "Secret team"
+msgstr "ರಹಸ್ಯ ತಂಡ"
+
+msgid "Security"
+msgstr "ಭದ್ರತೆ"
+
+msgid "Select all"
+msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡು"
+
 msgid "Select an item first."
 msgstr "ಮೊದಲು ಒಂದು ಅಂಶ ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "Send as a dra&ft (not ready for review yet)"
+msgstr "Draft ಆಗಿ ಕಳುಹಿಸಿ, ಇನ್ನೂ ಪರಿಶೀಲನೆಗೆ ಸಿದ್ಧವಿಲ್ಲ (&F)"
 
 msgid "Send changes to GitHub"
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ"
@@ -2315,8 +3269,26 @@ msgstr "ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸ
 msgid "Send changes to GitHub..."
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ..."
 
+msgid "Send changes to the owner (pull request)"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ (pull request)"
+
+msgid "Send changes to the owner (pull request)..."
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ (pull request)..."
+
+msgid "Send the new version to the store..."
+msgstr "ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಸ್ಟೋರ್‌ಗೆ ಕಳುಹಿಸಿ..."
+
+msgid "Send the tag to GitHub"
+msgstr "Tag ಅನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ"
+
 msgid "Sending to GitHub..."
 msgstr "GitHub ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ..."
+
+msgid "Sending to the store..."
+msgstr "ಸ್ಟೋರ್‌ಗೆ ಕಳುಹಿಸುತ್ತಿದೆ..."
+
+msgid "Sending your changes and making the pull request..."
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಕಳುಹಿಸಿ pull request ಮಾಡುತ್ತಿದೆ..."
 
 msgid "Set the OAuth app client ID..."
 msgstr "OAuth app client ID ಹೊಂದಿಸಿ..."
@@ -2327,11 +3299,26 @@ msgstr "Git ಪಥ ಹೊಂದಿಸಿ..."
 msgid "Settings"
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
+msgid "Settings of {org}"
+msgstr "{org} ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Settings on GitHub.com"
+msgstr "GitHub.com ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
 msgid "Settings saved."
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ."
 
+msgid "Settings saved. The running previews were stopped; start the preview again to use them."
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ನಡೆಯುತ್ತಿದ್ದ preview ಗಳು ನಿಂತವು; ಹೊಸ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಲು preview ಅನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ."
+
 msgid "Settings..."
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು..."
+
+msgid "Shared with me"
+msgstr "ನನ್ನೊಂದಿಗೆ ಹಂಚಿಕೊಂಡವು"
+
+msgid "Shift+F1: this list"
+msgstr "Shift+F1: ಈ ಪಟ್ಟಿ"
 
 msgid "Show"
 msgstr "ತೋರಿಸಿ"
@@ -2339,11 +3326,17 @@ msgstr "ತೋರಿಸಿ"
 msgid "Show all, published, drafts or pre-releases..."
 msgstr "ಎಲ್ಲವೂ, ಪ್ರಕಟಿತ, ಕರಡು ಅಥವಾ ಪೂರ್ವ-release ತೋರಿಸಿ..."
 
+msgid "Show it publicly"
+msgstr "ಸಾರ್ವಜನಿಕವಾಗಿ ತೋರಿಸಿ"
+
 msgid "Show only lines that contain all these words"
 msgstr "ಈ ಎಲ್ಲಾ ಪದಗಳಿರುವ ಸಾಲುಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ"
 
 msgid "Show open, closed or all..."
 msgstr "ತೆರೆದ, ಮುಚ್ಚಿದ ಅಥವಾ ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ..."
+
+msgid "Show or hide my membership on the public page..."
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟದಲ್ಲಿ ನನ್ನ ಸದಸ್ಯತ್ವವನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ..."
 
 msgid "Show or hide on my profile..."
 msgstr "ನನ್ನ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ..."
@@ -2405,6 +3398,9 @@ msgstr "ಸೈನ್-ಇನ್ ಸ್ಥಿತಿ ಮತ್ತು ಉಳಿದ �
 msgid "Signed in"
 msgstr "ಸೈನ್ ಇನ್ ಆಗಿದೆ"
 
+msgid "Signed in as {name}, with the sign-in saved on this computer."
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸೈನ್ ಇನ್‌ನಿಂದ {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ."
+
 msgid "Signed in as {user}."
 msgstr "{user} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ."
 
@@ -2441,6 +3437,12 @@ msgstr "ಇದರ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ"
 msgid "Sort by..."
 msgstr "ವಿಂಗಡಿಸಿ..."
 
+msgid "Source"
+msgstr "ಮೂಲ code"
+
+msgid "Source: {u}"
+msgstr "ಮೂಲ code: {u}"
+
 msgid "Spam"
 msgstr "ಸ್ಪ್ಯಾಮ್"
 
@@ -2474,17 +3476,32 @@ msgstr "ಸ್ಥಿತಿ: {s}"
 msgid "Status saved."
 msgstr "ಸ್ಥಿತಿ ಉಳಿಸಲಾಗಿದೆ."
 
+msgid "Status: {status}"
+msgstr "ಸ್ಥಿತಿ: {status}"
+
 msgid "Stop notifications for this thread?"
 msgstr "ಈ thread ನ ಅಧಿಸೂಚನೆಗಳನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ?"
+
+msgid "Stop the previews"
+msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸು"
 
 msgid "Stop watching"
 msgstr "ವೀಕ್ಷಣೆ ನಿಲ್ಲಿಸಿ"
 
+msgid "Stop watching {r}?"
+msgstr "{r} ಅನ್ನು ವೀಕ್ಷಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೆ?"
+
 msgid "Store rules and help"
 msgstr "ಸ್ಟೋರ್ ನಿಯಮಗಳು ಮತ್ತು ಸಹಾಯ"
 
-msgid "Submit an add-on release to the store..."
-msgstr "ಆಡ್‌ಆನ್ release ಅನ್ನು ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ..."
+msgid "Submission #{n} was made, but GitHub did not give it the store's label, so the automatic checks do not start. Close it, and open the filled form in the browser instead? There you only press Create."
+msgstr "ಸಲ್ಲಿಕೆ #{n} ತಯಾರಾಗಿದೆ, ಆದರೆ GitHub ಅದಕ್ಕೆ ಸ್ಟೋರ್‌ನ label ಹಾಕಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ಅದನ್ನು ಮುಚ್ಚಿ, ತುಂಬಿದ ಫಾರ್ಮ್ ಅನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ Create ಒತ್ತಿದರೆ ಸಾಕು."
+
+msgid "Submit a new add-on to the store..."
+msgstr "ಹೊಸ ಆಡ್‌ಆನ್ ಅನ್ನು ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ..."
+
+msgid "Submit or update this add-on in the store..."
+msgstr "ಈ ಆಡ್‌ಆನ್ ಅನ್ನು ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ ಅಥವಾ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ..."
 
 msgid "Submit review"
 msgstr "Review ಸಲ್ಲಿಸಿ"
@@ -2492,11 +3509,14 @@ msgstr "Review ಸಲ್ಲಿಸಿ"
 msgid "Submit review..."
 msgstr "Review ಸಲ್ಲಿಸಿ..."
 
+msgid "Submit sends this as a public issue to NV Access's add-on repository, from your GitHub account {login}. The store asks that add-ons follow the NVDA code of conduct."
+msgstr "ಸಲ್ಲಿಸಿ ಒತ್ತಿದರೆ ಇದು ನಿಮ್ಮ GitHub ಖಾತೆ {login} ಯಿಂದ NV Access ನ ಆಡ್‌ಆನ್ repository ಗೆ ಸಾರ್ವಜನಿಕ issue ಆಗಿ ಹೋಗುತ್ತದೆ. ಆಡ್‌ಆನ್‌ಗಳು NVDA ನಡವಳಿಕೆ ನಿಯಮಗಳನ್ನು (code of conduct) ಪಾಲಿಸಬೇಕೆಂದು ಸ್ಟೋರ್ ಕೇಳುತ್ತದೆ."
+
 msgid "Submit to the NVDA Add-on Store"
 msgstr "NVDA ಆಡ್‌ಆನ್ ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ"
 
-msgid "Submit to the NVDA Add-on Store..."
-msgstr "NVDA ಆಡ್‌ಆನ್ ಸ್ಟೋರ್‌ಗೆ ಸಲ್ಲಿಸಿ..."
+msgid "Submitted. It is submission #{n} in the store, and its automatic checks start now. Read the answer in Add-on Store, My submissions and the store's answers."
+msgstr "ಸಲ್ಲಿಸಲಾಗಿದೆ. ಸ್ಟೋರ್‌ನಲ್ಲಿ ಇದು ಸಲ್ಲಿಕೆ #{n}, ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ ಈಗ ಆರಂಭವಾಗುತ್ತದೆ. ಉತ್ತರವನ್ನು ಆಡ್‌ಆನ್ ಸ್ಟೋರ್, ನನ್ನ ಸಲ್ಲಿಕೆಗಳು ಮತ್ತು ಸ್ಟೋರ್‌ನ ಉತ್ತರಗಳು ಎಂಬಲ್ಲಿ ಓದಿ."
 
 msgid "Summary of all jobs and steps"
 msgstr "ಎಲ್ಲಾ job ಮತ್ತು step ಗಳ ಸಾರಾಂಶ"
@@ -2534,14 +3554,53 @@ msgstr "ಹೊಸ tag ಗೆ ಗುರಿ branch (ಐಚ್ಛಿಕ) (&R)"
 msgid "Tag"
 msgstr "Tag"
 
+msgid "Tag deleted on GitHub too."
+msgstr "GitHub ನಲ್ಲೂ tag ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Tag deleted."
+msgstr "Tag ಅಳಿಸಲಾಗಿದೆ."
+
 msgid "Tag {name}."
 msgstr "Tag {name}."
+
+msgid "Tag {t} created and sent to GitHub."
+msgstr "{t} tag ರಚಿಸಿ GitHub ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
+
+msgid "Tag {t} created."
+msgstr "{t} tag ರಚಿಸಲಾಗಿದೆ."
+
+msgid "Tag {t} sent to GitHub."
+msgstr "{t} tag GitHub ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
 
 msgid "Tar&get branch (where the changes go)"
 msgstr "ಗುರಿ branch (ಬದಲಾವಣೆಗಳು ಸೇರಬೇಕಾದ ಸ್ಥಳ) (&G)"
 
+msgid "Tar&get branch in the original"
+msgstr "ಮೂಲದಲ್ಲಿನ ಗುರಿ branch (&G)"
+
 msgid "Target: {t}"
 msgstr "ಗುರಿ: {t}"
+
+msgid "Team deleted."
+msgstr "ತಂಡ ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "Team members"
+msgstr "ತಂಡದ ಸದಸ್ಯರು"
+
+msgid "Team repositories"
+msgstr "ತಂಡದ ರೆಪೊಸಿಟರಿಗಳು"
+
+msgid "Team saved."
+msgstr "ತಂಡ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Team {name} created."
+msgstr "{name} ತಂಡ ರಚಿಸಲಾಗಿದೆ."
+
+msgid "Team {name} of {org}"
+msgstr "{org} ಸಂಸ್ಥೆಯ {name} ತಂಡ"
+
+msgid "Teams"
+msgstr "ತಂಡಗಳು"
 
 msgid "Temporary interaction limits"
 msgstr "ತಾತ್ಕಾಲಿಕ ಸಂವಹನ ಮಿತಿಗಳು"
@@ -2561,11 +3620,29 @@ msgstr "ಇದು ಸರಿಯಾಗಿ ಕಾಣುತ್ತಿಲ್ಲ. ಮ�
 msgid "The GitHub page is open. Generate the token and copy it."
 msgstr "GitHub ಪುಟ ತೆರೆದಿದೆ. Token ತಯಾರಿಸಿ ಅದನ್ನು ನಕಲಿಸಿ."
 
+msgid "The add-on's manifest has {key} = {v}, but the store knows no such NVDA version."
+msgstr "ಆಡ್‌ಆನ್‌ನ manifest ನಲ್ಲಿ {key} = {v} ಎಂದಿದೆ, ಆದರೆ ಅಂಥ NVDA ಆವೃತ್ತಿ ಸ್ಟೋರ್‌ಗೆ ಗೊತ್ತಿಲ್ಲ."
+
+msgid "The add-on's manifest has {key} = {v}. That NVDA version is not final yet, so the channel must be beta or dev."
+msgstr "ಆಡ್‌ಆನ್‌ನ manifest ನಲ್ಲಿ {key} = {v} ಎಂದಿದೆ. ಆ NVDA ಆವೃತ್ತಿ ಇನ್ನೂ ಅಂತಿಮವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಚಾನೆಲ್ beta ಅಥವಾ dev ಆಗಿರಬೇಕು."
+
+msgid "The branch {b} has commits that are on no other branch; they would be lost. Delete it anyway?"
+msgstr "{b} branch ನಲ್ಲಿ ಬೇರೆ ಯಾವ branch ನಲ್ಲೂ ಇಲ್ಲದ commit ಗಳಿವೆ; ಅವು ಕಳೆದುಹೋಗುತ್ತವೆ. ಆದರೂ ಅಳಿಸಬೇಕೇ?"
+
+msgid "The commit is copied to {b}."
+msgstr "Commit ಅನ್ನು {b} ಗೆ ನಕಲಿಸಲಾಗಿದೆ."
+
 msgid "The conversation is locked."
 msgstr "ಸಂಭಾಷಣೆ ಲಾಕ್ ಆಗಿದೆ."
 
+msgid "The download address must start with https and end with .nvda-addon."
+msgstr "ಡೌನ್‌ಲೋಡ್ ವಿಳಾಸ https ನಿಂದ ಆರಂಭವಾಗಿ .nvda-addon ನಿಂದ ಮುಗಿಯಬೇಕು."
+
 msgid "The file was saved here; open it to install: {p}"
 msgstr "ಕಡತವನ್ನು ಇಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ; ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅದನ್ನು ತೆರೆಯಿರಿ: {p}"
+
+msgid "The filled form is open in your browser. Press Create there."
+msgstr "ತುಂಬಿದ ಫಾರ್ಮ್ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದಿದೆ. ಅಲ್ಲಿ Create ಒತ್ತಿ."
 
 msgid "The folder is now a repository."
 msgstr "ಫೋಲ್ಡರ್ ಈಗ repository ಆಗಿದೆ."
@@ -2573,14 +3650,62 @@ msgstr "ಫೋಲ್ಡರ್ ಈಗ repository ಆಗಿದೆ."
 msgid "The folder no longer exists."
 msgstr "ಫೋಲ್ಡರ್ ಈಗ ಇಲ್ಲ."
 
+msgid "The last commit is already on GitHub, so it cannot be changed here."
+msgstr "ಕೊನೆಯ commit ಈಗಾಗಲೇ GitHub ನಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "The last commit is changed."
+msgstr "ಕೊನೆಯ commit ಬದಲಾಗಿದೆ."
+
+msgid "The last commit is undone; its changes are in the Changes view."
+msgstr "ಕೊನೆಯ commit ರದ್ದಾಗಿದೆ; ಅದರ ಬದಲಾವಣೆಗಳು ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿವೆ."
+
+msgid "The license address must start with https."
+msgstr "ಪರವಾನಗಿಯ ವಿಳಾಸ https ನಿಂದ ಆರಂಭವಾಗಬೇಕು."
+
+msgid "The license name is required."
+msgstr "ಪರವಾನಗಿಯ ಹೆಸರು ಬೇಕು."
+
+msgid "The main window"
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ"
+
+msgid "The main window (Alt+Home)"
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ (Alt+Home)"
+
+msgid "The main window stays open. Alt+F4 there ends the program."
+msgstr "ಮುಖ್ಯ ವಿಂಡೋ ತೆರೆದೇ ಇರುತ್ತದೆ. ಅಲ್ಲಿ Alt+F4 ಒತ್ತಿದರೆ ಪ್ರೋಗ್ರಾಂ ಮುಗಿಯುತ್ತದೆ."
+
+msgid "The name in the add-on's manifest can have only English letters, digits, - and _."
+msgstr "ಆಡ್‌ಆನ್‌ನ manifest ನಲ್ಲಿರುವ ಹೆಸರಿನಲ್ಲಿ (name) ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು, - ಮತ್ತು _ ಮಾತ್ರ ಇರಬಹುದು."
+
 msgid "The new language is used after GitHub Explorer is started again."
 msgstr "GitHub Explorer ಅನ್ನು ಮತ್ತೆ ಆರಂಭಿಸಿದ ನಂತರ ಹೊಸ ಭಾಷೆ ಬಳಕೆಯಾಗುತ್ತದೆ."
+
+msgid "The newest release of {name} is already in the store. For an update, raise the version in the add-on, make a new release with the new file (Add-on Store, New release with an add-on file), and come back here."
+msgstr "{name} ನ ಹೊಸ release ಈಗಾಗಲೇ ಸ್ಟೋರ್‌ನಲ್ಲಿದೆ. ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಆಡ್‌ಆನ್‌ನ ಆವೃತ್ತಿಸಂಖ್ಯೆ ಹೆಚ್ಚಿಸಿ, ಹೊಸ ಕಡತದೊಂದಿಗೆ ಹೊಸ release ಮಾಡಿ (ಆಡ್‌ಆನ್ ಸ್ಟೋರ್, ಆಡ್‌ಆನ್ ಕಡತದೊಂದಿಗೆ ಹೊಸ release), ನಂತರ ಇಲ್ಲಿಗೆ ಬನ್ನಿ."
+
+msgid "The other windows were closed, because they belonged to the account used before."
+msgstr "ಉಳಿದ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಲಾಯಿತು, ಏಕೆಂದರೆ ಅವು ಹಿಂದೆ ಬಳಸಿದ ಖಾತೆಗೆ ಸೇರಿದ್ದವು."
+
+msgid "The port number must be from 1024 to 65535."
+msgstr "Port ಸಂಖ್ಯೆ 1024 ರಿಂದ 65535 ರ ಒಳಗೆ ಇರಬೇಕು."
+
+msgid "The preview could not start: {err}"
+msgstr "Preview ಶುರುವಾಗಲಿಲ್ಲ: {err}"
 
 msgid "The primary address cannot be deleted. Make another address primary on GitHub first."
 msgstr "ಮುಖ್ಯ ವಿಳಾಸವನ್ನು ಅಳಿಸಲಾಗದು. ಮೊದಲು GitHub ನಲ್ಲಿ ಬೇರೆ ವಿಳಾಸವನ್ನು ಮುಖ್ಯವಾಗಿ ಮಾಡಿ."
 
+msgid "The publisher name is required."
+msgstr "ಪ್ರಕಾಶಕರ ಹೆಸರು ಬೇಕು."
+
 msgid "The release was created."
 msgstr "Release ತಯಾರಾಗಿದೆ."
+
+msgid "The release was not created."
+msgstr "Release ಅನ್ನು ರಚಿಸಲಿಲ್ಲ."
+
+msgid "The repository folder"
+msgstr "Repository ಫೋಲ್ಡರ್"
 
 msgid "The repository list could not be saved."
 msgstr "Repository ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ."
@@ -2588,8 +3713,17 @@ msgstr "Repository ಪಟ್ಟಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ
 msgid "The run was started again."
 msgstr "Run ಮತ್ತೆ ಆರಂಭವಾಯಿತು."
 
-msgid "The submission form is open in your browser. Check it and press Submit new issue."
-msgstr "ಸಲ್ಲಿಕೆ ಫಾರ್ಮ್ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದಿದೆ. ಅದನ್ನು ಪರಿಶೀಲಿಸಿ Submit new issue ಒತ್ತಿ."
+msgid "The same port every time, so bookmarks keep working (recommended)"
+msgstr "ಪ್ರತಿ ಬಾರಿ ಅದೇ port, bookmark ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತದೆ (ಶಿಫಾರಸು)"
+
+msgid "The source address must start with https."
+msgstr "ಮೂಲ code ನ ವಿಳಾಸ https ನಿಂದ ಆರಂಭವಾಗಬೇಕು."
+
+msgid "The store takes only version numbers such as 1.2 or 1.2.3, but the add-on says {v}. Change version in its manifest and make a new release."
+msgstr "ಸ್ಟೋರ್ 1.2 ಅಥವಾ 1.2.3 ನಂಥ ಆವೃತ್ತಿಸಂಖ್ಯೆಗಳನ್ನು ಮಾತ್ರ ಸ್ವೀಕರಿಸುತ್ತದೆ, ಆದರೆ ಆಡ್‌ಆನ್‌ನಲ್ಲಿ {v} ಎಂದಿದೆ. ಅದರ manifest ನಲ್ಲಿ version ಬದಲಿಸಿ ಹೊಸ release ಮಾಡಿ."
+
+msgid "The store's files could not be read. Try again later."
+msgstr "ಸ್ಟೋರ್‌ನ ಕಡತಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಪ್ರಯತ್ನಿಸಿ."
 
 msgid "The tag name is required."
 msgstr "Tag ಹೆಸರು ಅಗತ್ಯ."
@@ -2600,26 +3734,68 @@ msgstr "ಶೀರ್ಷಿಕೆ ಖಾಲಿ ಇರಬಾರದು."
 msgid "The user guide was not found."
 msgstr "ಬಳಕೆದಾರ ಕೈಪಿಡಿ ಸಿಗಲಿಲ್ಲ."
 
+msgid "The website at the start: http://127.0.0.1:{port}/"
+msgstr "ವೆಬ್‌ಸೈಟ್ ಮೊದಲಲ್ಲೇ: http://127.0.0.1:{port}/"
+
+msgid "The website is turned off."
+msgstr "Website ಆಫ್ ಆಯಿತು."
+
+msgid "The whole folder {f}"
+msgstr "ಇಡೀ {f} ಫೋಲ್ಡರ್"
+
+msgid "Their version taken."
+msgstr "ಅವರ ಆವೃತ್ತಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ."
+
 msgid "There are changes that are not committed yet. Commit and send them too?"
 msgstr "ಇನ್ನೂ commit ಆಗದ ಬದಲಾವಣೆಗಳಿವೆ. ಅವುಗಳನ್ನೂ commit ಮಾಡಿ ಕಳುಹಿಸಬೇಕೇ?"
+
+msgid "There are no changes to leave aside."
+msgstr "ಬದಿಗಿಡಲು ಯಾವ ಬದಲಾವಣೆಗಳೂ ಇಲ್ಲ."
+
+msgid "There is no merged branch to delete."
+msgstr "ಅಳಿಸಲು merge ಆದ branch ಯಾವುದೂ ಇಲ್ಲ."
+
+msgid "There is no next page."
+msgstr "ಮುಂದಿನ ಪುಟ ಇಲ್ಲ."
 
 msgid "There is no other branch."
 msgstr "ಬೇರೆ branch ಇಲ್ಲ."
 
+msgid "There is nothing to send yet. Change files in the repository folder first, then use this again."
+msgstr "ಕಳುಹಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಮೊದಲು repository ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಡತಗಳನ್ನು ಬದಲಾಯಿಸಿ, ನಂತರ ಇದನ್ನು ಮತ್ತೆ ಬಳಸಿ."
+
 msgid "These files are already in the release: {names}\nReplace them with the new ones?"
 msgstr "ಈ ಕಡತಗಳು ಈಗಾಗಲೇ release ನಲ್ಲಿವೆ: {names}\nಅವುಗಳನ್ನು ಹೊಸದರಿಂದ ಬದಲಿಸಬೇಕೇ?"
 
-msgid "This add-on is not in the store yet. The first submission is checked by NV Access staff, which can take some days."
-msgstr "ಈ ಆಡ್‌ಆನ್ ಇನ್ನೂ ಸ್ಟೋರ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲ ಸಲ್ಲಿಕೆಯನ್ನು NV Access ಸಿಬ್ಬಂದಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ, ಇದಕ್ಕೆ ಕೆಲವು ದಿನಗಳು ಬೇಕಾಗಬಹುದು."
+msgid "These stay:"
+msgstr "ಇವು ಉಳಿಯುತ್ತವೆ:"
+
+msgid "This add-on cannot be submitted yet."
+msgstr "ಈ ಆಡ್‌ಆನ್ ಅನ್ನು ಈಗಲೇ ಸಲ್ಲಿಸಲಾಗದು."
+
+msgid "This add-on is new in the store. NV Access checks the first submission by hand, which can take up to two weeks."
+msgstr "ಈ ಆಡ್‌ಆನ್ ಸ್ಟೋರ್‌ಗೆ ಹೊಸದು. ಮೊದಲ ಸಲ್ಲಿಕೆಯನ್ನು NV Access ನವರೇ ಪರಿಶೀಲಿಸುತ್ತಾರೆ, ಅದಕ್ಕೆ ಎರಡು ವಾರಗಳವರೆಗೆ ಬೇಕಾಗಬಹುದು."
+
+msgid "This computer is on another branch; switch to {branch} and use Get changes from GitHub to bring them here."
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್ ಬೇರೆ branch ನಲ್ಲಿದೆ; ಅವುಗಳನ್ನು ಇಲ್ಲಿಗೆ ತರಲು {branch} ಗೆ ಬದಲಾಯಿಸಿ GitHub ನಿಂದ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ ಬಳಸಿ."
 
 msgid "This deletes {name} on GitHub with all its issues, pull requests, releases and wiki. It cannot be undone from this program. Local copies on your computer are not deleted."
 msgstr "ಇದು GitHub ನಲ್ಲಿರುವ {name} ಅನ್ನು ಅದರ ಎಲ್ಲಾ issue, pull request, release ಮತ್ತು ವಿಕಿ ಸಹಿತ ಅಳಿಸುತ್ತದೆ. ಇದನ್ನು ಈ ಪ್ರೋಗ್ರಾಂನಿಂದ ಹಿಂಪಡೆಯಲಾಗದು. ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಸ್ಥಳೀಯ ಪ್ರತಿಗಳನ್ನು ಅಳಿಸುವುದಿಲ್ಲ."
+
+msgid "This file is already sent: submission #{n} is still open, so nothing was sent again. Open it?"
+msgstr "ಈ ಕಡತವನ್ನು ಈಗಾಗಲೇ ಕಳುಹಿಸಲಾಗಿದೆ: ಸಲ್ಲಿಕೆ #{n} ಇನ್ನೂ ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ ಮತ್ತೆ ಕಳುಹಿಸಿಲ್ಲ. ಅದನ್ನು ತೆರೆಯಬೇಕೇ?"
 
 msgid "This file is not UTF-8 text, so it opens read only."
 msgstr "ಈ ಕಡತ UTF-8 ಪಠ್ಯವಲ್ಲ, ಆದ್ದರಿಂದ ಓದಲು ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ."
 
 msgid "This file was deleted."
 msgstr "ಈ ಕಡತವನ್ನು ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "This file: {p}"
+msgstr "ಈ ಫೈಲ್: {p}"
+
+msgid "This folder has no web pages (.html files)."
+msgstr "ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ web ಪುಟಗಳಿಲ್ಲ (.html ಫೈಲ್‌ಗಳು)."
 
 msgid "This folder is already a repository."
 msgstr "ಈ ಫೋಲ್ಡರ್ ಈಗಾಗಲೇ repository."
@@ -2633,11 +3809,26 @@ msgstr "ಈ ಫೋಲ್ಡರ್ Git repository ಅಲ್ಲ. ಅದರಲ್�
 msgid "This folder no longer exists. Remove it from the list, or add it again."
 msgstr "ಈ ಫೋಲ್ಡರ್ ಈಗ ಇಲ್ಲ. ಅದನ್ನು ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಿ, ಅಥವಾ ಮತ್ತೆ ಸೇರಿಸಿ."
 
+msgid "This has to be changed first"
+msgstr "ಮೊದಲು ಇದನ್ನು ಬದಲಿಸಬೇಕು"
+
 msgid "This is already the current branch."
 msgstr "ಇದು ಈಗಾಗಲೇ ಈಗಿನ branch."
 
+msgid "This is an update. Newest version in the store now: {v}"
+msgstr "ಇದು ಅಪ್‌ಡೇಟ್. ಈಗ ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ಹೊಸ ಆವೃತ್ತಿ: {v}"
+
+msgid "This is the first page."
+msgstr "ಇದು ಮೊದಲ ಪುಟ."
+
+msgid "This is the main window."
+msgstr "ಇದು ಮುಖ್ಯ ವಿಂಡೋ."
+
 msgid "This membership is already active."
 msgstr "ಈ ಸದಸ್ಯತ್ವ ಈಗಾಗಲೇ ಸಕ್ರಿಯವಾಗಿದೆ."
+
+msgid "This organization has no teams yet."
+msgstr "ಈ ಸಂಸ್ಥೆಯಲ್ಲಿ ಇನ್ನೂ ತಂಡಗಳಿಲ್ಲ."
 
 msgid "This pull request has conflicts that must be solved first."
 msgstr "ಈ pull request ನಲ್ಲಿ ಮೊದಲು ಬಗೆಹರಿಸಬೇಕಾದ conflict ಗಳಿವೆ."
@@ -2657,6 +3848,9 @@ msgstr "ಈ release ನಲ್ಲಿ .nvda-addon ಕಡತ ಇಲ್ಲ. ಮೊ�
 msgid "This release has no files."
 msgstr "ಈ release ನಲ್ಲಿ ಕಡತಗಳಿಲ್ಲ."
 
+msgid "This release is a draft. Publish it first, so the download address works for everyone."
+msgstr "ಈ release ಇನ್ನೂ ಕರಡು (draft). ಡೌನ್‌ಲೋಡ್ ವಿಳಾಸ ಎಲ್ಲರಿಗೂ ಕೆಲಸ ಮಾಡಲು ಮೊದಲು ಅದನ್ನು ಪ್ರಕಟಿಸಿ."
+
 msgid "This repository has no GitHub origin, so GitHub views are not shown."
 msgstr "ಈ repository ಗೆ GitHub origin ಇಲ್ಲ, ಆದ್ದರಿಂದ GitHub ನೋಟಗಳನ್ನು ತೋರಿಸುವುದಿಲ್ಲ."
 
@@ -2665,6 +3859,9 @@ msgstr "ಈ repository ಗೆ GitHub origin ಇಲ್ಲ."
 
 msgid "This repository has no README."
 msgstr "ಈ repository ಯಲ್ಲಿ README ಇಲ್ಲ."
+
+msgid "This repository has no commits yet."
+msgstr "ಈ repository ಯಲ್ಲಿ ಇನ್ನೂ ಯಾವ commit ಗಳೂ ಇಲ್ಲ."
 
 msgid "This repository has no release with an .nvda-addon file."
 msgstr "ಈ repository ಯಲ್ಲಿ .nvda-addon ಕಡತವಿರುವ release ಇಲ್ಲ."
@@ -2678,14 +3875,35 @@ msgstr "ಈ repository ಯಲ್ಲಿ ಆಯ್ಕೆಮಾಡಲು ಏನೂ 
 msgid "This repository is already on GitHub."
 msgstr "ಈ repository ಈಗಾಗಲೇ GitHub ನಲ್ಲಿದೆ."
 
+msgid "This repository is not a fork, so there is no original to send to."
+msgstr "ಈ repository fork ಅಲ್ಲ, ಆದ್ದರಿಂದ ಕಳುಹಿಸಲು ಮೂಲ repository ಇಲ್ಲ."
+
+msgid "This repository is not a fork, so there is no original to update from."
+msgstr "ಈ repository fork ಅಲ್ಲ, ಆದ್ದರಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಮೂಲ repository ಇಲ್ಲ."
+
+msgid "This repository is not a fork. Use Get changes from GitHub to bring its new commits."
+msgstr "ಈ repository fork ಅಲ್ಲ. ಅದರ ಹೊಸ commit ಗಳನ್ನು ತರಲು GitHub ನಿಂದ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ ಬಳಸಿ."
+
 msgid "This repository is not on GitHub yet. Publish it to GitHub now?"
-msgstr "ಈ repository ಇನ್ನೂ GitHub ನಲ್ಲಿ ಇಲ್ಲ. ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"
+msgstr "ಈ repository ಇನ್ನೂ GitHub ನಲ್ಲಿಲ್ಲ. ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"
+
+msgid "This repository is not on this computer. Clone it first."
+msgstr "ಈ repository ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲು clone ಮಾಡಿ."
+
+msgid "This repository is private, so the store cannot download the add-on. Make the repository public first (Repository, Repository settings)."
+msgstr "ಈ repository ಖಾಸಗಿ (private), ಆದ್ದರಿಂದ ಸ್ಟೋರ್ ಆಡ್‌ಆನ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗದು. ಮೊದಲು repository ಯನ್ನು ಸಾರ್ವಜನಿಕ ಮಾಡಿ (Repository, Repository ಸೆಟ್ಟಿಂಗ್‌ಗಳು)."
+
+msgid "This team has no repositories."
+msgstr "ಈ ತಂಡಕ್ಕೆ ರೆಪೊಸಿಟರಿಗಳಿಲ್ಲ."
 
 msgid "This text has only one part."
 msgstr "ಈ ಪಠ್ಯದಲ್ಲಿ ಒಂದೇ ಭಾಗವಿದೆ."
 
 msgid "This view is not available for this repository."
 msgstr "ಈ repository ಗೆ ಈ ನೋಟ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "This website is built by a GitHub Actions workflow: run the workflow again in the Actions view."
+msgstr "ಈ website GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ: Actions ವಿಭಾಗದಲ್ಲಿ workflow ಅನ್ನು ಮತ್ತೆ ಓಡಿಸಿ."
 
 msgid "This week"
 msgstr "ಈ ವಾರ"
@@ -2695,6 +3913,9 @@ msgstr "Thread ಮೌನಗೊಳಿಸಲಾಗಿದೆ."
 
 msgid "Title, source branch and target branch are required."
 msgstr "ಶೀರ್ಷಿಕೆ, ಮೂಲ branch ಮತ್ತು ಗುರಿ branch ಅಗತ್ಯ."
+
+msgid "To close this window, press Escape, then Ctrl+W."
+msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಲು Escape ಒತ್ತಿ, ನಂತರ Ctrl+W ಒತ್ತಿ."
 
 msgid "Today"
 msgstr "ಇಂದು"
@@ -2714,6 +3935,15 @@ msgstr "Topic ಗಳು..."
 msgid "Topics: {t}"
 msgstr "Topic ಗಳು: {t}"
 
+msgid "Triage"
+msgstr "Triage (ಇಶ್ಯು ವಿಂಗಡಣೆ)"
+
+msgid "Turn off the website of {repo}? Its address stops working."
+msgstr "{repo} ಯ website ಆಫ್ ಮಾಡಲೇ? ಅದರ ವಿಳಾಸ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ."
+
+msgid "Turn the website &off"
+msgstr "Website ಆಫ್ ಮಾಡು (&O)"
+
 msgid "Two-factor authentication: {s}"
 msgstr "ಎರಡು ಹಂತದ ದೃಢೀಕರಣ: {s}"
 
@@ -2722,6 +3952,15 @@ msgstr "ಮೊದಲು ಹೆಸರು ಟೈಪ್ ಮಾಡಿ."
 
 msgid "Type a search word first."
 msgstr "ಮೊದಲು ಹುಡುಕುವ ಪದ ಟೈಪ್ ಮಾಡಿ."
+
+msgid "Type a title first."
+msgstr "ಮೊದಲು ಶೀರ್ಷಿಕೆ ಟೈಪ್ ಮಾಡಿ."
+
+msgid "Type a user name first."
+msgstr "ಮೊದಲು ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ."
+
+msgid "Type a user name or email first."
+msgstr "ಮೊದಲು ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ಟೈಪ್ ಮಾಡಿ."
 
 msgid "Type it as owner/repository, for example nvaccess/nvda."
 msgstr "owner/repository ಆಗಿ ಟೈಪ್ ಮಾಡಿ, ಉದಾ. nvaccess/nvda."
@@ -2732,11 +3971,23 @@ msgstr "ಮೊದಲು tag ಹೆಸರು ಟೈಪ್ ಮಾಡಿ ಅಥವ�
 msgid "Unblock"
 msgstr "ತಡೆ ತೆಗೆಯಿರಿ"
 
+msgid "Unblock {name}?"
+msgstr "{name} ಅವರ ತಡೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?"
+
 msgid "Unblock {u}?"
 msgstr "{u} ಅವರ ತಡೆ ತೆಗೆಯಬೇಕೇ?"
 
 msgid "Unblocked."
 msgstr "ತಡೆ ತೆಗೆಯಲಾಗಿದೆ."
+
+msgid "Undo"
+msgstr "ರದ್ದುಮಾಡು"
+
+msgid "Undo the last commit"
+msgstr "ಕೊನೆಯ commit ರದ್ದುಮಾಡಿ"
+
+msgid "Undo the last commit \"{m}\"? Its changes stay in your files, so you can commit them again."
+msgstr "ಕೊನೆಯ commit \"{m}\" ರದ್ದುಮಾಡಬೇಕೇ? ಅದರ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ ಫೈಲ್‌ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತವೆ, ಮತ್ತೆ commit ಮಾಡಬಹುದು."
 
 msgid "Unexpected error: {err}"
 msgstr "ಅನಿರೀಕ್ಷಿತ ದೋಷ: {err}"
@@ -2750,6 +4001,12 @@ msgstr "ನಿಮಗೆ ಸಂಬಂಧಿಸಿದ ಓದದ ಅಧಿಸೂಚ
 msgid "Update from GitHub (fetch and pull)"
 msgstr "GitHub ನಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ (fetch ಮತ್ತು pull)"
 
+msgid "Update from the main branch"
+msgstr "ಮುಖ್ಯ branch ನಿಂದ ನವೀಕರಿಸಿ"
+
+msgid "Update my add-on in the store..."
+msgstr "ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ನನ್ನ ಆಡ್‌ಆನ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ..."
+
 msgid "Update {name}"
 msgstr "{name} ಅಪ್‌ಡೇಟ್"
 
@@ -2758,6 +4015,9 @@ msgstr "ಅಪ್‌ಡೇಟ್ ಆದದ್ದು"
 
 msgid "Updated: {u}"
 msgstr "ಅಪ್‌ಡೇಟ್ ಆದದ್ದು: {u}"
+
+msgid "Updating from the original repository..."
+msgstr "ಮೂಲ repository ಯಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡುತ್ತಿದೆ..."
 
 msgid "Updating {name}..."
 msgstr "{name} ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ..."
@@ -2822,8 +4082,11 @@ msgstr "{name} ಖಾತೆ ಬಳಸಲಾಗುತ್ತಿದೆ."
 msgid "Using git: {path}"
 msgstr "ಬಳಸುತ್ತಿರುವ git: {path}"
 
-msgid "Versions already in the store: {v}"
-msgstr "ಈಗಾಗಲೇ ಸ್ಟೋರ್‌ನಲ್ಲಿರುವ ಆವೃತ್ತಿಗಳು: {v}"
+msgid "Values for the store"
+msgstr "ಸ್ಟೋರ್‌ಗೆ ಬೇಕಾದ ಮೌಲ್ಯಗಳು"
+
+msgid "Version {v} is already in the store. Raise the version in the add-on's manifest, make a new release with the new file, and submit that one."
+msgstr "ಆವೃತ್ತಿ {v} ಈಗಾಗಲೇ ಸ್ಟೋರ್‌ನಲ್ಲಿದೆ. ಆಡ್‌ಆನ್‌ನ manifest ನಲ್ಲಿ version ಹೆಚ್ಚಿಸಿ, ಹೊಸ ಕಡತದೊಂದಿಗೆ ಹೊಸ release ಮಾಡಿ, ಅದನ್ನು ಸಲ್ಲಿಸಿ."
 
 msgid "View"
 msgstr "ನೋಟ"
@@ -2831,8 +4094,14 @@ msgstr "ನೋಟ"
 msgid "Visibility: {v}"
 msgstr "ಗೋಚರತೆ: {v}"
 
+msgid "Visible to all members"
+msgstr "ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಕಾಣುತ್ತದೆ"
+
 msgid "Wait until the repository information is loaded."
 msgstr "Repository ಮಾಹಿತಿ ಲೋಡ್ ಆಗುವವರೆಗೆ ಕಾಯಿರಿ."
+
+msgid "Waiting for GitHub..."
+msgstr "GitHub ಗಾಗಿ ಕಾಯುತ್ತಿದೆ..."
 
 msgid "Waiting for approval"
 msgstr "ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
@@ -2849,11 +4118,26 @@ msgstr "ಕಾಯಲಾಗುತ್ತಿದೆ..."
 msgid "Warning"
 msgstr "ಎಚ್ಚರಿಕೆ"
 
-msgid "Warning: version {v} is already in the store. Raise the version number first."
-msgstr "ಎಚ್ಚರಿಕೆ: ಆವೃತ್ತಿ {v} ಈಗಾಗಲೇ ಸ್ಟೋರ್‌ನಲ್ಲಿದೆ. ಮೊದಲು ಆವೃತ್ತಿ ಸಂಖ್ಯೆಯನ್ನು ಹೆಚ್ಚಿಸಿ."
+msgid "Watc&hed repository"
+msgstr "ವೀಕ್ಷಿಸುತ್ತಿರುವ repository (&H)"
 
 msgid "Watched repositories"
 msgstr "ವೀಕ್ಷಿಸುತ್ತಿರುವ repository ಗಳು"
+
+msgid "Web pages"
+msgstr "ವೆಬ್ ಪುಟಗಳು"
+
+msgid "Website of {repo}"
+msgstr "{repo} ಯ website"
+
+msgid "Website settings (GitHub Pages)"
+msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು (GitHub Pages)"
+
+msgid "Website settings saved. The website changes in a minute or two."
+msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
+
+msgid "Website status"
+msgstr "Website ಸ್ಥಿತಿ"
 
 msgid "Welcome to GitHub Explorer. Sign in to GitHub now? It takes one page on GitHub; the program picks up the sign-in by itself."
 msgstr "GitHub Explorer ಗೆ ಸ್ವಾಗತ. ಈಗ GitHub ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಬೇಕೇ? GitHub ನಲ್ಲಿ ಒಂದು ಪುಟ ಸಾಕು; ಪ್ರೋಗ್ರಾಂ ಸೈನ್-ಇನ್ ಅನ್ನು ತಾನಾಗಿಯೇ ಪಡೆಯುತ್ತದೆ."
@@ -2861,11 +4145,29 @@ msgstr "GitHub Explorer ಗೆ ಸ್ವಾಗತ. ಈಗ GitHub ಗೆ ಸೈ�
 msgid "What do you want to add to this folder?"
 msgstr "ಈ ಫೋಲ್ಡರ್‌ಗೆ ಏನನ್ನು ಸೇರಿಸಬೇಕು?"
 
+msgid "What should Git ignore from now on?"
+msgstr "ಇನ್ನು ಮುಂದೆ Git ಏನನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಕು?"
+
 msgid "What to do"
 msgstr "ಏನು ಮಾಡಬೇಕು"
 
-msgid "When you press Open filled form, the GitHub page opens with these values. Check them there and press Submit new issue. NV Access's automation then checks the add-on and reports in that issue."
-msgstr "ತುಂಬಿದ ಫಾರ್ಮ್ ತೆರೆಯಿರಿ ಒತ್ತಿದಾಗ, ಈ ಮೌಲ್ಯಗಳೊಂದಿಗೆ GitHub ಪುಟ ತೆರೆಯುತ್ತದೆ. ಅಲ್ಲಿ ಅವುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ Submit new issue ಒತ್ತಿ. ನಂತರ NV Access ನ ಸ್ವಯಂಚಾಲಿತ ವ್ಯವಸ್ಥೆ ಆಡ್‌ಆನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಅದೇ issue ನಲ್ಲಿ ವರದಿ ಮಾಡುತ್ತದೆ."
+msgid "What will be sent"
+msgstr "ಕಳುಹಿಸುವ ವಿವರ"
+
+msgid "Where your changes go"
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತವೆ"
+
+msgid "Which add-on? The newest release is submitted."
+msgstr "ಯಾವ ಆಡ್‌ಆನ್? ಅದರ ಹೊಸ release ಸಲ್ಲಿಕೆಯಾಗುತ್ತದೆ."
+
+msgid "Which folder holds the website?"
+msgstr "Website ಯಾವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿದೆ?"
+
+msgid "Which repository?"
+msgstr "ಯಾವ ರೆಪೊಸಿಟರಿ?"
+
+msgid "Which team gets access to {repo}?"
+msgstr "{repo} ಗೆ ಯಾವ ತಂಡಕ್ಕೆ ಪ್ರವೇಶ ನೀಡಬೇಕು?"
 
 msgid "Why is this issue closed?"
 msgstr "ಈ issue ಏಕೆ ಮುಚ್ಚಲಾಗಿದೆ?"
@@ -2876,17 +4178,41 @@ msgstr "ಸಂಭಾಷಣೆಯನ್ನು ಏಕೆ ಲಾಕ್ ಮಾಡಬ
 msgid "Windows language"
 msgstr "Windows ಭಾಷೆ"
 
+msgid "Wor&kflow run"
+msgstr "Workflow run (&K)"
+
+msgid "Work &item"
+msgstr "ಕೆಲಸದ ಅಂಶ (&I)"
+
 msgid "Workflow run {n}: {name}"
 msgstr "Workflow run {n}: {name}"
 
 msgid "Workflow started. Refresh in a moment to see the run."
 msgstr "Workflow ಆರಂಭವಾಯಿತು. Run ನೋಡಲು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ."
 
+msgid "Write"
+msgstr "ಬರೆಯಲು"
+
+msgid "Write (push)"
+msgstr "ಬರೆಯಲು (push)"
+
 msgid "Write a short message first."
 msgstr "ಮೊದಲು ಒಂದು ಚಿಕ್ಕ ಸಂದೇಶ ಬರೆಯಿರಿ."
 
+msgid "You are not in any organization. Account menu, Create an organization."
+msgstr "ನೀವು ಯಾವ ಸಂಸ್ಥೆಯಲ್ಲೂ ಇಲ್ಲ. ಖಾತೆ ಮೆನು, ಹೊಸ ಸಂಸ್ಥೆ ರಚಿಸಿ."
+
+msgid "You are now on the branch {branch}. Later changes sent with Send changes to GitHub are added to the same pull request."
+msgstr "ನೀವು ಈಗ {branch} branch ನಲ್ಲಿದ್ದೀರಿ. ನಂತರ ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಮೂಲಕ ಕಳುಹಿಸುವ ಬದಲಾವಣೆಗಳು ಇದೇ pull request ಗೆ ಸೇರುತ್ತವೆ."
+
+msgid "You are signed in as {user}, and GitHub accepts the saved sign-in. There is no need to sign in again; it stays until you sign out."
+msgstr "ನೀವು {user} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ, ಉಳಿಸಿದ ಸೈನ್ ಇನ್ ಅನ್ನು GitHub ಒಪ್ಪುತ್ತಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ; ನೀವು ಸೈನ್ ಔಟ್ ಮಾಡುವವರೆಗೂ ಇದು ಉಳಿಯುತ್ತದೆ."
+
 msgid "You can change only your own comments."
 msgstr "ನಿಮ್ಮದೇ ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಮಾತ್ರ ಬದಲಾಯಿಸಬಹುದು."
+
+msgid "You can install it later: Tools menu, Download and install Git for Windows."
+msgstr "ನಂತರ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು: ಉಪಕರಣಗಳು ಮೆನು, Git for Windows ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ."
 
 msgid "You do not follow this person."
 msgstr "ನೀವು ಈ ವ್ಯಕ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತಿಲ್ಲ."
@@ -2896,6 +4222,30 @@ msgstr "ಈ repository ಗೆ ಬರೆಯುವ ಅನುಮತಿ ನಿಮಗ
 
 msgid "You follow this person."
 msgstr "ನೀವು ಈ ವ್ಯಕ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ."
+
+msgid "You have changes that are not committed. What should happen to them?"
+msgstr "Commit ಆಗದ ಬದಲಾವಣೆಗಳಿವೆ. ಅವುಗಳನ್ನು ಏನು ಮಾಡಬೇಕು?"
+
+msgid "You have not accepted the invitation to {org} yet. Accept it now?"
+msgstr "{org} ಸಂಸ್ಥೆಯ ಆಹ್ವಾನವನ್ನು ನೀವು ಇನ್ನೂ ಒಪ್ಪಿಲ್ಲ. ಈಗ ಒಪ್ಪಬೇಕೆ?"
+
+msgid "You joined {org}."
+msgstr "ನೀವು {org} ಸಂಸ್ಥೆಗೆ ಸೇರಿದ್ದೀರಿ."
+
+msgid "You left changes on {b} earlier. Put them back now?"
+msgstr "ಹಿಂದೆ {b} ನಲ್ಲಿ ಬದಲಾವಣೆಗಳನ್ನು ಬಿಟ್ಟಿದ್ದಿರಿ. ಈಗ ಮರಳಿ ತರಬೇಕೇ?"
+
+msgid "You may not change {name} directly; it belongs to someone else. Send your changes to its owner as a pull request instead? (Your fork is made when needed.)"
+msgstr "{name} ಬೇರೊಬ್ಬರದು, ಅದನ್ನು ನೀವು ನೇರವಾಗಿ ಬದಲಾಯಿಸಲಾಗದು. ಬದಲಿಗೆ ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಅದರ ಮಾಲೀಕರಿಗೆ pull request ಆಗಿ ಕಳುಹಿಸಬೇಕೆ? (ಬೇಕಾದರೆ ನಿಮ್ಮ fork ಮಾಡಲಾಗುತ್ತದೆ.)"
+
+msgid "You may not change {repo} directly. A copy (fork) {fork} is made in your account now, your changes go to a branch there, and a pull request asks the owner of {repo} to take them into the {base} branch."
+msgstr "{repo} ಅನ್ನು ನೀವು ನೇರವಾಗಿ ಬದಲಾಯಿಸಲಾಗದು. ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಈಗ {fork} ಎಂಬ ಪ್ರತಿ (fork) ಮಾಡಲಾಗುತ್ತದೆ, ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಅಲ್ಲಿನ ಒಂದು branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು {base} branch ಗೆ ಸೇರಿಸಲು {repo} ಮಾಲೀಕರನ್ನು ಕೇಳುತ್ತದೆ."
+
+msgid "You may not delete branches of this repository on GitHub, so only this computer was looked at."
+msgstr "GitHub ನಲ್ಲಿ ಈ repository ಯ branch ಗಳನ್ನು ಅಳಿಸಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಮಾತ್ರ ನೋಡಲಾಗಿದೆ."
+
+msgid "You may not delete branches of this repository on GitHub."
+msgstr "GitHub ನಲ್ಲಿ ಈ repository ಯ branch ಗಳನ್ನು ಅಳಿಸಲು ನಿಮಗೆ ಅನುಮತಿ ಇಲ್ಲ."
 
 msgid "You no longer watch {r}."
 msgstr "ನೀವು ಇನ್ನು {r} ಅನ್ನು ವೀಕ್ಷಿಸುತ್ತಿಲ್ಲ."
@@ -2909,14 +4259,47 @@ msgstr "ನಿಮ್ಮ OAuth app"
 msgid "Your account"
 msgstr "ನಿಮ್ಮ ಖಾತೆ"
 
+msgid "Your changes are back."
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಮರಳಿ ಬಂದಿವೆ."
+
+msgid "Your changes are in your fork {fork}. Send them to the owner of {repo} as a pull request now?"
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ fork {fork} ನಲ್ಲಿವೆ. ಅವನ್ನು ಈಗಲೇ pull request ಆಗಿ {repo} ನ ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಬೇಕೇ?"
+
+msgid "Your changes go to a branch of your fork {fork}, and a pull request asks the owner of {repo} to take them into the {base} branch."
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ fork {fork} ನ ಒಂದು branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು {base} branch ಗೆ ಸೇರಿಸಲು {repo} ಮಾಲೀಕರನ್ನು ಕೇಳುತ್ತದೆ."
+
+msgid "Your changes go to a new branch of {repo}, and a pull request asks to take them into its {base} branch."
+msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು {repo} ನ ಹೊಸ branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು ಅದರ {base} branch ಗೆ ಸೇರಿಸಲು ಕೇಳುತ್ತದೆ."
+
+msgid "Your fork is already up to date with the original."
+msgstr "ನಿಮ್ಮ fork ಈಗಾಗಲೇ ಮೂಲದೊಂದಿಗೆ ಸಮವಾಗಿದೆ."
+
+msgid "Your fork is on this computer. Change files there, then use Send changes to the owner."
+msgstr "ನಿಮ್ಮ fork ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿದೆ. ಅಲ್ಲಿ ಕಡತಗಳನ್ನು ಬದಲಾಯಿಸಿ, ನಂತರ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ ಬಳಸಿ."
+
+msgid "Your fork now has the original repository's new commits."
+msgstr "ನಿಮ್ಮ fork ಗೆ ಈಗ ಮೂಲ repository ಯ ಹೊಸ commit ಗಳು ಬಂದಿವೆ."
+
+msgid "Your membership in {org} on its public page"
+msgstr "{org} ಸಾರ್ವಜನಿಕ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಸದಸ್ಯತ್ವ"
+
 msgid "Your name for commits"
 msgstr "Commit ಗಳಿಗಾಗಿ ನಿಮ್ಮ ಹೆಸರು"
+
+msgid "Your new commits were added to the open pull request #{n} in {repo}."
+msgstr "ನಿಮ್ಮ ಹೊಸ commit ಗಳನ್ನು {repo} ನಲ್ಲಿ ತೆರೆದಿರುವ pull request #{n} ಗೆ ಸೇರಿಸಲಾಗಿದೆ."
 
 msgid "Your open issues"
 msgstr "ನಿಮ್ಮ ತೆರೆದ issue ಗಳು"
 
 msgid "Your open pull requests"
 msgstr "ನಿಮ್ಮ ತೆರೆದ pull request ಗಳು"
+
+msgid "Your primary email address was already private."
+msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಖಾಸಗಿಯಾಗಿತ್ತು."
+
+msgid "Your primary email address was already public."
+msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಸಾರ್ವಜನಿಕವಾಗಿತ್ತು."
 
 msgid "[Only the start is shown. Press Enter to read all of it.]"
 msgstr "[ಆರಂಭದ ಭಾಗ ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ. ಪೂರ್ತಿ ಓದಲು Enter ಒತ್ತಿ.]"
@@ -2933,6 +4316,9 @@ msgstr "ಸೇರಿಸಲಾಗಿದೆ"
 msgid "all branches"
 msgstr "ಎಲ್ಲಾ branch ಗಳು"
 
+msgid "all its commits are in {main}"
+msgstr "ಇದರ ಎಲ್ಲಾ commit ಗಳು {main} ನಲ್ಲಿವೆ"
+
 msgid "any result"
 msgstr "ಯಾವುದೇ ಫಲಿತಾಂಶ"
 
@@ -2945,8 +4331,14 @@ msgstr "ಆರ್ಕೈವ್ ಆಗಿದೆ"
 msgid "assigned to {a}"
 msgstr "{a} ಅವರಿಗೆ ವಹಿಸಲಾಗಿದೆ"
 
+msgid "being built"
+msgstr "build ಆಗುತ್ತಿದೆ"
+
 msgid "beta"
 msgstr "beta"
+
+msgid "billing manager"
+msgstr "ಬಿಲ್ಲಿಂಗ್ ನಿರ್ವಾಹಕ"
 
 msgid "blank"
 msgstr "ಖಾಲಿ"
@@ -3014,14 +4406,26 @@ msgstr "{old} ನಿಂದ"
 msgid "has changes"
 msgstr "ಬದಲಾವಣೆಗಳಿವೆ"
 
+msgid "has commits made after pull request #{n} was merged"
+msgstr "pull request #{n} merge ಆದ ನಂತರದ commit ಗಳು ಇದರಲ್ಲಿವೆ"
+
 msgid "in use"
 msgstr "ಬಳಕೆಯಲ್ಲಿದೆ"
+
+msgid "in use in another folder (worktree)"
+msgstr "ಬೇರೆ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ (worktree) ಬಳಕೆಯಲ್ಲಿದೆ"
 
 msgid "into"
 msgstr "ಇದಕ್ಕೆ"
 
+msgid "invitation waiting for you"
+msgstr "ನಿಮಗಾಗಿ ಆಹ್ವಾನ ಕಾಯುತ್ತಿದೆ"
+
 msgid "issue"
 msgstr "issue"
+
+msgid "it got new commits meanwhile"
+msgstr "ಅಷ್ಟರಲ್ಲಿ ಇದಕ್ಕೆ ಹೊಸ commit ಗಳು ಬಂದಿವೆ"
 
 msgid "label {l}"
 msgstr "label {l}"
@@ -3029,8 +4433,17 @@ msgstr "label {l}"
 msgid "loading..."
 msgstr "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
 
+msgid "maintainer"
+msgstr "maintainer (ನಿರ್ವಾಹಕ)"
+
+msgid "member"
+msgstr "ಸದಸ್ಯ"
+
 msgid "merged"
 msgstr "merge ಆಗಿದೆ"
+
+msgid "merged by pull request #{n}"
+msgstr "pull request #{n} ಮೂಲಕ merge ಆಗಿದೆ"
 
 msgid "modified"
 msgstr "ಬದಲಾಗಿದೆ"
@@ -3044,14 +4457,35 @@ msgstr "ಹೊಸ ಕಡತ"
 msgid "no"
 msgstr "ಇಲ್ಲ"
 
+msgid "no branch"
+msgstr "branch ಇಲ್ಲ"
+
+msgid "no commits of its own yet, perhaps a new branch"
+msgstr "ತನ್ನದೇ commit ಗಳು ಇನ್ನೂ ಇಲ್ಲ, ಹೊಸ branch ಇರಬಹುದು"
+
+msgid "no release with an add-on file was found"
+msgstr "ಆಡ್‌ಆನ್ ಕಡತವಿರುವ release ಸಿಗಲಿಲ್ಲ"
+
 msgid "none"
 msgstr "ಯಾವುದೂ ಇಲ್ಲ"
+
+msgid "not merged into {main}"
+msgstr "{main} ಗೆ merge ಆಗಿಲ್ಲ"
 
 msgid "off"
 msgstr "ಆಫ್"
 
 msgid "on"
 msgstr "ಆನ್"
+
+msgid "on GitHub"
+msgstr "GitHub ನಲ್ಲಿ"
+
+msgid "on GitHub and on this computer"
+msgstr "GitHub ನಲ್ಲಿ ಮತ್ತು ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ"
+
+msgid "on this computer"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ"
 
 msgid "open"
 msgstr "ತೆರೆದಿದೆ"
@@ -3061,6 +4495,9 @@ msgstr "ತೆರೆದ ಮತ್ತು ಮುಚ್ಚಿದ"
 
 msgid "organization"
 msgstr "ಸಂಸ್ಥೆ"
+
+msgid "owner"
+msgstr "ಮಾಲೀಕ"
 
 msgid "owner/repository or a GitHub link"
 msgstr "owner/repository ಅಥವಾ GitHub ಲಿಂಕ್"
@@ -3080,11 +4517,23 @@ msgstr "ಮುಖ್ಯ"
 msgid "private"
 msgstr "ಖಾಸಗಿ"
 
+msgid "protected on GitHub"
+msgstr "GitHub ನಲ್ಲಿ ರಕ್ಷಿಸಲಾಗಿದೆ (protected)"
+
 msgid "public"
 msgstr "ಸಾರ್ವಜನಿಕ"
 
+msgid "published"
+msgstr "ಪ್ರಕಟವಾಗಿದೆ"
+
 msgid "pull request"
 msgstr "pull request"
+
+msgid "pull request #{n} is still open"
+msgstr "pull request #{n} ಇನ್ನೂ ತೆರೆದಿದೆ"
+
+msgid "pull request #{n} was merged into another branch, not into {main}"
+msgstr "pull request #{n} {main} ಗೆ ಅಲ್ಲ, ಬೇರೆ branch ಗೆ merge ಆಗಿದೆ"
 
 msgid "read"
 msgstr "ಓದಲಾಗಿದೆ"
@@ -3095,6 +4544,9 @@ msgstr "ಮರುಹೆಸರಿಸಲಾಗಿದೆ"
 msgid "running"
 msgstr "ನಡೆಯುತ್ತಿದೆ"
 
+msgid "secret"
+msgstr "ರಹಸ್ಯ"
+
 msgid "skipped"
 msgstr "ಬಿಡಲಾಗಿದೆ"
 
@@ -3103,6 +4555,30 @@ msgstr "stable"
 
 msgid "stars"
 msgstr "star ಗಳು"
+
+msgid "the build failed"
+msgstr "build ವಿಫಲವಾಯಿತು"
+
+msgid "the copy of a commit"
+msgstr "commit ನಕಲು"
+
+msgid "the merge"
+msgstr "merge"
+
+msgid "the newest release is in the store"
+msgstr "ಹೊಸ release ಸ್ಟೋರ್‌ನಲ್ಲಿದೆ"
+
+msgid "the rebase"
+msgstr "rebase"
+
+msgid "the release {tag} can be sent, press Enter"
+msgstr "release {tag} ಕಳುಹಿಸಬಹುದು, Enter ಒತ್ತಿ"
+
+msgid "the release {tag} is already sent, submission #{n} is open"
+msgstr "release {tag} ಈಗಾಗಲೇ ಕಳುಹಿಸಲಾಗಿದೆ, ಸಲ್ಲಿಕೆ #{n} ತೆರೆದಿದೆ"
+
+msgid "the revert"
+msgstr "revert"
 
 msgid "timed out"
 msgstr "ಸಮಯ ಮೀರಿದೆ"
@@ -3119,11 +4595,20 @@ msgstr "ದೃಢೀಕರಿಸಲಾಗಿದೆ"
 msgid "waiting"
 msgstr "ಕಾಯುತ್ತಿದೆ"
 
+msgid "waiting to be built"
+msgstr "build ಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
+
 msgid "words {w}"
 msgstr "ಪದಗಳು {w}"
 
 msgid "yes"
 msgstr "ಹೌದು"
+
+msgid "you are on this branch now; switch to another one first"
+msgstr "ನೀವು ಈಗ ಈ branch ನಲ್ಲಿದ್ದೀರಿ; ಮೊದಲು ಬೇರೆ branch ಗೆ ಬದಲಾಯಿಸಿ"
+
+msgid "{b} is the main branch, so it cannot be deleted."
+msgstr "{b} ಮುಖ್ಯ branch, ಆದ್ದರಿಂದ ಅದನ್ನು ಅಳಿಸಲಾಗದು."
 
 msgid "{count} commit(s) shown"
 msgstr "{count} commit(ಗಳು) ತೋರಿಸಲಾಗಿದೆ"
@@ -3136,6 +4621,9 @@ msgstr "{count} ಅಂಶ(ಗಳು)"
 
 msgid "{count} item(s) copied."
 msgstr "{count} ಅಂಶ(ಗಳು) ನಕಲಿಸಲಾಗಿದೆ."
+
+msgid "{count} members, {owners} owners"
+msgstr "{count} ಸದಸ್ಯರು, {owners} ಮಾಲೀಕರು"
 
 msgid "{count} more loaded."
 msgstr "ಇನ್ನೂ {count} ಲೋಡ್ ಆಗಿವೆ."
@@ -3155,6 +4643,9 @@ msgstr "{count} ತೋರಿಸಲಾಗಿದೆ."
 msgid "{c} commit(s), {f} changed file(s), {a} added and {d} removed lines"
 msgstr "{c} commit(ಗಳು), {f} ಬದಲಾದ ಕಡತ(ಗಳು), {a} ಸೇರಿಸಿದ ಮತ್ತು {d} ತೆಗೆದ ಸಾಲುಗಳು"
 
+msgid "{key}: {command} ({menu})"
+msgstr "{key}: {command} ({menu})"
+
 msgid "{kind} #{n}: {title}"
 msgstr "{kind} #{n}: {title}"
 
@@ -3163,6 +4654,9 @@ msgstr "{limit} ರಲ್ಲಿ {left} ಕೋರಿಕೆಗಳು ಉಳಿದ�
 
 msgid "{message} Choose the merge method."
 msgstr "{message} Merge ವಿಧಾನ ಆಯ್ಕೆಮಾಡಿ."
+
+msgid "{name} (it was at commit {id})"
+msgstr "{name} (commit {id} ನಲ್ಲಿತ್ತು)"
 
 msgid "{name} (opens in the browser)"
 msgstr "{name} (ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)"
@@ -3173,8 +4667,17 @@ msgstr "{name} ({status}, {add} ಸೇರಿಸಿದ, {rem} ತೆಗೆದ ಸ
 msgid "{name} already exists there. Replace it?"
 msgstr "{name} ಈಗಾಗಲೇ ಅಲ್ಲಿದೆ. ಬದಲಿಸಬೇಕೇ?"
 
+msgid "{name} has no release with an .nvda-addon file in a repository on GitHub that you can see."
+msgstr "{name} ಗೆ, ನಿಮಗೆ ಕಾಣುವ GitHub repository ಯಲ್ಲಿ .nvda-addon ಕಡತವಿರುವ release ಇಲ್ಲ."
+
+msgid "{name} is already a bookmark."
+msgstr "{name} ಈಗಾಗಲೇ ಬುಕ್‌ಮಾರ್ಕ್ ಆಗಿದೆ."
+
 msgid "{name}, {size}, downloaded {count} time(s), {url}"
 msgstr "{name}, {size}, {count} ಬಾರಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ, {url}"
+
+msgid "{name}: version {v} in the store"
+msgstr "{name}: ಸ್ಟೋರ್‌ನಲ್ಲಿ ಆವೃತ್ತಿ {v}"
 
 msgid "{name}: {result} (run {n}, {branch}, {event}, {when})"
 msgstr "{name}: {result} (run {n}, {branch}, {event}, {when})"
@@ -3185,11 +4688,32 @@ msgstr "{name}: {result}, {n} job(ಗಳು)"
 msgid "{n} added, {total} chosen."
 msgstr "{n} ಸೇರಿಸಲಾಗಿದೆ, ಒಟ್ಟು {total} ಆಯ್ಕೆಯಾಗಿವೆ."
 
+msgid "{n} answer(s)"
+msgstr "{n} ಉತ್ತರ(ಗಳು)"
+
+msgid "{n} branch(es) deleted."
+msgstr "{n} branch(ಗಳು) ಅಳಿಸಲಾಗಿದೆ."
+
+msgid "{n} change set(s) left aside"
+msgstr "{n} ಬದಲಾವಣೆ ಗುಂಪು(ಗಳು) ಬದಿಗಿಡಲಾಗಿದೆ"
+
+msgid "{n} changed file(s)"
+msgstr "{n} ಬದಲಾದ ಫೈಲ್‌(ಗಳು)"
+
 msgid "{n} comment(s)"
 msgstr "{n} ಕಾಮೆಂಟ್(ಗಳು)"
 
+msgid "{n} commit(s) also brought to this computer."
+msgstr "{n} commit ಗಳನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ಗೂ ತರಲಾಗಿದೆ."
+
+msgid "{n} conflict(s) left."
+msgstr "{n} conflict(ಗಳು) ಉಳಿದಿವೆ."
+
 msgid "{n} file(s) attached."
 msgstr "{n} ಕಡತ(ಗಳು) ಲಗತ್ತಿಸಲಾಗಿದೆ."
+
+msgid "{n} file(s) committed. To put it on GitHub, use Send changes to GitHub (Ctrl+Shift+U)."
+msgstr "{n} ಫೈಲ್‌(ಗಳು) commit ಆಗಿವೆ. GitHub ಗೆ ಹಾಕಲು ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ (Ctrl+Shift+U) ಬಳಸಿ."
 
 msgid "{n} file(s) uploaded in one commit."
 msgstr "{n} ಕಡತ(ಗಳು) ಒಂದೇ commit ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಆಗಿವೆ."
@@ -3197,8 +4721,17 @@ msgstr "{n} ಕಡತ(ಗಳು) ಒಂದೇ commit ನಲ್ಲಿ ಅಪ್�
 msgid "{n} new GitHub notification(s)."
 msgstr "{n} ಹೊಸ GitHub ಅಧಿಸೂಚನೆ(ಗಳು)."
 
+msgid "{n} of {total} branches checked"
+msgstr "{total} ರಲ್ಲಿ {n} branch ಗಳನ್ನು ನೋಡಲಾಗಿದೆ"
+
 msgid "{n} unread GitHub notification(s)."
 msgstr "{n} ಓದದ GitHub ಅಧಿಸೂಚನೆ(ಗಳು)."
+
+msgid "{owner} is not your own account. An organization must allow GitHub Explorer before it may send to its repositories. Open the page where you allow it now? There, press Grant (owners) or Request next to {owner}, then send again."
+msgstr "{owner} ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲ. ಸಂಸ್ಥೆಯ ರೆಪೊಸಿಟರಿಗಳಿಗೆ ಕಳುಹಿಸುವ ಮೊದಲು ಆ ಸಂಸ್ಥೆ GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಡಬೇಕು. ಅನುಮತಿ ಕೊಡುವ ಪುಟವನ್ನು ಈಗ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ {owner} ಪಕ್ಕದಲ್ಲಿ Grant (ಮಾಲೀಕರು) ಅಥವಾ Request ಒತ್ತಿ, ನಂತರ ಮತ್ತೆ ಕಳುಹಿಸಿ."
+
+msgid "{p} added to .gitignore."
+msgstr "{p} ಅನ್ನು .gitignore ಗೆ ಸೇರಿಸಲಾಗಿದೆ."
 
 msgid "{repo} from {user}"
 msgstr "{user} ಅವರಿಂದ {repo}"
@@ -3206,8 +4739,23 @@ msgstr "{user} ಅವರಿಂದ {repo}"
 msgid "{shown} of {total} results"
 msgstr "{total} ರಲ್ಲಿ {shown} ಫಲಿತಾಂಶಗಳು"
 
+msgid "{team} now has {permission} access."
+msgstr "{team} ತಂಡಕ್ಕೆ ಈಗ {permission} ಪ್ರವೇಶವಿದೆ."
+
 msgid "{text} not found."
 msgstr "{text} ಸಿಗಲಿಲ್ಲ."
+
+msgid "{title} (main window)"
+msgstr "{title} (ಮುಖ್ಯ ವಿಂಡೋ)"
+
+msgid "{title} (this window)"
+msgstr "{title} (ಈ ವಿಂಡೋ)"
+
+msgid "{title} closed."
+msgstr "{title} ಮುಚ್ಚಲಾಯಿತು."
+
+msgid "{title} stays open."
+msgstr "{title} ತೆರೆದೇ ಇರುತ್ತದೆ."
 
 msgid "{user} on {path} line {line}"
 msgstr "{path} ನಲ್ಲಿ ಸಾಲು {line}, {user} ಅವರಿಂದ"
@@ -3224,386 +4772,11 @@ msgstr "{user}, {when}: {start}"
 msgid "{user}: {state}, {when}"
 msgstr "{user}: {state}, {when}"
 
+msgid "{what} is waiting: fix the conflicts, then Repository, Finish the merge"
+msgstr "{what} ಕಾಯುತ್ತಿದೆ: conflict ಗಳನ್ನು ಸರಿಪಡಿಸಿ, ನಂತರ Repository, Merge ಮುಗಿಸಿ"
+
 msgid "{what} {percent} percent"
 msgstr "{what} {percent} ಶೇಕಡ"
-
-msgid "&Collaborator"
-msgstr "ಸಹಯೋಗಿ (&C)"
-
-msgid "&Display name"
-msgstr "ತೋರುವ ಹೆಸರು (&D)"
-
-msgid "&Invite"
-msgstr "ಆಹ್ವಾನಿಸಿ (&I)"
-
-msgid "&Member"
-msgstr "ಸದಸ್ಯ (&M)"
-
-msgid "&Members can create repositories"
-msgstr "ಸದಸ್ಯರು ರೆಪೊಸಿಟರಿಗಳನ್ನು ರಚಿಸಬಹುದು (&M)"
-
-msgid "&Organization"
-msgstr "ಸಂಸ್ಥೆ (&O)"
-
-msgid "&Role"
-msgstr "ಪಾತ್ರ (&R)"
-
-msgid "&Role in the team"
-msgstr "ತಂಡದಲ್ಲಿ ಪಾತ್ರ (&R)"
-
-msgid "&Secret (only its members and owners see it)"
-msgstr "ರಹಸ್ಯ, ಅದರ ಸದಸ್ಯರು ಮತ್ತು ಮಾಲೀಕರು ಮಾತ್ರ ನೋಡುತ್ತಾರೆ (&S)"
-
-msgid "&Team"
-msgstr "ತಂಡ (&T)"
-
-msgid "Access given."
-msgstr "ಪ್ರವೇಶ ನೀಡಲಾಗಿದೆ."
-
-msgid "Access removed."
-msgstr "ಪ್ರವೇಶ ತೆಗೆಯಲಾಗಿದೆ."
-
-msgid "Add a member to {team}"
-msgstr "{team} ತಂಡಕ್ಕೆ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ"
-
-msgid "Add a member..."
-msgstr "ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ..."
-
-msgid "Add to &teams (optional)"
-msgstr "ತಂಡಗಳಿಗೆ ಸೇರಿಸಿ, ಬೇಕಿದ್ದರೆ (&T)"
-
-msgid "Add to a team..."
-msgstr "ತಂಡಕ್ಕೆ ಸೇರಿಸಿ..."
-
-msgid "Add {who} to which team?"
-msgstr "{who} ಅವರನ್ನು ಯಾವ ತಂಡಕ್ಕೆ ಸೇರಿಸಬೇಕು?"
-
-msgid "Admin"
-msgstr "Admin (ಪೂರ್ಣ ನಿರ್ವಹಣೆ)"
-
-msgid "Billing and plans"
-msgstr "ಬಿಲ್ಲಿಂಗ್ ಮತ್ತು ಪ್ಲಾನ್‌ಗಳು"
-
-msgid "Cancel the invitation of {who}?"
-msgstr "{who} ಅವರ ಆಹ್ವಾನವನ್ನು ರದ್ದುಮಾಡಬೇಕೆ?"
-
-msgid "Cancel the invitation..."
-msgstr "ಆಹ್ವಾನವನ್ನು ರದ್ದುಮಾಡಿ..."
-
-msgid "Change the permission..."
-msgstr "ಅನುಮತಿಯನ್ನು ಬದಲಾಯಿಸಿ..."
-
-msgid "Change the role (maintainer or member)..."
-msgstr "ಪಾತ್ರ ಬದಲಾಯಿಸಿ (maintainer ಅಥವಾ ಸದಸ್ಯ)..."
-
-msgid "Change the role (owner or member)..."
-msgstr "ಪಾತ್ರ ಬದಲಾಯಿಸಿ (ಮಾಲೀಕ ಅಥವಾ ಸದಸ್ಯ)..."
-
-msgid "Choose the permission"
-msgstr "ಅನುಮತಿಯನ್ನು ಆರಿಸಿ"
-
-msgid "Copy the link of the organization"
-msgstr "ಸಂಸ್ಥೆಯ ಲಿಂಕ್ ನಕಲಿಸಿ"
-
-msgid "Create an organization (opens GitHub)"
-msgstr "ಹೊಸ ಸಂಸ್ಥೆ ರಚಿಸಿ (GitHub ತೆರೆಯುತ್ತದೆ)"
-
-msgid "D&escription"
-msgstr "ವಿವರಣೆ (&E)"
-
-msgid "Default &permission of members on repositories"
-msgstr "ರೆಪೊಸಿಟರಿಗಳಲ್ಲಿ ಸದಸ್ಯರ ಮೂಲ ಅನುಮತಿ (&P)"
-
-msgid "Delete the team {name}? Its members stay in the organization."
-msgstr "{name} ತಂಡವನ್ನು ಅಳಿಸಬೇಕೆ? ಅದರ ಸದಸ್ಯರು ಸಂಸ್ಥೆಯಲ್ಲೇ ಉಳಿಯುತ್ತಾರೆ."
-
-msgid "Delete the team..."
-msgstr "ತಂಡವನ್ನು ಅಳಿಸಿ..."
-
-msgid "Edit team {name}"
-msgstr "{name} ತಂಡವನ್ನು ಬದಲಾಯಿಸಿ"
-
-msgid "Edit the organization settings..."
-msgstr "ಸಂಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ..."
-
-msgid "Edit the team..."
-msgstr "ತಂಡವನ್ನು ಬದಲಾಯಿಸಿ..."
-
-msgid "GitHub &user name"
-msgstr "GitHub ಬಳಕೆದಾರ ಹೆಸರು (&U)"
-
-msgid "GitHub &user name or email address"
-msgstr "GitHub ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ವಿಳಾಸ (&U)"
-
-msgid "Give a team access..."
-msgstr "ತಂಡಕ್ಕೆ ಪ್ರವೇಶ ನೀಡಿ..."
-
-msgid "Give access to a repository..."
-msgstr "ರೆಪೊಸಿಟರಿಗೆ ಪ್ರವೇಶ ನೀಡಿ..."
-
-msgid "Hide it"
-msgstr "ಮರೆಮಾಡಿ"
-
-msgid "Invitation cancelled."
-msgstr "ಆಹ್ವಾನ ರದ್ದಾಗಿದೆ."
-
-msgid "Invitation sent to {who}."
-msgstr "{who} ಅವರಿಗೆ ಆಹ್ವಾನ ಕಳುಹಿಸಲಾಗಿದೆ."
-
-msgid "Invite someone..."
-msgstr "ಯಾರನ್ನಾದರೂ ಆಹ್ವಾನಿಸಿ..."
-
-msgid "Invite to become a member..."
-msgstr "ಸದಸ್ಯರಾಗಲು ಆಹ್ವಾನಿಸಿ..."
-
-msgid "Invite to {org}"
-msgstr "{org} ಸಂಸ್ಥೆಗೆ ಆಹ್ವಾನಿಸಿ"
-
-msgid "Invited by {who} on {date}"
-msgstr "{date} ರಂದು {who} ಆಹ್ವಾನಿಸಿದ್ದಾರೆ"
-
-msgid "Leave an organization (opens GitHub)"
-msgstr "ಸಂಸ್ಥೆಯಿಂದ ಹೊರಬನ್ನಿ (GitHub ತೆರೆಯುತ್ತದೆ)"
-
-msgid "Leave or manage your organizations"
-msgstr "ನಿಮ್ಮ ಸಂಸ್ಥೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಅಥವಾ ಹೊರಬನ್ನಿ"
-
-msgid "Maintain"
-msgstr "Maintain (ನಿರ್ವಹಣೆ)"
-
-msgid "Maintainer"
-msgstr "Maintainer (ನಿರ್ವಾಹಕ)"
-
-msgid "Member"
-msgstr "ಸದಸ್ಯ"
-
-msgid "Member privileges"
-msgstr "ಸದಸ್ಯರ ಹಕ್ಕುಗಳು"
-
-msgid "Members"
-msgstr "ಸದಸ್ಯರು"
-
-msgid "Members on GitHub.com"
-msgstr "GitHub.com ನಲ್ಲಿ ಸದಸ್ಯರು"
-
-msgid "Membership hidden."
-msgstr "ಸದಸ್ಯತ್ವ ಮರೆಮಾಡಲಾಗಿದೆ."
-
-msgid "Membership shown publicly."
-msgstr "ಸದಸ್ಯತ್ವ ಸಾರ್ವಜನಿಕವಾಗಿ ತೋರಿಸಲಾಗಿದೆ."
-
-msgid "My organizations"
-msgstr "ನನ್ನ ಸಂಸ್ಥೆಗಳು"
-
-msgid "New repository in this organization..."
-msgstr "ಈ ಸಂಸ್ಥೆಯಲ್ಲಿ ಹೊಸ ರೆಪೊಸಿಟರಿ..."
-
-msgid "New team"
-msgstr "ಹೊಸ ತಂಡ"
-
-msgid "New team..."
-msgstr "ಹೊಸ ತಂಡ..."
-
-msgid "No members can be seen."
-msgstr "ಯಾವ ಸದಸ್ಯರೂ ಕಾಣುತ್ತಿಲ್ಲ."
-
-msgid "No members in this team."
-msgstr "ಈ ತಂಡದಲ್ಲಿ ಸದಸ್ಯರಿಲ್ಲ."
-
-msgid "No outside collaborators."
-msgstr "ಹೊರಗಿನ ಸಹಯೋಗಿಗಳಿಲ್ಲ."
-
-msgid "No pending invitations."
-msgstr "ಬಾಕಿ ಆಹ್ವಾನಗಳಿಲ್ಲ."
-
-msgid "No teams. Use New team in the Organization menu."
-msgstr "ತಂಡಗಳಿಲ್ಲ. ಸಂಸ್ಥೆ ಮೆನುವಿನಲ್ಲಿ ಹೊಸ ತಂಡ ಬಳಸಿ."
-
-msgid "None"
-msgstr "ಯಾವುದೂ ಇಲ್ಲ"
-
-msgid "Or&ganization"
-msgstr "ಸಂಸ್ಥೆ (&G)"
-
-msgid "Organization settings saved."
-msgstr "ಸಂಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ."
-
-msgid "Organization {org}"
-msgstr "ಸಂಸ್ಥೆ {org}"
-
-msgid "Outside collaborators"
-msgstr "ಹೊರಗಿನ ಸಹಯೋಗಿಗಳು"
-
-msgid "Owner"
-msgstr "ಮಾಲೀಕ"
-
-msgid "Owner (full control of the organization)"
-msgstr "ಮಾಲೀಕ (ಸಂಸ್ಥೆಯ ಪೂರ್ಣ ನಿಯಂತ್ರಣ)"
-
-msgid "Pending invitations"
-msgstr "ಬಾಕಿ ಆಹ್ವಾನಗಳು"
-
-msgid "Permission changed."
-msgstr "ಅನುಮತಿ ಬದಲಾಗಿದೆ."
-
-msgid "Public &email"
-msgstr "ಸಾರ್ವಜನಿಕ ಇಮೇಲ್ (&E)"
-
-msgid "Read"
-msgstr "ಓದಲು ಮಾತ್ರ"
-
-msgid "Read (pull)"
-msgstr "ಓದಲು ಮಾತ್ರ (pull)"
-
-msgid "Remove from all repositories of the organization..."
-msgstr "ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ರೆಪೊಸಿಟರಿಗಳಿಂದ ತೆಗೆಯಿರಿ..."
-
-msgid "Remove from the organization..."
-msgstr "ಸಂಸ್ಥೆಯಿಂದ ತೆಗೆಯಿರಿ..."
-
-msgid "Remove from the team..."
-msgstr "ತಂಡದಿಂದ ತೆಗೆಯಿರಿ..."
-
-msgid "Remove the team's access to {repo}?"
-msgstr "{repo} ಗೆ ತಂಡದ ಪ್ರವೇಶವನ್ನು ತೆಗೆಯಬೇಕೆ?"
-
-msgid "Remove the team's access..."
-msgstr "ತಂಡದ ಪ್ರವೇಶವನ್ನು ತೆಗೆಯಿರಿ..."
-
-msgid "Remove {who} from all repositories of {org}?"
-msgstr "{org} ಸಂಸ್ಥೆಯ ಎಲ್ಲಾ ರೆಪೊಸಿಟರಿಗಳಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ?"
-
-msgid "Remove {who} from the team {team}? They stay in the organization."
-msgstr "{team} ತಂಡದಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ? ಅವರು ಸಂಸ್ಥೆಯಲ್ಲೇ ಉಳಿಯುತ್ತಾರೆ."
-
-msgid "Remove {who} from {org}? They lose access to its repositories and teams."
-msgstr "{org} ಸಂಸ್ಥೆಯಿಂದ {who} ಅವರನ್ನು ತೆಗೆಯಬೇಕೆ? ಅವರು ಅದರ ರೆಪೊಸಿಟರಿಗಳು ಮತ್ತು ತಂಡಗಳ ಪ್ರವೇಶ ಕಳೆದುಕೊಳ್ಳುತ್ತಾರೆ."
-
-msgid "Role changed."
-msgstr "ಪಾತ್ರ ಬದಲಾಗಿದೆ."
-
-msgid "Role in the team"
-msgstr "ತಂಡದಲ್ಲಿ ಪಾತ್ರ"
-
-msgid "Role of {who} in the team"
-msgstr "ತಂಡದಲ್ಲಿ {who} ಅವರ ಪಾತ್ರ"
-
-msgid "Role of {who} in {org}"
-msgstr "{org} ಸಂಸ್ಥೆಯಲ್ಲಿ {who} ಅವರ ಪಾತ್ರ"
-
-msgid "Role: member"
-msgstr "ಪಾತ್ರ: ಸದಸ್ಯ"
-
-msgid "Role: owner"
-msgstr "ಪಾತ್ರ: ಮಾಲೀಕ"
-
-msgid "Secret team"
-msgstr "ರಹಸ್ಯ ತಂಡ"
-
-msgid "Security"
-msgstr "ಭದ್ರತೆ"
-
-msgid "Settings of {org}"
-msgstr "{org} ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
-
-msgid "Settings on GitHub.com"
-msgstr "GitHub.com ನಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
-
-msgid "Show it publicly"
-msgstr "ಸಾರ್ವಜನಿಕವಾಗಿ ತೋರಿಸಿ"
-
-msgid "Show or hide my membership on the public page..."
-msgstr "ಸಾರ್ವಜನಿಕ ಪುಟದಲ್ಲಿ ನನ್ನ ಸದಸ್ಯತ್ವವನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ..."
-
-msgid "Team deleted."
-msgstr "ತಂಡ ಅಳಿಸಲಾಗಿದೆ."
-
-msgid "Team members"
-msgstr "ತಂಡದ ಸದಸ್ಯರು"
-
-msgid "Team repositories"
-msgstr "ತಂಡದ ರೆಪೊಸಿಟರಿಗಳು"
-
-msgid "Team saved."
-msgstr "ತಂಡ ಉಳಿಸಲಾಗಿದೆ."
-
-msgid "Team {name} created."
-msgstr "{name} ತಂಡ ರಚಿಸಲಾಗಿದೆ."
-
-msgid "Team {name} of {org}"
-msgstr "{org} ಸಂಸ್ಥೆಯ {name} ತಂಡ"
-
-msgid "Teams"
-msgstr "ತಂಡಗಳು"
-
-msgid "This organization has no teams yet."
-msgstr "ಈ ಸಂಸ್ಥೆಯಲ್ಲಿ ಇನ್ನೂ ತಂಡಗಳಿಲ್ಲ."
-
-msgid "This team has no repositories."
-msgstr "ಈ ತಂಡಕ್ಕೆ ರೆಪೊಸಿಟರಿಗಳಿಲ್ಲ."
-
-msgid "Triage"
-msgstr "Triage (ಇಶ್ಯು ವಿಂಗಡಣೆ)"
-
-msgid "Type a user name first."
-msgstr "ಮೊದಲು ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ."
-
-msgid "Type a user name or email first."
-msgstr "ಮೊದಲು ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ಟೈಪ್ ಮಾಡಿ."
-
-msgid "Visible to all members"
-msgstr "ಎಲ್ಲಾ ಸದಸ್ಯರಿಗೆ ಕಾಣುತ್ತದೆ"
-
-msgid "Web pages"
-msgstr "ವೆಬ್ ಪುಟಗಳು"
-
-msgid "Which repository?"
-msgstr "ಯಾವ ರೆಪೊಸಿಟರಿ?"
-
-msgid "Which team gets access to {repo}?"
-msgstr "{repo} ಗೆ ಯಾವ ತಂಡಕ್ಕೆ ಪ್ರವೇಶ ನೀಡಬೇಕು?"
-
-msgid "Write"
-msgstr "ಬರೆಯಲು"
-
-msgid "Write (push)"
-msgstr "ಬರೆಯಲು (push)"
-
-msgid "You are not in any organization. Account menu, Create an organization."
-msgstr "ನೀವು ಯಾವ ಸಂಸ್ಥೆಯಲ್ಲೂ ಇಲ್ಲ. ಖಾತೆ ಮೆನು, ಹೊಸ ಸಂಸ್ಥೆ ರಚಿಸಿ."
-
-msgid "You have not accepted the invitation to {org} yet. Accept it now?"
-msgstr "{org} ಸಂಸ್ಥೆಯ ಆಹ್ವಾನವನ್ನು ನೀವು ಇನ್ನೂ ಒಪ್ಪಿಲ್ಲ. ಈಗ ಒಪ್ಪಬೇಕೆ?"
-
-msgid "You joined {org}."
-msgstr "ನೀವು {org} ಸಂಸ್ಥೆಗೆ ಸೇರಿದ್ದೀರಿ."
-
-msgid "Your membership in {org} on its public page"
-msgstr "{org} ಸಾರ್ವಜನಿಕ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಸದಸ್ಯತ್ವ"
-
-msgid "billing manager"
-msgstr "ಬಿಲ್ಲಿಂಗ್ ನಿರ್ವಾಹಕ"
-
-msgid "invitation waiting for you"
-msgstr "ನಿಮಗಾಗಿ ಆಹ್ವಾನ ಕಾಯುತ್ತಿದೆ"
-
-msgid "maintainer"
-msgstr "maintainer (ನಿರ್ವಾಹಕ)"
-
-msgid "member"
-msgstr "ಸದಸ್ಯ"
-
-msgid "owner"
-msgstr "ಮಾಲೀಕ"
-
-msgid "secret"
-msgstr "ರಹಸ್ಯ"
-
-msgid "{count} members, {owners} owners"
-msgstr "{count} ಸದಸ್ಯರು, {owners} ಮಾಲೀಕರು"
-
-msgid "{team} now has {permission} access."
-msgstr "{team} ತಂಡಕ್ಕೆ ಈಗ {permission} ಪ್ರವೇಶವಿದೆ."
 
 msgid "{who} added to {team}."
 msgstr "{who} ಅವರನ್ನು {team} ತಂಡಕ್ಕೆ ಸೇರಿಸಲಾಗಿದೆ."
@@ -3619,909 +4792,3 @@ msgstr "{who} ಈಗ ಮಾಲೀಕರು."
 
 msgid "{who} removed."
 msgstr "{who} ಅವರನ್ನು ತೆಗೆಯಲಾಗಿದೆ."
-
-msgid "&Branch name (empty: made from the title)"
-msgstr "Branch ಹೆಸರು, ಖಾಲಿ ಬಿಟ್ಟರೆ ಶೀರ್ಷಿಕೆಯಿಂದ ಮಾಡಲಾಗುತ್ತದೆ (&B)"
-
-msgid "&Branch of your fork with the changes"
-msgstr "ಬದಲಾವಣೆಗಳಿರುವ ನಿಮ್ಮ fork ನ branch (&B)"
-
-msgid "&Description for the owner (optional)"
-msgstr "ಮಾಲೀಕರಿಗೆ ವಿವರಣೆ, ಬೇಕಿದ್ದರೆ (&D)"
-
-msgid "&Description for the owner: what and why (optional)"
-msgstr "ಮಾಲೀಕರಿಗೆ ವಿವರಣೆ: ಏನು ಮತ್ತು ಏಕೆ, ಬೇಕಿದ್ದರೆ (&D)"
-
-msgid "&Send"
-msgstr "ಕಳುಹಿಸಿ (&S)"
-
-msgid "&Title: what did you change? (also the commit message)"
-msgstr "ಶೀರ್ಷಿಕೆ: ನೀವು ಏನು ಬದಲಾಯಿಸಿದಿರಿ? (ಇದೇ commit ಸಂದೇಶವೂ ಆಗುತ್ತದೆ) (&T)"
-
-msgid "Added to Local repositories in the main window."
-msgstr "ಮುಖ್ಯ ವಿಂಡೋದ ಸ್ಥಳೀಯ repository ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ."
-
-msgid "Checking where your changes can go..."
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಎಲ್ಲಿಗೆ ಹೋಗಬಹುದು ಎಂದು ಪರಿಶೀಲಿಸುತ್ತಿದೆ..."
-
-msgid "Fork and clone to this computer (to suggest changes)..."
-msgstr "Fork ಮಾಡಿ ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ clone ಮಾಡಿ (ಬದಲಾವಣೆ ಸೂಚಿಸಲು)..."
-
-msgid "Get the original repository's new changes (update my fork)"
-msgstr "ಮೂಲ repository ಯ ಹೊಸ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ (ನನ್ನ fork ಅಪ್‌ಡೇಟ್)"
-
-msgid "Make your own copy (fork) of {name} and clone it to this computer? This is the way to suggest changes to a repository that belongs to someone else."
-msgstr "{name} ನ ನಿಮ್ಮದೇ ಪ್ರತಿ (fork) ಮಾಡಿ ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ clone ಮಾಡಬೇಕೆ? ಬೇರೊಬ್ಬರ repository ಗೆ ಬದಲಾವಣೆ ಸೂಚಿಸುವ ವಿಧಾನ ಇದು."
-
-msgid "Making your fork..."
-msgstr "ನಿಮ್ಮ fork ಮಾಡುತ್ತಿದೆ..."
-
-msgid "New pull request to the original repository..."
-msgstr "ಮೂಲ repository ಗೆ ಹೊಸ pull request..."
-
-msgid "New pull request to {repo}"
-msgstr "{repo} ಗೆ ಹೊಸ pull request"
-
-msgid "Open the pull request now?"
-msgstr "Pull request ಅನ್ನು ಈಗ ತೆರೆಯಬೇಕೆ?"
-
-msgid "Pull request #{n} sent to {repo}."
-msgstr "Pull request #{n} ಅನ್ನು {repo} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
-
-msgid "Pull request #{n} sent to {repo}. The owner is told about it."
-msgstr "Pull request #{n} ಅನ್ನು {repo} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಮಾಲೀಕರಿಗೆ ಅದರ ಸೂಚನೆ ಹೋಗುತ್ತದೆ."
-
-msgid "Send as a dra&ft (not ready for review yet)"
-msgstr "Draft ಆಗಿ ಕಳುಹಿಸಿ, ಇನ್ನೂ ಪರಿಶೀಲನೆಗೆ ಸಿದ್ಧವಿಲ್ಲ (&F)"
-
-msgid "Send changes to the owner (pull request)"
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ (pull request)"
-
-msgid "Send changes to the owner (pull request)..."
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ (pull request)..."
-
-msgid "Sending your changes and making the pull request..."
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಕಳುಹಿಸಿ pull request ಮಾಡುತ್ತಿದೆ..."
-
-msgid "Tar&get branch in the original"
-msgstr "ಮೂಲದಲ್ಲಿನ ಗುರಿ branch (&G)"
-
-msgid "There is nothing to send yet. Change files in the repository folder first, then use this again."
-msgstr "ಕಳುಹಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಮೊದಲು repository ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಕಡತಗಳನ್ನು ಬದಲಾಯಿಸಿ, ನಂತರ ಇದನ್ನು ಮತ್ತೆ ಬಳಸಿ."
-
-msgid "This computer is on another branch; switch to {branch} and use Get changes from GitHub to bring them here."
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್ ಬೇರೆ branch ನಲ್ಲಿದೆ; ಅವುಗಳನ್ನು ಇಲ್ಲಿಗೆ ತರಲು {branch} ಗೆ ಬದಲಾಯಿಸಿ GitHub ನಿಂದ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ ಬಳಸಿ."
-
-msgid "This repository is not a fork, so there is no original to send to."
-msgstr "ಈ repository fork ಅಲ್ಲ, ಆದ್ದರಿಂದ ಕಳುಹಿಸಲು ಮೂಲ repository ಇಲ್ಲ."
-
-msgid "This repository is not a fork, so there is no original to update from."
-msgstr "ಈ repository fork ಅಲ್ಲ, ಆದ್ದರಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಮೂಲ repository ಇಲ್ಲ."
-
-msgid "This repository is not a fork. Use Get changes from GitHub to bring its new commits."
-msgstr "ಈ repository fork ಅಲ್ಲ. ಅದರ ಹೊಸ commit ಗಳನ್ನು ತರಲು GitHub ನಿಂದ ಬದಲಾವಣೆಗಳನ್ನು ಪಡೆಯಿರಿ ಬಳಸಿ."
-
-msgid "Type a title first."
-msgstr "ಮೊದಲು ಶೀರ್ಷಿಕೆ ಟೈಪ್ ಮಾಡಿ."
-
-msgid "Updating from the original repository..."
-msgstr "ಮೂಲ repository ಯಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡುತ್ತಿದೆ..."
-
-msgid "Where your changes go"
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತವೆ"
-
-msgid "You are now on the branch {branch}. Later changes sent with Send changes to GitHub are added to the same pull request."
-msgstr "ನೀವು ಈಗ {branch} branch ನಲ್ಲಿದ್ದೀರಿ. ನಂತರ ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಮೂಲಕ ಕಳುಹಿಸುವ ಬದಲಾವಣೆಗಳು ಇದೇ pull request ಗೆ ಸೇರುತ್ತವೆ."
-
-msgid "You may not change {name} directly; it belongs to someone else. Send your changes to its owner as a pull request instead? (Your fork is made when needed.)"
-msgstr "{name} ಬೇರೊಬ್ಬರದು, ಅದನ್ನು ನೀವು ನೇರವಾಗಿ ಬದಲಾಯಿಸಲಾಗದು. ಬದಲಿಗೆ ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಅದರ ಮಾಲೀಕರಿಗೆ pull request ಆಗಿ ಕಳುಹಿಸಬೇಕೆ? (ಬೇಕಾದರೆ ನಿಮ್ಮ fork ಮಾಡಲಾಗುತ್ತದೆ.)"
-
-msgid "You may not change {repo} directly. A copy (fork) {fork} is made in your account now, your changes go to a branch there, and a pull request asks the owner of {repo} to take them into the {base} branch."
-msgstr "{repo} ಅನ್ನು ನೀವು ನೇರವಾಗಿ ಬದಲಾಯಿಸಲಾಗದು. ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಈಗ {fork} ಎಂಬ ಪ್ರತಿ (fork) ಮಾಡಲಾಗುತ್ತದೆ, ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಅಲ್ಲಿನ ಒಂದು branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು {base} branch ಗೆ ಸೇರಿಸಲು {repo} ಮಾಲೀಕರನ್ನು ಕೇಳುತ್ತದೆ."
-
-msgid "Your changes go to a branch of your fork {fork}, and a pull request asks the owner of {repo} to take them into the {base} branch."
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ fork {fork} ನ ಒಂದು branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು {base} branch ಗೆ ಸೇರಿಸಲು {repo} ಮಾಲೀಕರನ್ನು ಕೇಳುತ್ತದೆ."
-
-msgid "Your changes go to a new branch of {repo}, and a pull request asks to take them into its {base} branch."
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು {repo} ನ ಹೊಸ branch ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಒಂದು pull request ಅವುಗಳನ್ನು ಅದರ {base} branch ಗೆ ಸೇರಿಸಲು ಕೇಳುತ್ತದೆ."
-
-msgid "Your fork is on this computer. Change files there, then use Send changes to the owner."
-msgstr "ನಿಮ್ಮ fork ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿದೆ. ಅಲ್ಲಿ ಕಡತಗಳನ್ನು ಬದಲಾಯಿಸಿ, ನಂತರ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ ಬಳಸಿ."
-
-msgid "Your new commits were added to the open pull request #{n} in {repo}."
-msgstr "ನಿಮ್ಮ ಹೊಸ commit ಗಳನ್ನು {repo} ನಲ್ಲಿ ತೆರೆದಿರುವ pull request #{n} ಗೆ ಸೇರಿಸಲಾಗಿದೆ."
-
-msgid "{n} commit(s) also brought to this computer."
-msgstr "{n} commit ಗಳನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ಗೂ ತರಲಾಗಿದೆ."
-
-msgid "Your fork is already up to date with the original."
-msgstr "ನಿಮ್ಮ fork ಈಗಾಗಲೇ ಮೂಲದೊಂದಿಗೆ ಸಮವಾಗಿದೆ."
-
-msgid "Your fork now has the original repository's new commits."
-msgstr "ನಿಮ್ಮ fork ಗೆ ಈಗ ಮೂಲ repository ಯ ಹೊಸ commit ಗಳು ಬಂದಿವೆ."
-
-msgid "Find git automatically (GitHub Explorer's own git first)"
-msgstr "git ಅನ್ನು ಸ್ವಯಂ ಹುಡುಕಿ (ಮೊದಲು GitHub Explorer ನ ಸ್ವಂತ git)"
-
-msgid "&Download and install"
-msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (&D)"
-
-msgid "&Not now"
-msgstr "ಈಗ ಬೇಡ (&N)"
-
-msgid "Don't &ask again"
-msgstr "ಮತ್ತೆ ಕೇಳಬೇಡ (&A)"
-
-msgid "Download and install Git for Windows..."
-msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ..."
-
-msgid "Downloading Git for Windows, about 70 MB. GitHub Explorer keeps working meanwhile; Windows may ask for permission when the installation starts."
-msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, ಸುಮಾರು 70 MB. ಅಷ್ಟರಲ್ಲಿ GitHub Explorer ಕೆಲಸ ಮಾಡುತ್ತಿರುತ್ತದೆ; ಇನ್‌ಸ್ಟಾಲೇಶನ್ ಶುರುವಾದಾಗ Windows ಅನುಮತಿ ಕೇಳಬಹುದು."
-
-msgid "Git for Windows downloaded"
-msgstr "Git for Windows ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
-
-msgid "Git for Windows is not installed. GitHub Explorer needs it for repositories on this computer: cloning, committing and sending changes. Everything on GitHub itself works without it.\n\nDownload and install Git for Windows now? (about 70 MB, free)"
-msgstr "Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ. ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ repository ಗಳಿಗೆ (clone, commit, ಬದಲಾವಣೆ ಕಳುಹಿಸುವುದು) GitHub Explorer ಗೆ ಅದು ಬೇಕು. GitHub ನಲ್ಲೇ ಮಾಡುವ ಎಲ್ಲಾ ಕೆಲಸಗಳು ಅದಿಲ್ಲದೆಯೂ ನಡೆಯುತ್ತವೆ.\n\nGit for Windows ಅನ್ನು ಈಗ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ? (ಸುಮಾರು 70 MB, ಉಚಿತ)"
-
-msgid "Git for Windows was installed, but GitHub Explorer cannot find it yet. Close and start GitHub Explorer again."
-msgstr "Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ, ಆದರೆ GitHub Explorer ಗೆ ಅದು ಇನ್ನೂ ಸಿಗುತ್ತಿಲ್ಲ. GitHub Explorer ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ."
-
-msgid "Git for Windows {version} is installed. Local repositories, cloning and sending changes now work."
-msgstr "Git for Windows {version} ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಸ್ಥಳೀಯ repository ಗಳು, clone ಮತ್ತು ಬದಲಾವಣೆ ಕಳುಹಿಸುವುದು ಈಗ ಕೆಲಸ ಮಾಡುತ್ತವೆ."
-
-msgid "Git is already here: {path}. Install Git for Windows anyway?"
-msgstr "Git ಈಗಾಗಲೇ ಇದೆ: {path}. ಆದರೂ Git for Windows ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ?"
-
-msgid "You can install it later: Tools menu, Download and install Git for Windows."
-msgstr "ನಂತರ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು: ಉಪಕರಣಗಳು ಮೆನು, Git for Windows ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ."
-
-msgid "&Add the current changes to this commit"
-msgstr "ಈಗಿನ ಬದಲಾವಣೆಗಳನ್ನೂ ಈ commit ಗೆ ಸೇರಿಸಿ (&A)"
-
-msgid "&Commit message"
-msgstr "Commit ಸಂದೇಶ (&C)"
-
-msgid "&Files to commit (Space to check or uncheck)"
-msgstr "Commit ಮಾಡುವ ಫೈಲ್‌ಗಳು (&F) (ಗುರುತು ಹಾಕಲು ಅಥವಾ ತೆಗೆಯಲು Space)"
-
-msgid "&Message (optional)"
-msgstr "ಸಂದೇಶ (&M) (ಐಚ್ಛಿಕ)"
-
-msgid "&Send the tag to GitHub now"
-msgstr "Tag ಅನ್ನು ಈಗಲೇ GitHub ಗೆ ಕಳುಹಿಸಿ (&S)"
-
-msgid "&Stash"
-msgstr "ಬದಿಗಿಟ್ಟದ್ದು (&S)"
-
-msgid "&Tag name, for example v1.2.0"
-msgstr "Tag ಹೆಸರು (&T), ಉದಾ. v1.2.0"
-
-msgid "A short note to find these changes again (optional)"
-msgstr "ಈ ಬದಲಾವಣೆಗಳನ್ನು ಮತ್ತೆ ಗುರುತಿಸಲು ಒಂದು ಚಿಕ್ಕ ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)"
-
-msgid "All changes discarded. The changed files are in the Recycle Bin."
-msgstr "ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ. ಬದಲಾದ ಫೈಲ್‌ಗಳು Recycle Bin ನಲ್ಲಿವೆ."
-
-msgid "All {ext} files"
-msgstr "ಎಲ್ಲಾ {ext} ಫೈಲ್‌ಗಳು"
-
-msgid "Both sides changed the same lines in {n} file(s): {files}.\n\nIn the Changes view, choose for each file: use my version, use their version, or edit it and mark it as fixed. Then use Repository, Finish the merge. Or use Repository, Cancel the merge to go back."
-msgstr "{n} ಫೈಲ್‌(ಗಳ)ಲ್ಲಿ ಎರಡೂ ಕಡೆ ಅದೇ ಸಾಲುಗಳು ಬದಲಾಗಿವೆ: {files}.\n\nಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಪ್ರತಿ ಫೈಲ್‌ಗೆ ಆಯ್ಕೆ ಮಾಡಿ: ನನ್ನ ಆವೃತ್ತಿ, ಅವರ ಆವೃತ್ತಿ, ಅಥವಾ ಸಂಪಾದಿಸಿ ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ. ನಂತರ Repository, Merge ಮುಗಿಸಿ. ಹಿಂದಿನಂತೆ ಮಾಡಲು Repository, Merge ರದ್ದುಮಾಡಿ."
-
-msgid "Both sides changed the same lines in {n} file(s): {files}. Fix them in the Changes view, then use Repository, Finish the merge."
-msgstr "{n} ಫೈಲ್‌(ಗಳ)ಲ್ಲಿ ಎರಡೂ ಕಡೆ ಅದೇ ಸಾಲುಗಳು ಬದಲಾಗಿವೆ: {files}. ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಸರಿಪಡಿಸಿ, ನಂತರ Repository, Merge ಮುಗಿಸಿ."
-
-msgid "Branch deleted on GitHub too."
-msgstr "GitHub ನಲ್ಲೂ branch ಅಳಿಸಲಾಗಿದೆ."
-
-msgid "Branch deleted."
-msgstr "Branch ಅಳಿಸಲಾಗಿದೆ."
-
-msgid "Branch {b}"
-msgstr "Branch {b}"
-
-msgid "Bring them to {name}"
-msgstr "ಅವನ್ನು {name} ಗೆ ಜೊತೆಗೆ ಒಯ್ಯಿರಿ"
-
-msgid "Cancel the merge"
-msgstr "Merge ರದ್ದುಮಾಡಿ"
-
-msgid "Cancel {what}? Everything goes back to how it was before it started."
-msgstr "{what} ರದ್ದುಮಾಡಬೇಕೇ? ಎಲ್ಲವೂ ಅದು ಆರಂಭವಾಗುವ ಮೊದಲಿನಂತೆ ಆಗುತ್ತದೆ."
-
-msgid "Cancelled."
-msgstr "ರದ್ದುಮಾಡಲಾಗಿದೆ."
-
-msgid "Change the last commit"
-msgstr "ಕೊನೆಯ commit ಬದಲಾಯಿಸಿ"
-
-msgid "Change the last commit (amend)..."
-msgstr "ಕೊನೆಯ commit ಬದಲಾಯಿಸಿ (amend)..."
-
-msgid "Changes discarded. The changed file is in the Recycle Bin."
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ. ಬದಲಾದ ಫೈಲ್ Recycle Bin ನಲ್ಲಿದೆ."
-
-msgid "Changes left aside"
-msgstr "ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು"
-
-msgid "Changes left aside (stashes)..."
-msgstr "ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು (stash)..."
-
-msgid "Changes left aside {when}: {m}. Press Enter to put them back."
-msgstr "{when} ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು: {m}. ಮರಳಿ ತರಲು Enter ಒತ್ತಿ."
-
-msgid "Changes left aside. Bring them back with Repository, Changes left aside."
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಲಾಗಿದೆ. Repository, ಬದಿಗಿಟ್ಟ ಬದಲಾವಣೆಗಳು ಇದರಿಂದ ಮರಳಿ ತನ್ನಿ."
-
-msgid "Check at least one file."
-msgstr "ಕನಿಷ್ಠ ಒಂದು ಫೈಲ್‌ಗೆ ಗುರುತು ಹಾಕಿ."
-
-msgid "Check out on this computer (to try it)"
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ಗೆ ತನ್ನಿ (ಪ್ರಯತ್ನಿಸಿ ನೋಡಲು)"
-
-msgid "Combine them with a merge instead? You then choose, file by file, which lines to keep, in the Changes view."
-msgstr "ಬದಲಿಗೆ merge ಮೂಲಕ ಒಟ್ಟುಗೂಡಿಸಬೇಕೇ? ಆಗ ಯಾವ ಸಾಲುಗಳು ಉಳಿಯಬೇಕು ಎಂದು ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿ ಫೈಲ್‌ವಾರು ಆಯ್ಕೆ ಮಾಡುತ್ತೀರಿ."
-
-msgid "Commit some files"
-msgstr "ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು commit ಮಾಡಿ"
-
-msgid "Commit some files..."
-msgstr "ಕೆಲವು ಫೈಲ್‌ಗಳನ್ನು commit ಮಾಡಿ..."
-
-msgid "Conflict: mark as fixed (after editing)"
-msgstr "Conflict: ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ (ಸಂಪಾದಿಸಿದ ನಂತರ)"
-
-msgid "Conflict: use my version"
-msgstr "Conflict: ನನ್ನ ಆವೃತ್ತಿ ಬಳಸಿ"
-
-msgid "Conflict: use their version"
-msgstr "Conflict: ಅವರ ಆವೃತ್ತಿ ಬಳಸಿ"
-
-msgid "Copy the commit \"{s}\" to the branch {b}?"
-msgstr "\"{s}\" commit ಅನ್ನು {b} branch ಗೆ ನಕಲಿಸಬೇಕೇ?"
-
-msgid "Copy this commit to the current branch (cherry-pick)..."
-msgstr "ಈ commit ಅನ್ನು ಈಗಿನ branch ಗೆ ನಕಲಿಸಿ (cherry-pick)..."
-
-msgid "Create a tag"
-msgstr "Tag ರಚಿಸಿ"
-
-msgid "Create a tag on this commit..."
-msgstr "ಈ commit ಮೇಲೆ tag ರಚಿಸಿ..."
-
-msgid "Delete for good..."
-msgstr "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ..."
-
-msgid "Delete the branch {b} on GitHub too ({r})?"
-msgstr "GitHub ನಲ್ಲೂ ({r}) {b} branch ಅಳಿಸಬೇಕೇ?"
-
-msgid "Delete the branch {b} on this computer?"
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {b} branch ಅಳಿಸಬೇಕೇ?"
-
-msgid "Delete the tag {t} on GitHub too?"
-msgstr "GitHub ನಲ್ಲೂ {t} tag ಅಳಿಸಬೇಕೇ?"
-
-msgid "Delete the tag {t} on this computer?"
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {t} tag ಅಳಿಸಬೇಕೇ?"
-
-msgid "Delete these changes for good? {m}"
-msgstr "ಈ ಬದಲಾವಣೆಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? {m}"
-
-msgid "Discard all changes in {n} file(s)? The changed files go to the Recycle Bin, and the files are put back as in the last commit."
-msgstr "{n} ಫೈಲ್‌(ಗಳ) ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಬೇಕೇ? ಬದಲಾದ ಫೈಲ್‌ಗಳು Recycle Bin ಗೆ ಹೋಗುತ್ತವೆ, ಮತ್ತು ಫೈಲ್‌ಗಳು ಕೊನೆಯ commit ನಲ್ಲಿದ್ದಂತೆ ಆಗುತ್ತವೆ."
-
-msgid "Discard all changes..."
-msgstr "ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಿ..."
-
-msgid "Discard the changes of this file..."
-msgstr "ಈ ಫೈಲ್‌ನ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಿ..."
-
-msgid "Discard the changes of {path}? The changed file goes to the Recycle Bin, and the file is put back as in the last commit."
-msgstr "{path} ನ ಬದಲಾವಣೆಗಳನ್ನು ಕೈಬಿಡಬೇಕೇ? ಬದಲಾದ ಫೈಲ್ Recycle Bin ಗೆ ಹೋಗುತ್ತದೆ, ಮತ್ತು ಫೈಲ್ ಕೊನೆಯ commit ನಲ್ಲಿದ್ದಂತೆ ಆಗುತ್ತದೆ."
-
-msgid "Finish the merge (after fixing conflicts)"
-msgstr "Merge ಮುಗಿಸಿ (conflict ಗಳನ್ನು ಸರಿಪಡಿಸಿದ ನಂತರ)"
-
-msgid "Finished {what}. Send it to GitHub with Send changes to GitHub."
-msgstr "{what} ಮುಗಿದಿದೆ. ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಇದರಿಂದ GitHub ಗೆ ಕಳುಹಿಸಿ."
-
-msgid "Getting pull request #{n}..."
-msgstr "Pull request #{n} ತರಲಾಗುತ್ತಿದೆ..."
-
-msgid "Getting {remote}/{branch} and merging it into the current branch..."
-msgstr "{remote}/{branch} ತಂದು ಈಗಿನ branch ಗೆ merge ಮಾಡಲಾಗುತ್ತಿದೆ..."
-
-msgid "Ignore this file (add to .gitignore)..."
-msgstr "ಈ ಫೈಲ್ ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ (.gitignore ಗೆ ಸೇರಿಸಿ)..."
-
-msgid "It is already in the repository. Remove it from the repository but keep it on this computer?"
-msgstr "ಇದು ಈಗಾಗಲೇ repository ಯಲ್ಲಿದೆ. Repository ಯಿಂದ ತೆಗೆದು, ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಬೇಕೇ?"
-
-msgid "Leave changes aside (stash)"
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಿ (stash)"
-
-msgid "Leave changes aside (stash)..."
-msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಬದಿಗಿಡಿ (stash)..."
-
-msgid "Leave them on {current} (they come back when you switch back)"
-msgstr "ಅವನ್ನು {current} ನಲ್ಲೇ ಬಿಡಿ (ಮರಳಿ ಬಂದಾಗ ಅವು ಮರಳಿ ಬರುತ್ತವೆ)"
-
-msgid "Make a new commit that takes back \"{s}\"? The old commit stays in the history."
-msgstr "\"{s}\" ಅನ್ನು ಹಿಂಪಡೆಯುವ ಹೊಸ commit ಮಾಡಬೇಕೇ? ಹಳೆಯ commit ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
-
-msgid "Marked as fixed."
-msgstr "ಸರಿಪಡಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ."
-
-msgid "Merge a branch into the current branch..."
-msgstr "ಒಂದು branch ಅನ್ನು ಈಗಿನ branch ಗೆ merge ಮಾಡಿ..."
-
-msgid "Merge into the current branch"
-msgstr "ಈಗಿನ branch ಗೆ merge ಮಾಡಿ"
-
-msgid "Merge which branch into {current}?"
-msgstr "{current} ಗೆ ಯಾವ branch merge ಮಾಡಬೇಕು?"
-
-msgid "My version kept."
-msgstr "ನನ್ನ ಆವೃತ್ತಿ ಉಳಿಸಲಾಗಿದೆ."
-
-msgid "New name of the branch {b}"
-msgstr "{b} branch ನ ಹೊಸ ಹೆಸರು"
-
-msgid "No changes are left aside."
-msgstr "ಯಾವ ಬದಲಾವಣೆಗಳೂ ಬದಿಗಿಟ್ಟಿಲ್ಲ."
-
-msgid "No conflicts left. Use Repository, Finish the merge."
-msgstr "ಯಾವ conflict ಗಳೂ ಉಳಿದಿಲ್ಲ. Repository, Merge ಮುಗಿಸಿ ಬಳಸಿ."
-
-msgid "Open a command prompt here"
-msgstr "ಇಲ್ಲಿ command prompt ತೆರೆಯಿರಿ"
-
-msgid "Pull request #{n} is on this computer as the branch {b}; you are on it now. Switch back to your branch when you are done."
-msgstr "Pull request #{n} ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ {b} branch ಆಗಿ ಇದೆ; ನೀವು ಈಗ ಅದರಲ್ಲಿದ್ದೀರಿ. ಮುಗಿದ ಮೇಲೆ ನಿಮ್ಮ branch ಗೆ ಮರಳಿ ಬದಲಾಯಿಸಿ."
-
-msgid "Put back (restore)"
-msgstr "ಮರಳಿ ತನ್ನಿ (restore)"
-
-msgid "Rename the branch"
-msgstr "Branch ಹೆಸರು ಬದಲಿಸಿ"
-
-msgid "Rename the branch..."
-msgstr "Branch ಹೆಸರು ಬದಲಿಸಿ..."
-
-msgid "Renamed to {b}. On GitHub the old name stays until you delete it there."
-msgstr "{b} ಎಂದು ಹೆಸರು ಬದಲಾಗಿದೆ. GitHub ನಲ್ಲಿ ಅಳಿಸುವವರೆಗೆ ಹಳೆಯ ಹೆಸರು ಅಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
-
-msgid "Revert this commit (a new commit that takes it back)..."
-msgstr "ಈ commit ಹಿಂಪಡೆಯಿರಿ (revert: ಹಿಂಪಡೆಯುವ ಹೊಸ commit)..."
-
-msgid "Reverted. Send it to GitHub with Send changes to GitHub."
-msgstr "ಹಿಂಪಡೆಯಲಾಗಿದೆ. ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ ಇದರಿಂದ GitHub ಗೆ ಕಳುಹಿಸಿ."
-
-msgid "Send the tag to GitHub"
-msgstr "Tag ಅನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ"
-
-msgid "Tag deleted on GitHub too."
-msgstr "GitHub ನಲ್ಲೂ tag ಅಳಿಸಲಾಗಿದೆ."
-
-msgid "Tag deleted."
-msgstr "Tag ಅಳಿಸಲಾಗಿದೆ."
-
-msgid "Tag {t} created and sent to GitHub."
-msgstr "{t} tag ರಚಿಸಿ GitHub ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
-
-msgid "Tag {t} created."
-msgstr "{t} tag ರಚಿಸಲಾಗಿದೆ."
-
-msgid "Tag {t} sent to GitHub."
-msgstr "{t} tag GitHub ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
-
-msgid "The branch {b} has commits that are on no other branch; they would be lost. Delete it anyway?"
-msgstr "{b} branch ನಲ್ಲಿ ಬೇರೆ ಯಾವ branch ನಲ್ಲೂ ಇಲ್ಲದ commit ಗಳಿವೆ; ಅವು ಕಳೆದುಹೋಗುತ್ತವೆ. ಆದರೂ ಅಳಿಸಬೇಕೇ?"
-
-msgid "The commit is copied to {b}."
-msgstr "Commit ಅನ್ನು {b} ಗೆ ನಕಲಿಸಲಾಗಿದೆ."
-
-msgid "The last commit is already on GitHub, so it cannot be changed here."
-msgstr "ಕೊನೆಯ commit ಈಗಾಗಲೇ GitHub ನಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
-
-msgid "The last commit is changed."
-msgstr "ಕೊನೆಯ commit ಬದಲಾಗಿದೆ."
-
-msgid "The last commit is undone; its changes are in the Changes view."
-msgstr "ಕೊನೆಯ commit ರದ್ದಾಗಿದೆ; ಅದರ ಬದಲಾವಣೆಗಳು ಬದಲಾವಣೆಗಳು ನೋಟದಲ್ಲಿವೆ."
-
-msgid "The whole folder {f}"
-msgstr "ಇಡೀ {f} ಫೋಲ್ಡರ್"
-
-msgid "Their version taken."
-msgstr "ಅವರ ಆವೃತ್ತಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ."
-
-msgid "There are no changes to leave aside."
-msgstr "ಬದಿಗಿಡಲು ಯಾವ ಬದಲಾವಣೆಗಳೂ ಇಲ್ಲ."
-
-msgid "This file: {p}"
-msgstr "ಈ ಫೈಲ್: {p}"
-
-msgid "This repository has no commits yet."
-msgstr "ಈ repository ಯಲ್ಲಿ ಇನ್ನೂ ಯಾವ commit ಗಳೂ ಇಲ್ಲ."
-
-msgid "This repository is not on this computer. Clone it first."
-msgstr "ಈ repository ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಮೊದಲು clone ಮಾಡಿ."
-
-msgid "Undo the last commit"
-msgstr "ಕೊನೆಯ commit ರದ್ದುಮಾಡಿ"
-
-msgid "Undo the last commit \"{m}\"? Its changes stay in your files, so you can commit them again."
-msgstr "ಕೊನೆಯ commit \"{m}\" ರದ್ದುಮಾಡಬೇಕೇ? ಅದರ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ ಫೈಲ್‌ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತವೆ, ಮತ್ತೆ commit ಮಾಡಬಹುದು."
-
-msgid "Update from the main branch"
-msgstr "ಮುಖ್ಯ branch ನಿಂದ ನವೀಕರಿಸಿ"
-
-msgid "What should Git ignore from now on?"
-msgstr "ಇನ್ನು ಮುಂದೆ Git ಏನನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಕು?"
-
-msgid "You have changes that are not committed. What should happen to them?"
-msgstr "Commit ಆಗದ ಬದಲಾವಣೆಗಳಿವೆ. ಅವುಗಳನ್ನು ಏನು ಮಾಡಬೇಕು?"
-
-msgid "You left changes on {b} earlier. Put them back now?"
-msgstr "ಹಿಂದೆ {b} ನಲ್ಲಿ ಬದಲಾವಣೆಗಳನ್ನು ಬಿಟ್ಟಿದ್ದಿರಿ. ಈಗ ಮರಳಿ ತರಬೇಕೇ?"
-
-msgid "Your changes are back."
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಮರಳಿ ಬಂದಿವೆ."
-
-msgid "Your changes are in your fork {fork}. Send them to the owner of {repo} as a pull request now?"
-msgstr "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ನಿಮ್ಮ fork {fork} ನಲ್ಲಿವೆ. ಅವನ್ನು ಈಗಲೇ pull request ಆಗಿ {repo} ನ ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಬೇಕೇ?"
-
-msgid "no branch"
-msgstr "branch ಇಲ್ಲ"
-
-msgid "the copy of a commit"
-msgstr "commit ನಕಲು"
-
-msgid "the merge"
-msgstr "merge"
-
-msgid "the rebase"
-msgstr "rebase"
-
-msgid "the revert"
-msgstr "revert"
-
-msgid "{n} change set(s) left aside"
-msgstr "{n} ಬದಲಾವಣೆ ಗುಂಪು(ಗಳು) ಬದಿಗಿಡಲಾಗಿದೆ"
-
-msgid "{n} changed file(s)"
-msgstr "{n} ಬದಲಾದ ಫೈಲ್‌(ಗಳು)"
-
-msgid "{n} conflict(s) left."
-msgstr "{n} conflict(ಗಳು) ಉಳಿದಿವೆ."
-
-msgid "{n} file(s) committed. To put it on GitHub, use Send changes to GitHub (Ctrl+Shift+U)."
-msgstr "{n} ಫೈಲ್‌(ಗಳು) commit ಆಗಿವೆ. GitHub ಗೆ ಹಾಕಲು ಬದಲಾವಣೆಗಳನ್ನು GitHub ಗೆ ಕಳುಹಿಸಿ (Ctrl+Shift+U) ಬಳಸಿ."
-
-msgid "{p} added to .gitignore."
-msgstr "{p} ಅನ್ನು .gitignore ಗೆ ಸೇರಿಸಲಾಗಿದೆ."
-
-msgid "{what} is waiting: fix the conflicts, then Repository, Finish the merge"
-msgstr "{what} ಕಾಯುತ್ತಿದೆ: conflict ಗಳನ್ನು ಸರಿಪಡಿಸಿ, ನಂತರ Repository, Merge ಮುಗಿಸಿ"
-
-msgid "Mark all of this repository as read"
-msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲವನ್ನೂ ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಿ"
-
-msgid "Mark every notification of this repository as read?"
-msgstr "ಈ ರೆಪೊಸಿಟರಿಯ ಎಲ್ಲಾ ಅಧಿಸೂಚನೆಗಳನ್ನು ಓದಿದ್ದು ಎಂದು ಗುರುತಿಸಬೇಕೇ?"
-
-msgid "Next part (Ctrl+Tab)"
-msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Tab)"
-
-msgid "Previous part (Ctrl+Shift+Tab)"
-msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Shift+Tab)"
-
-msgid "No unread notifications for this repository."
-msgstr "ಈ ರೆಪೊಸಿಟರಿಗೆ ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
-
-msgid "Your primary email address was already private."
-msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಖಾಸಗಿಯಾಗಿತ್ತು."
-
-msgid "Your primary email address was already public."
-msgstr "ನಿಮ್ಮ ಮುಖ್ಯ ಈಮೇಲ್ ವಿಳಾಸ ಮೊದಲೇ ಸಾರ್ವಜನಿಕವಾಗಿತ್ತು."
-
-msgid "{owner} is not your own account. An organization must allow GitHub Explorer before it may send to its repositories. Open the page where you allow it now? There, press Grant (owners) or Request next to {owner}, then send again."
-msgstr "{owner} ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲ. ಸಂಸ್ಥೆಯ ರೆಪೊಸಿಟರಿಗಳಿಗೆ ಕಳುಹಿಸುವ ಮೊದಲು ಆ ಸಂಸ್ಥೆ GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಡಬೇಕು. ಅನುಮತಿ ಕೊಡುವ ಪುಟವನ್ನು ಈಗ ತೆರೆಯಬೇಕೇ? ಅಲ್ಲಿ {owner} ಪಕ್ಕದಲ್ಲಿ Grant (ಮಾಲೀಕರು) ಅಥವಾ Request ಒತ್ತಿ, ನಂತರ ಮತ್ತೆ ಕಳುಹಿಸಿ."
-
-msgid "Fol&der"
-msgstr "ಫೋಲ್ಡರ್ (&D)"
-
-msgid "Quick: GitHub makes a sign-in key that this program picks up"
-msgstr "ತ್ವರಿತ: GitHub ಒಂದು sign-in key ಮಾಡುತ್ತದೆ, ಈ ಪ್ರೋಗ್ರಾಂ ಅದನ್ನು ತಾನೇ ಪಡೆಯುತ್ತದೆ"
-
-msgid "Device code: enter a short code on GitHub's page (recommended; nothing to set up, works for organizations that allow GitHub Explorer)"
-msgstr "Device code: GitHub ಪುಟದಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ code ನಮೂದಿಸಿ (ಶಿಫಾರಸು; ಏನೂ ಸಿದ್ಧಪಡಿಸಬೇಕಿಲ್ಲ, GitHub Explorer ಗೆ ಅನುಮತಿ ಕೊಟ್ಟ ಸಂಸ್ಥೆಗಳಿಗೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ)"
-
-msgid "How do you want to sign in? You sign in once: every copy of the program on this computer uses it, also after an update."
-msgstr "ಹೇಗೆ sign in ಮಾಡುತ್ತೀರಿ? ಒಮ್ಮೆ sign in ಮಾಡಿದರೆ ಸಾಕು: ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಪ್ರೋಗ್ರಾಂನ ಪ್ರತಿ ಪ್ರತಿಯೂ, update ನಂತರವೂ, ಅದನ್ನೇ ಬಳಸುತ್ತದೆ."
-
-msgid "You are signed in as {user}, and GitHub accepts the saved sign-in. There is no need to sign in again; it stays until you sign out."
-msgstr "ನೀವು {user} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ, ಉಳಿಸಿದ ಸೈನ್ ಇನ್ ಅನ್ನು GitHub ಒಪ್ಪುತ್ತಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ; ನೀವು ಸೈನ್ ಔಟ್ ಮಾಡುವವರೆಗೂ ಇದು ಉಳಿಯುತ್ತದೆ."
-
-msgid "&Window"
-msgstr "ವಿಂಡೋ (&W)"
-
-msgid "Next window (Ctrl+Tab)"
-msgstr "ಮುಂದಿನ ವಿಂಡೋ (Ctrl+Tab)"
-
-msgid "Previous window (Ctrl+Shift+Tab)"
-msgstr "ಹಿಂದಿನ ವಿಂಡೋ (Ctrl+Shift+Tab)"
-
-msgid "The main window"
-msgstr "ಮುಖ್ಯ ವಿಂಡೋ"
-
-msgid "Only this window is open."
-msgstr "ಈ ಒಂದೇ ವಿಂಡೋ ತೆರೆದಿದೆ."
-
-msgid "Next part (Ctrl+Page Down)"
-msgstr "ಮುಂದಿನ ಭಾಗ (Ctrl+Page Down)"
-
-msgid "Previous part (Ctrl+Page Up)"
-msgstr "ಹಿಂದಿನ ಭಾಗ (Ctrl+Page Up)"
-
-msgid "Watc&hed repository"
-msgstr "ವೀಕ್ಷಿಸುತ್ತಿರುವ repository (&H)"
-
-msgid "Wor&kflow run"
-msgstr "Workflow run (&K)"
-
-msgid "Work &item"
-msgstr "ಕೆಲಸದ ಅಂಶ (&I)"
-
-msgid "&Open windows (Enter goes there, Delete closes it)"
-msgstr "ತೆರೆದ ವಿಂಡೋಗಳು (&O) (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಅದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
-
-msgid "A window with changes is still open, so the account was not changed."
-msgstr "ಬದಲಾವಣೆಗಳಿರುವ ಒಂದು ವಿಂಡೋ ಇನ್ನೂ ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ ಖಾತೆಯನ್ನು ಬದಲಾಯಿಸಲಿಲ್ಲ."
-
-msgid "Alt+Home: the main window"
-msgstr "Alt+Home: ಮುಖ್ಯ ವಿಂಡೋ"
-
-msgid "Alt+Left: back to the page you came from"
-msgstr "Alt+Left: ನೀವು ಬಂದ ಪುಟಕ್ಕೆ ಹಿಂದಕ್ಕೆ"
-
-msgid "Alt+Right: forward again"
-msgstr "Alt+Right: ಮತ್ತೆ ಮುಂದಕ್ಕೆ"
-
-msgid "Back to the previous page (Alt+Left)"
-msgstr "ಹಿಂದಿನ ಪುಟಕ್ಕೆ (Alt+Left)"
-
-msgid "Close this window (Ctrl+W)"
-msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ (Ctrl+W)"
-
-msgid "Ctrl+Tab: the list of open windows (Enter goes there, Delete closes the chosen one)"
-msgstr "Ctrl+Tab: ತೆರೆದ ವಿಂಡೋಗಳ ಪಟ್ಟಿ (Enter ಅಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, Delete ಆಯ್ಕೆಮಾಡಿದ್ದನ್ನು ಮುಚ್ಚುತ್ತದೆ)"
-
-msgid "Ctrl+W: close this window and go back"
-msgstr "Ctrl+W: ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ ಹಿಂದಕ್ಕೆ ಹೋಗಿ"
-
-msgid "Decline the invitation to {repo}? It cannot be accepted later."
-msgstr "{repo} ಗೆ ಬಂದ ಆಹ್ವಾನವನ್ನು ನಿರಾಕರಿಸಬೇಕೆ? ನಂತರ ಅದನ್ನು ಒಪ್ಪಲು ಆಗುವುದಿಲ್ಲ."
-
-msgid "Forward (Alt+Right)"
-msgstr "ಮುಂದಕ್ಕೆ (Alt+Right)"
-
-msgid "In every window:"
-msgstr "ಪ್ರತಿಯೊಂದು ವಿಂಡೋದಲ್ಲಿ:"
-
-msgid "Keys of this window (Shift+F1)"
-msgstr "ಈ ವಿಂಡೋದ ಕೀಗಳು (Shift+F1)"
-
-msgid "Keys: {title}"
-msgstr "ಕೀಗಳು: {title}"
-
-msgid "Next view (Ctrl+Page Down)"
-msgstr "ಮುಂದಿನ ನೋಟ (Ctrl+Page Down)"
-
-msgid "Open windows"
-msgstr "ತೆರೆದ ವಿಂಡೋಗಳು"
-
-msgid "Open windows... (Ctrl+Tab)"
-msgstr "ತೆರೆದ ವಿಂಡೋಗಳು... (Ctrl+Tab)"
-
-msgid "Previous view (Ctrl+Page Up)"
-msgstr "ಹಿಂದಿನ ನೋಟ (Ctrl+Page Up)"
-
-msgid "Shift+F1: this list"
-msgstr "Shift+F1: ಈ ಪಟ್ಟಿ"
-
-msgid "Stop watching {r}?"
-msgstr "{r} ಅನ್ನು ವೀಕ್ಷಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೆ?"
-
-msgid "The main window (Alt+Home)"
-msgstr "ಮುಖ್ಯ ವಿಂಡೋ (Alt+Home)"
-
-msgid "The main window stays open. Alt+F4 there ends the program."
-msgstr "ಮುಖ್ಯ ವಿಂಡೋ ತೆರೆದೇ ಇರುತ್ತದೆ. ಅಲ್ಲಿ Alt+F4 ಒತ್ತಿದರೆ ಪ್ರೋಗ್ರಾಂ ಮುಗಿಯುತ್ತದೆ."
-
-msgid "The other windows were closed, because they belonged to the account used before."
-msgstr "ಉಳಿದ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಲಾಯಿತು, ಏಕೆಂದರೆ ಅವು ಹಿಂದೆ ಬಳಸಿದ ಖಾತೆಗೆ ಸೇರಿದ್ದವು."
-
-msgid "The release was not created."
-msgstr "Release ಅನ್ನು ರಚಿಸಲಿಲ್ಲ."
-
-msgid "There is no next page."
-msgstr "ಮುಂದಿನ ಪುಟ ಇಲ್ಲ."
-
-msgid "This is the first page."
-msgstr "ಇದು ಮೊದಲ ಪುಟ."
-
-msgid "This is the main window."
-msgstr "ಇದು ಮುಖ್ಯ ವಿಂಡೋ."
-
-msgid "To close this window, press Escape, then Ctrl+W."
-msgstr "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಲು Escape ಒತ್ತಿ, ನಂತರ Ctrl+W ಒತ್ತಿ."
-
-msgid "Unblock {name}?"
-msgstr "{name} ಅವರ ತಡೆಯನ್ನು ತೆಗೆಯಬೇಕೆ?"
-
-msgid "Waiting for GitHub..."
-msgstr "GitHub ಗಾಗಿ ಕಾಯುತ್ತಿದೆ..."
-
-msgid "{key}: {command} ({menu})"
-msgstr "{key}: {command} ({menu})"
-
-msgid "{name} is already a bookmark."
-msgstr "{name} ಈಗಾಗಲೇ ಬುಕ್‌ಮಾರ್ಕ್ ಆಗಿದೆ."
-
-msgid "{title} (main window)"
-msgstr "{title} (ಮುಖ್ಯ ವಿಂಡೋ)"
-
-msgid "{title} (this window)"
-msgstr "{title} (ಈ ವಿಂಡೋ)"
-
-msgid "{title} closed."
-msgstr "{title} ಮುಚ್ಚಲಾಯಿತು."
-
-msgid "{title} stays open."
-msgstr "{title} ತೆರೆದೇ ಇರುತ್ತದೆ."
-
-msgid "GitHub Explorer is signed in as {name}, with a sign-in saved earlier on this computer in Windows Credential Manager, by this or another copy of the program. The program itself contains no sign-in. To use another account, choose Account, Sign out, then sign in."
-msgstr "GitHub Explorer {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ. ಈ ಸೈನ್ ಇನ್ ಅನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನ Windows Credential Manager ನಲ್ಲಿ ಮೊದಲೇ ಉಳಿಸಲಾಗಿತ್ತು, ಈ ಪ್ರೋಗ್ರಾಂನ ಇದೇ ಅಥವಾ ಬೇರೆ ಪ್ರತಿಯಿಂದ. ಪ್ರೋಗ್ರಾಂನ ಒಳಗೆ ಯಾವ ಸೈನ್ ಇನ್ ಕೂಡ ಇಲ್ಲ. ಬೇರೆ ಖಾತೆ ಬಳಸಲು ಖಾತೆ, ಸೈನ್ ಔಟ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಸೈನ್ ಇನ್ ಮಾಡಿ."
-
-msgid "Other accounts saved on this computer: {names}. Account, Switch account uses one of them."
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಬೇರೆ ಖಾತೆಗಳು: {names}. ಅವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಬಳಸಲು ಖಾತೆ, ಖಾತೆ ಬದಲಾಯಿಸಿ ಆಯ್ಕೆಮಾಡಿ."
-
-msgid "Signed in as {name}, with the sign-in saved on this computer."
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಸೈನ್ ಇನ್‌ನಿಂದ {name} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ."
-
-msgid "This repository is not on GitHub yet. Publish it to GitHub now?"
-msgstr "ಈ repository ಇನ್ನೂ GitHub ನಲ್ಲಿಲ್ಲ. ಈಗಲೇ GitHub ಗೆ ಪ್ರಕಟಿಸಬೇಕೇ?"
-
-msgid "Organization {name}"
-msgstr "ಸಂಸ್ಥೆ {name}"
-
-msgid "Shared with me"
-msgstr "ನನ್ನೊಂದಿಗೆ ಹಂಚಿಕೊಂಡವು"
-
-msgid "&Website"
-msgstr "Website (&W)"
-
-msgid "&Folder"
-msgstr "ಫೋಲ್ಡರ್ (&F)"
-
-msgid "&Publish from"
-msgstr "ಎಲ್ಲಿಂದ ಪ್ರಕಟಿಸಬೇಕು (&P)"
-
-msgid "/ (the whole repository)"
-msgstr "/ (ಇಡೀ repository)"
-
-msgid "/docs"
-msgstr "/docs"
-
-msgid "A GitHub Actions workflow (the site is built)"
-msgstr "GitHub Actions workflow (ಸೈಟ್ build ಆಗುತ್ತದೆ)"
-
-msgid "A branch and folder (the files as they are)"
-msgstr "ಒಂದು branch ಮತ್ತು ಫೋಲ್ಡರ್ (ಫೈಲ್‌ಗಳು ಇದ್ದ ಹಾಗೆಯೇ)"
-
-msgid "A new build was asked for. The website changes in a minute or two."
-msgstr "ಹೊಸ build ಕೇಳಲಾಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
-
-msgid "Address: {url}"
-msgstr "ವಿಳಾಸ: {url}"
-
-msgid "Build error: {message}"
-msgstr "Build ದೋಷ: {message}"
-
-msgid "Build the website again"
-msgstr "Website ಅನ್ನು ಮತ್ತೆ build ಮಾಡು"
-
-msgid "Built by a GitHub Actions workflow (see the Actions view of the repository)."
-msgstr "GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ (repository ಯ Actions ವಿಭಾಗ ನೋಡಿ)."
-
-msgid "Choose a branch."
-msgstr "ಒಂದು branch ಆರಿಸಿ."
-
-msgid "Copy the website address"
-msgstr "Website ವಿಳಾಸವನ್ನು copy ಮಾಡು"
-
-msgid "GitHub Pages is off for this repository."
-msgstr "ಈ repository ಗೆ GitHub Pages ಆಫ್ ಆಗಿದೆ."
-
-msgid "GitHub Pages is on. Add a workflow that builds and deploys the site; then it will be at {url}"
-msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಸೈಟ್ ಅನ್ನು build ಮತ್ತು deploy ಮಾಡುವ workflow ಸೇರಿಸಿ; ಆಮೇಲೆ ಅದು ಇಲ್ಲಿರುತ್ತದೆ: {url}"
-
-msgid "GitHub Pages is on. In a minute or two the website will be at {url}"
-msgstr "GitHub Pages ಆನ್ ಆಗಿದೆ. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಇಲ್ಲಿರುತ್ತದೆ: {url}"
-
-msgid "HTTPS: not enforced"
-msgstr "HTTPS: ಕಡ್ಡಾಯವಿಲ್ಲ"
-
-msgid "HTTPS: on"
-msgstr "HTTPS: ಆನ್"
-
-msgid "Last build: {status}, {when}"
-msgstr "ಕೊನೆಯ build: {status}, {when}"
-
-msgid "No built website (index.html) was found in the repository folder or in {folders}. Build the website first, or choose its folder."
-msgstr "Repository ಫೋಲ್ಡರ್‌ನಲ್ಲಾಗಲಿ {folders} ಗಳಲ್ಲಾಗಲಿ build ಮಾಡಿದ website (index.html) ಸಿಗಲಿಲ್ಲ. ಮೊದಲು website ಅನ್ನು build ಮಾಡಿ, ಅಥವಾ ಅದರ ಫೋಲ್ಡರ್ ಆರಿಸಿ."
-
-msgid "No preview is running."
-msgstr "ಯಾವ preview ಕೂಡ ನಡೆಯುತ್ತಿಲ್ಲ."
-
-msgid "Only people with access to the repository can see it."
-msgstr "Repository ಗೆ ಪ್ರವೇಶ ಇರುವವರು ಮಾತ್ರ ಇದನ್ನು ನೋಡಬಹುದು."
-
-msgid "Open the website"
-msgstr "Website ತೆರೆ"
-
-msgid "Own domain: {name}"
-msgstr "ಸ್ವಂತ domain: {name}"
-
-msgid "Preview on this computer"
-msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ preview"
-
-msgid "Preview opened in the browser."
-msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು."
-
-msgid "Previews stopped."
-msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು."
-
-msgid "Publish as a website (GitHub Pages)"
-msgstr "Website ಆಗಿ ಪ್ರಕಟಿಸು (GitHub Pages)"
-
-msgid "Publish with GitHub Pages..."
-msgstr "GitHub Pages ಮೂಲಕ ಪ್ರಕಟಿಸು..."
-
-msgid "Published from branch {branch}, folder {folder}"
-msgstr "{branch} branch ನ {folder} ಫೋಲ್ಡರ್‌ನಿಂದ ಪ್ರಕಟವಾಗಿದೆ"
-
-msgid "Status: {status}"
-msgstr "ಸ್ಥಿತಿ: {status}"
-
-msgid "Stop the previews"
-msgstr "Preview ಗಳನ್ನು ನಿಲ್ಲಿಸು"
-
-msgid "The preview could not start: {err}"
-msgstr "Preview ಶುರುವಾಗಲಿಲ್ಲ: {err}"
-
-msgid "The repository folder"
-msgstr "Repository ಫೋಲ್ಡರ್"
-
-msgid "The website is turned off."
-msgstr "Website ಆಫ್ ಆಯಿತು."
-
-msgid "This folder has no web pages (.html files)."
-msgstr "ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ web ಪುಟಗಳಿಲ್ಲ (.html ಫೈಲ್‌ಗಳು)."
-
-msgid "This website is built by a GitHub Actions workflow: run the workflow again in the Actions view."
-msgstr "ಈ website GitHub Actions workflow ನಿಂದ build ಆಗುತ್ತದೆ: Actions ವಿಭಾಗದಲ್ಲಿ workflow ಅನ್ನು ಮತ್ತೆ ಓಡಿಸಿ."
-
-msgid "Turn off the website of {repo}? Its address stops working."
-msgstr "{repo} ಯ website ಆಫ್ ಮಾಡಲೇ? ಅದರ ವಿಳಾಸ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ."
-
-msgid "Turn the website &off"
-msgstr "Website ಆಫ್ ಮಾಡು (&O)"
-
-msgid "Website of {repo}"
-msgstr "{repo} ಯ website"
-
-msgid "Website settings (GitHub Pages)"
-msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು (GitHub Pages)"
-
-msgid "Website settings saved. The website changes in a minute or two."
-msgstr "Website ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ website ಬದಲಾಗುತ್ತದೆ."
-
-msgid "Website status"
-msgstr "Website ಸ್ಥಿತಿ"
-
-msgid "Which folder holds the website?"
-msgstr "Website ಯಾವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿದೆ?"
-
-msgid "being built"
-msgstr "build ಆಗುತ್ತಿದೆ"
-
-msgid "published"
-msgstr "ಪ್ರಕಟವಾಗಿದೆ"
-
-msgid "the build failed"
-msgstr "build ವಿಫಲವಾಯಿತು"
-
-msgid "waiting to be built"
-msgstr "build ಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
-
-msgid "&Address of the preview"
-msgstr "preview ನ &ವಿಳಾಸ"
-
-msgid "&Port"
-msgstr "&Port"
-
-msgid "&Reload the page in the browser when a file of the website changes"
-msgstr "ವೆಬ್‌ಸೈಟ್‌ನ ಕಡತ ಬದಲಾದಾಗ browser ನಲ್ಲಿ ಪುಟವನ್ನು ತಾನೇ &reload ಮಾಡು"
-
-msgid "A free port each time"
-msgstr "ಪ್ರತಿ ಬಾರಿ ಖಾಲಿ ಇರುವ port"
-
-msgid "Like GitHub Pages: http://127.0.0.1:{port}/repository/ (recommended)"
-msgstr "GitHub Pages ನಂತೆ: http://127.0.0.1:{port}/repository/ (ಶಿಫಾರಸು)"
-
-msgid "Port &number (1024 to 65535)"
-msgstr "Port &ಸಂಖ್ಯೆ (1024 ರಿಂದ 65535)"
-
-msgid "Port {port} is used by another program; the preview uses port {used}."
-msgstr "Port {port} ಅನ್ನು ಬೇರೆ program ಬಳಸುತ್ತಿದೆ; preview port {used} ಬಳಸುತ್ತದೆ."
-
-msgid "Preview opened in the browser: {address}"
-msgstr "Preview browser ನಲ್ಲಿ ತೆರೆಯಿತು: {address}"
-
-msgid "Preview settings"
-msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
-
-msgid "Preview settings..."
-msgstr "Preview ಸೆಟ್ಟಿಂಗ್‌ಗಳು..."
-
-msgid "Settings saved. The running previews were stopped; start the preview again to use them."
-msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿದವು. ನಡೆಯುತ್ತಿದ್ದ preview ಗಳು ನಿಂತವು; ಹೊಸ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಲು preview ಅನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿ."
-
-msgid "The port number must be from 1024 to 65535."
-msgstr "Port ಸಂಖ್ಯೆ 1024 ರಿಂದ 65535 ರ ಒಳಗೆ ಇರಬೇಕು."
-
-msgid "The same port every time, so bookmarks keep working (recommended)"
-msgstr "ಪ್ರತಿ ಬಾರಿ ಅದೇ port, bookmark ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತದೆ (ಶಿಫಾರಸು)"
-
-msgid "The website at the start: http://127.0.0.1:{port}/"
-msgstr "ವೆಬ್‌ಸೈಟ್ ಮೊದಲಲ್ಲೇ: http://127.0.0.1:{port}/"
-
-msgid "&Choose this one"
-msgstr "ಇದನ್ನು ಆರಿಸು (&C)"
-
-msgid "Applications key, Shift+F10 or a right click: the menu of the selected item, of the details or of the text"
-msgstr "Applications ಕೀ, Shift+F10 ಅಥವಾ ರೈಟ್ ಕ್ಲಿಕ್: ಆಯ್ದ ಅಂಶದ, ವಿವರಗಳ ಅಥವಾ ಪಠ್ಯದ ಮೆನು"
-
-msgid "Close this window"
-msgstr "ಈ ಕಿಟಕಿ ಮುಚ್ಚು"
-
-msgid "Copy &all the lines"
-msgstr "ಎಲ್ಲಾ ಸಾಲುಗಳನ್ನು ನಕಲಿಸು (&A)"
-
-msgid "Copy the selected text"
-msgstr "ಆಯ್ದ ಪಠ್ಯವನ್ನು ನಕಲಿಸು"
-
-msgid "Copy this &line"
-msgstr "ಈ ಸಾಲನ್ನು ನಕಲಿಸು (&L)"
-
-msgid "Cut"
-msgstr "ಕತ್ತರಿಸು"
-
-msgid "Go to this window"
-msgstr "ಈ ಕಿಟಕಿಗೆ ಹೋಗು"
-
-msgid "Paste"
-msgstr "ಅಂಟಿಸು"
-
-msgid "Redo"
-msgstr "ಮತ್ತೆ ಮಾಡು"
-
-msgid "Select all"
-msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡು"
-
-msgid "Undo"
-msgstr "ರದ್ದುಮಾಡು"

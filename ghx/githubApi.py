@@ -133,7 +133,9 @@ class GitHubApi:
         data, _ = self.request("POST", "/graphql", body={"query": query, "variables": variables or {}})
         data = data or {}
         if data.get("errors"):
-            raise ApiError("GitHub refused the request. " + str(data["errors"][0].get("message", "")))
+            error = ApiError("GitHub refused the request. " + str(data["errors"][0].get("message", "")))
+            error.refused = True        # GitHub answered no (not a lost connection)
+            raise error
         return data.get("data") or {}
 
     def rateLimit(self):
